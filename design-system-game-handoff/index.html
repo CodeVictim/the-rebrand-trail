@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build It Right: a design system game</title>
+<meta name="claude:search" content="A retro, Oregon Trail style choose-your-own-adventure about running a design system. A pixel building rises on a foundation of design tokens; each numbered choice adds a different piece, either built into the structure or bolted on as a mismatched one-off. A green-on-black system map shows where each change landed and cascaded through tokens, atoms, molecules, organisms, screens and OOUX objects. Ends with a certificate of occupancy or a condemned notice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f4f4f4;--dim:#9a9a9a;--grn:#4ae04a;--org:#ff8a1f;--pur:#c77dff;--mag:#ff4fa3;--blu:#4fb3ff;--brn:#a0642a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:24px/1.25 VT323,ui-monospace,monospace;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+h1,h2,h3,.px{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;line-height:1.4;margin:0}
+p{margin:0 0 .6em}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+@keyframes blink{50%{opacity:0}}
+@keyframes flash{0%,100%{filter:none}50%{filter:brightness(1.8)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:clamp(28px,5vw,56px);padding-bottom:14px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(16px,3vw,28px);color:var(--grn)}
+.top .sub{color:var(--dim);margin-top:6px}
+.trail{border:4px double var(--ink);margin-top:22px;padding:18px 18px 12px;position:relative}
+#scene{width:100%;height:340px;display:block;shape-rendering:crispEdges}
+#scene .fl{fill:#9a9a9a;font:18px VT323,monospace}
+#scene .tx{fill:#f4f4f4;font:15px VT323,monospace}
+#scene .dm{fill:var(--mag);font:14px "Press Start 2P",monospace}
+#scene .nw{stroke:var(--org);stroke-width:2;animation:flash .45s steps(2) 5}
+.stats{display:flex;flex-wrap:wrap;gap:6px 26px;padding:10px 4px 2px;border-top:2px solid var(--ink);margin-top:6px}
+.stats b{color:var(--org);font-weight:400}
+.thm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 4px 0;border-top:2px solid var(--ink);margin-top:8px}
+.snote{padding:4px 4px 0;color:var(--dim)}
+.snote b{color:var(--ink);font-weight:400}
+.thmsg{padding:6px 4px 2px;color:var(--grn)}
+</style>
+<div class="wrap top">
+  <div class="hrow"><h1>BUILD IT RIGHT</h1><button class="bs" id="reset">Start over</button></div>
+  <div class="sub">Your design system is a building. It stands on the brand, its foundation is tokens, and every request adds something: built into the structure, or bolted on the side. Every request here is a real business need. The question is how you say yes.</div>
+  <div class="trail">
+    <svg id="scene" aria-label="Your building so far" role="img"></svg>
+    <div class="stats" aria-live="polite">
+      <span>Structure: <b id="sHealth">sound</b></span>
+      <span>One-offs: <b id="sDrift">0</b></span>
+      <span>Days spent: <b id="sNow">0</b></span>
+      <span>Days owed: <b id="sLater">0</b></span>
+    </div>
+    <div class="snote" id="sNote"></div>
+    <div id="thm"></div>
+  </div>
+</div>
+
+<style>
+main{padding-top:22px;padding-bottom:clamp(40px,6vw,72px)}
+.lay{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:1000px){.lay{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mapcol{position:sticky;top:12px;align-self:start}}
+.box{border:4px double var(--ink);padding:clamp(18px,2.4vw,28px)}
+.ch{color:var(--dim)}
+.story h2{font-size:clamp(13px,1.7vw,17px);color:var(--grn);margin:6px 0 14px}
+.lead{font-size:26px}
+.opts{display:grid;gap:4px;margin:14px 0 6px}
+.opt{display:grid;grid-template-columns:2ch minmax(0,1fr);gap:10px;text-align:left;width:100%;padding:6px 8px;min-height:44px}
+.opt:hover,.opt:focus-visible{background:var(--ink);color:#000;outline:0}
+.opt:hover .ds,.opt:focus-visible .ds{color:#333}
+.opt .ds{color:var(--dim);display:block}
+.ask{margin-top:10px}
+.cur{display:inline-block;width:.6em;height:1em;background:var(--ink);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.res{margin-top:6px}
+.res h3{font-size:12px;margin:14px 0 6px;color:var(--org)}
+.res h3.bad{color:var(--mag)}
+.res ul{margin:0;padding-left:1.2em}
+.bad{color:var(--mag)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{border:2px solid var(--ink);padding:2px 10px;min-height:40px}
+.pill[aria-pressed=true]{background:var(--ink);color:#000}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.bp{background:var(--grn);color:#000;padding:4px 16px;min-height:44px}
+.bs{border:2px solid var(--ink);padding:2px 14px;min-height:44px}
+.bs:hover{background:var(--ink);color:#000}
+.log{margin-top:18px;border-top:2px dashed var(--dim);padding-top:10px}
+.log button{display:block;width:100%;text-align:left;padding:4px 6px;min-height:40px}
+.log button:hover{background:var(--ink);color:#000}
+.log i{font-style:normal;color:var(--org)}
+.dim{color:var(--dim)}
+.note{margin-top:16px;border:2px dashed var(--blu);padding:10px 12px;font-size:21px}
+.note b{font-family:"Press Start 2P",monospace;font-size:10px;font-weight:400;color:var(--blu);display:block;margin-bottom:4px}
+.note a{color:var(--blu)}
+</style>
+<main class="wrap">
+<div class="lay">
+  <section class="box story" id="story" aria-live="polite"></section>
+
+<style>
+.mapcol h3{font-size:13px;color:var(--grn)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--dim);margin:8px 0 8px;font-size:20px}
+.key span::before{content:"■ ";}
+.key .k1::before{color:var(--org)}.key .k2::before{color:var(--grn)}.key .k3::before{color:var(--mag)}
+.ly{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px dotted #444}
+.ly h4{margin:0;font-weight:400;color:var(--dim);font-size:20px}
+.ns{display:flex;flex-wrap:wrap;gap:2px 10px}
+.n{font-size:21px;padding:0 3px;min-height:30px;white-space:nowrap}
+.n::before{content:"["}.n::after{content:"]"}
+.n.tok{color:var(--blu)}
+.n.land{background:var(--org);color:#000;animation:flash .5s steps(2) 3}
+.n.reach{color:var(--grn);text-shadow:0 0 6px rgba(74,224,74,.6)}
+.n.hasd{color:var(--mag)}
+.n .d{color:var(--mag)}
+.n.land .d{color:#000}
+.n.new .nw{color:var(--pur)}
+.n.sel{outline:2px solid var(--ink)}
+.ninfo{margin-top:10px;border-top:2px dashed var(--dim);padding-top:8px;min-height:60px;font-size:22px}
+.ninfo b{color:var(--org);font-weight:400}
+@media(max-width:600px){.ly{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+  <aside class="box mapcol">
+    <h3>SYSTEM MAP</h3>
+    <div class="key"><span class="k1">change landed</span><span class="k2">cascaded</span><span class="k3">one-off drift</span></div>
+    <div id="map"></div>
+    <div class="ninfo" id="ninfo">Select any node to see what it uses and what uses it.</div>
+  </aside>
+</div>
+<p class="dim" style="margin-top:16px;font-size:20px">Sample company, screens and requests, made up for the game. Days are rough estimates. Keys: 1-3 to choose, space to go on.</p>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const N=[
+ ['brandG','Brand guidelines','brand',[]],
+ ['blue500','blue.500','prim',['brandG']],['teal500','teal.500','prim',['brandG']],['orange500','orange.500','prim',['brandG']],['gray300','gray.300','prim',['brandG']],['space3','space.3','prim',[]],['space4','space.4','prim',[]],
+ ['actPrimary','color.action.primary','sem',['blue500']],
+ ['actPromo','color.action.promo','sem',['orange500'],1],
+ ['info','color.text.info','sem',['blue500']],
+ ['borderDef','color.border.default','sem',['gray300']],
+ ['borderFocus','color.border.focus','sem',['blue500'],1],
+ ['cardPad','space.card.padding','sem',['space4']],
+ ['cardPadM','space.card.padding (mobile)','sem',['space3'],1],
+ ['campaign','campaign theme: holiday','sem',['orange500'],1],
+ ['modes','color modes: default · halloween · winter · valentine','sem',[],1],
+ ['button','Button','atom',['actPrimary']],['link','Link','atom',['info']],['input','Input','atom',['borderDef']],['badge','Badge','atom',['actPrimary']],['label','Label','atom',[]],['dropdown','Dropdown','atom',['borderDef']],
+ ['search','Search field','mol',['input','button']],['field','Form field','mol',['label','input']],['filter','Filter menu','mol',['dropdown','badge']],
+ ['nav','Nav bar','org',['search','link']],['mkt','Promo banner (marketing layer)','org',['button','label','actPromo'],1],['card','Card','org',['badge','button','label','cardPad']],['signup','Sign-up form','org',['field','button']],['fpanel','Filter panel','org',['filter','button']],
+ ['home','Home','scr',['nav','card']],['results','Search results','scr',['nav','fpanel','card']],['holiday','Holiday landing','scr',['nav','card','button']],['checkout','Sign-up','scr',['signup','link']],['saved','Saved searches','scr',['nav','card'],1],
+ ['oProject','Project','obj',['card']],['oUser','User','obj',['nav']],['oSaved','Saved search','obj',['card'],1]
+].map(([id,l,ly,u,h])=>({id,l,ly,u,h:!!h}));
+const NB=Object.fromEntries(N.map(n=>[n.id,n]));
+const LY=[['brand','Brand'],['prim','Primitives'],['sem','Semantic'],['atom','Atoms'],['mol','Molecules'],['org','Organisms'],['scr','Screens'],['obj','Objects']];
+
+const PROMO={land:['actPromo','button'],show:['actPromo'],add:{button:['actPromo']}};
+const SC={
+ promo:{lm:'Holiday storefront',h:'The holiday button',p:()=>'Marketing is running a holiday campaign. The Buy button on the Holiday landing page needs to be orange to match the ads, email and store signage. Launch is Friday.',c:[
+  {t:'Detach it and recolor',d:'Detach that one Button and paint it #F97316.',land:['holiday'],drift:[{id:'hol',at:'holiday',l:'Detached Button, hard-coded orange',k:'promo',lt:1}],now:.5,
+   why:'Done in minutes. But that Button no longer listens to the system. Nothing above it changed, and no future update will reach it.'},
+  {t:'Add a Promo variant',d:'Create color.action.promo and give Button a Promo variant.',...PROMO,now:1.5,
+   why:'The decision now lives in the system. Any screen can use Promo, code gets the same token, and future changes can find it.'},
+  {t:'Add a campaign theme',d:'Layer a holiday campaign theme over the brand, for this page only.',land:['campaign'],show:['campaign'],add:{holiday:['campaign']},now:1,
+   why:'Marketing gets exactly the orange they asked for, through the system. When the campaign ends, the theme switches off and there is nothing to hunt down.'}]},
+ promoMore:{lm:'Orange everywhere',h:'They loved it',if:h=>pick(h,'promo')===0,p:()=>'The orange button lifted holiday sign-ups. Marketing wants it on Home, Search results and Sign-up for the rest of the campaign.',c:[
+  {t:'Detach three more',d:'Same trick, three more pages.',land:['home','results','checkout'],drift:[{id:'p1',at:'home',l:'Detached Button, hard-coded orange',k:'promo',lt:1},{id:'p2',at:'results',l:'Detached Button, hard-coded orange',k:'promo',lt:1},{id:'p3',at:'checkout',l:'Detached Button, hard-coded orange',k:'promo',lt:1}],now:.75,
+   why:'This is how drift snowballs. One exception became four, and each is a separate thing someone has to remember.'},
+  {t:'Promote it properly',d:'Create the promo token and variant, then re-attach the Holiday button.',...PROMO,fix:['hol'],now:1.75,
+   why:'Their win becomes a system feature. Four pages share one Promo variant, and the next request costs zero design time.'},
+  {t:'Give marketing their own layer',d:'Build marketing components on the same foundation so they can ship campaigns on their schedule.',land:['mkt'],show:['mkt','actPromo'],fix:['hol'],now:2.5,
+   why:'Marketing moves at campaign speed without waiting on product sprints, and everything they build still stands on the same brand and tokens.'}]},
+ pad:{lm:'Roomier cards',h:'Cramped cards',p:()=>'The mobile developer reports that Cards feel cramped on small screens.',c:[
+  {t:'Override it on mobile',d:'Bump padding on the mobile Home screen only.',land:['home'],drift:[{id:'pad',at:'home',l:'Card padding overridden on mobile',k:'space',lt:1}],now:.25,
+   why:'Home looks better on mobile. Search results still look cramped, and the code now holds a magic number.'},
+  {t:'Change the token',d:'Point space.card.padding at a bigger step.',land:['cardPad'],now:.5,
+   why:'Every Card everywhere got more padding, desktop too. See how far it reached. Maybe desktop didn’t need it.'},
+  {t:'Add a mobile mode',d:'Give space.card.padding its own mobile value.',land:['cardPadM'],show:['cardPadM'],add:{card:['cardPadM']},now:1,
+   why:'Cards get roomier on mobile only, on every screen, with one decision. Desktop is untouched.'}]},
+ saved:{lm:'Saved search wing',h:'A new thing called Saved search',p:()=>'Users can now save a search and get alerts. It needs a card and a screen.',c:[
+  {t:'Draw a one-off card',d:'Design a SavedSearchCard from scratch, styles copied by eye.',land:['saved'],show:['saved'],drift:[{id:'ssc',at:'saved',l:'Custom card with copied styles',k:'color',lt:2}],now:1,
+   why:'It looks right today. But it is a lookalike: it does not use Card, so no token or component change will reach it.'},
+  {t:'Map the object first',d:'Define Saved search with OOUX, render it through Card.',land:['oSaved','card','saved'],show:['oSaved','saved'],now:1.5,
+   why:'Object: Saved search. Attributes: query, filters, alert frequency. Relationships: belongs to a User, returns Projects. CTAs: Run, Edit, Delete. It renders through Card, so it inherits everything Card gets.'},
+  {t:'Reuse the Project card',d:'It is a card already. Pour saved searches into it.',land:['saved','card'],show:['saved'],drift:[{id:'obj',at:'saved',l:'Project card showing a different object',k:'object',lt:1}],now:.5,
+   why:'Looks consistent, means the wrong thing. A Saved search is not a Project, so the fields won’t fit. Drift in meaning, not color.'}]},
+ objConf:{lm:'Wrong fields',h:'Confused users',if:h=>pick(h,'saved')===2,p:()=>'Users are lost. Saved searches show “Bid date” and “Location,” which mean nothing for a search.',c:[
+  {t:'Hide fields per card',d:'Override each card to hide the Project fields.',land:['saved'],drift:[{id:'obj2',at:'saved',l:'Project fields hidden by override',k:'object',lt:1}],now:.5,
+   why:'Two layers of patches now. The next Project card change will reshuffle what is hidden.'},
+  {t:'Model the object now',d:'Define Saved search properly, render it through Card.',land:['oSaved','card'],show:['oSaved'],fix:['obj'],now:1.5,
+   why:'The mismatch is gone. Saved search has its own attributes and CTAs, and Card shows whatever the object says.'},
+  {t:'Fork the card',d:'Duplicate Project card into SavedSearchCard and edit it.',land:['saved'],fix:['obj'],drift:[{id:'fork',at:'saved',l:'Forked copy of Card',k:'color',lt:2}],now:1,
+   why:'Fields fixed, but now two cards exist. A change to Card reaches only one of them.'}]},
+ focus:{lm:'Accessibility audit',h:'The audit',p:()=>'An audit flags the Sign-up form: the focus ring on inputs fails contrast.',c:[
+  {t:'Fix the Sign-up form',d:'Override the focus ring on the inputs the audit named.',land:['checkout'],drift:[{id:'foc',at:'checkout',l:'Focus ring overridden',k:'color',lt:1}],now:.25,
+   why:'That screen passes. The same Input still fails in the Search field and Nav bar. The audit just didn’t look there.'},
+  {t:'Fix the Input atom',d:'Update the focus style on Input itself.',land:['input'],now:.5,
+   why:'Every Input passes now. But Dropdown and Button still carry the old focus ring.'},
+  {t:'Create a focus token',d:'Add color.border.focus to every interactive atom.',land:['borderFocus'],show:['borderFocus'],add:{input:['borderFocus'],dropdown:['borderFocus'],button:['borderFocus']},now:1,
+   why:'One decision fixes focus everywhere a person can tab to. Look at the reach.'}]},
+ dropdown:{lm:'Rogue dropdown',h:'The rogue dropdown',p:()=>'A dev team built their own multi-select in code because the system Dropdown lacked one. It is already in Search results.',c:[
+  {t:'Let it ship',d:'It works. Leave it.',land:['results'],drift:[{id:'dd',at:'results',l:'Code-only multi-select, not in the system',k:'color',lt:2}],now:0,
+   why:'Figma and code now disagree. Designers don’t know it exists, and it won’t get the next token change.'},
+  {t:'Add multi-select to Dropdown',d:'Design the state, document it, map it to code.',land:['dropdown'],now:1.5,
+   why:'Their need becomes a system feature. Filter menu, Filter panel and Search results all get it the right way.'},
+  {t:'Log it as an exception',d:'Keep theirs for now, open a ticket to fold it in.',land:['results'],drift:[{id:'dd',at:'results',l:'Tracked exception, ticket open',k:'color',lt:1}],now:.25,
+   why:'Still drift, but visible drift. Someone owns it. Often the honest answer under a deadline.'}]},
+ season:{lm:'Seasonal themes',h:'Holiday season',p:()=>'Seasonal campaigns are a big part of marketing’s year: Halloween in October, winter holidays now, Valentine’s in February. The winter look goes live Monday.',c:[
+  {t:'Decorate by hand',d:'Hand-paint winter colors onto Home, Search results and the Holiday page.',land:['home','results','holiday'],drift:[{id:'th1',at:'home',l:'Hand-placed winter colors',k:'theme',lt:1},{id:'th2',at:'results',l:'Hand-placed winter colors',k:'theme',lt:1},{id:'th3',at:'holiday',l:'Hand-placed winter colors',k:'theme',lt:1}],now:1.5,
+   why:'Festive in the screenshots. But it is winter forever now, the rest of the product never changed, and Halloween means doing it all again. Try the season switch above the building.'},
+  {t:'Add theme modes',d:'Give the semantic color tokens a mode for each season.',land:['modes'],show:['modes'],add:{actPrimary:['modes']},now:2,
+   why:'Each season is one switch, and marketing can plan the next one without a design sprint. Everything built into the system changes together and switches back cleanly. Try the season switch above the building, and watch what does not follow.'},
+  {t:'Override just the Holiday page',d:'Hand-override the Holiday landing page colors for winter.',land:['holiday'],drift:[{id:'th4',at:'holiday',l:'Page-level winter override',k:'theme',lt:1}],now:.5,
+   why:'Marketing gets their page, by hand. Fine for one campaign, as long as someone remembers to take it down.'}]},
+ rebrand:{lm:'The rebrand',h:'The rebrand',p:h=>{const n=derive(h).drift.filter(d=>d.k==='color').length;return 'The brand team refreshed the guidelines: brand blue becomes teal. The system follows the brand, so everything that means “primary action” changes by Monday.'+(n?` You have ${n} color one-off${n>1?'s':''} out there. Let’s see what happens to them.`:'')},c:[
+  {t:'Change the primitive',d:'Set blue.500 to teal.',land:['blue500'],now:.25,
+   why:'Everything built on blue.500 turned teal, including things that weren’t meant to: info links use blue.500 too. Primitives are raw paint.'},
+  {t:'Repoint the semantic token',d:'Point color.action.primary at teal.500.',land:['actPrimary'],set:{actPrimary:['teal500']},now:.25,
+   why:'Only what means “primary action” changed. Info links stayed blue. This is why semantic tokens exist.'},
+  {t:'Repaint by hand',d:'Update Home, Search results and Holiday one by one.',land:['home','results','holiday'],drift:[{id:'rb1',at:'home',l:'Hard-coded teal',k:'color',lt:1},{id:'rb2',at:'results',l:'Hard-coded teal',k:'color',lt:1},{id:'rb3',at:'holiday',l:'Hard-coded teal',k:'color',lt:1}],now:2,
+   why:'Two days of clicking, three new one-offs, and Sign-up was skipped entirely.'}]}
+};
+const NOTES={
+ promo:['Brad Frost describes retailers handling seasonal promotions as a theme layer: core + brand + campaign. His example is a Valentine’s homepage with pink buttons and a different heading font.','https://bradfrost.com/blog/post/the-many-faces-of-themeable-design-systems/','The Many Faces of Themeable Design Systems'],
+ promoMore:['Adobe built its marketing system, Consonant, on top of Spectrum and added campaign components. GitHub keeps Primer Product UI for the app and Primer Brand for marketing sites. Marketing needs campaign speed, bigger imagery and CMS-friendly blocks.','https://www.devx.com/web-ui/product-design-system/','One Design System for the Product and the Marketing Site, or Two?'],
+ season:['Seasonal looks use the same structure as sub-brands and white-label themes: campaign values override or extend core and brand values.','https://bradfrost.com/blog/post/the-many-faces-of-themeable-design-systems/','The Many Faces of Themeable Design Systems'],
+ rebrand:['Wix separates foundation tokens (values) from semantic tokens (intent), so branding changes don’t mean refactoring every component.','https://dev.wix.com/docs/wix-design-system/foundations/tokens-and-theming-basics','Wix: Tokens and Theming Basics']
+};
+const ORDER=['promo','promoMore','pad','saved','objConf','focus','dropdown','season','rebrand'];
+const pick=(h,s)=>{const x=h.find(e=>e.s===s);return x?x.k:-1};
+
+function derive(h){
+  const uses={},shown=new Set();N.forEach(n=>{uses[n.id]=[...n.u];if(!n.h)shown.add(n.id)});
+  let drift=[],now=0,stale=[];
+  for(const {s,k} of h){
+    const c=SC[s].c[k];now+=c.now;
+    (c.show||[]).forEach(x=>shown.add(x));
+    for(const [id,a] of Object.entries(c.add||{}))a.forEach(x=>uses[id].includes(x)||uses[id].push(x));
+    for(const [id,a] of Object.entries(c.set||{}))uses[id]=[...a];
+    if(c.fix)drift=drift.filter(d=>!c.fix.includes(d.id));
+    if(s==='rebrand')stale=drift.filter(d=>d.k==='color');
+    (c.drift||[]).forEach(d=>drift.push({...d,s}));
+  }
+  return {uses,shown,drift,now,stale,later:drift.reduce((a,d)=>a+d.lt,0)+stale.length};
+}
+function reach(land,uses){
+  const rev={};for(const [id,a] of Object.entries(uses))a.forEach(u=>(rev[u]=rev[u]||[]).push(id));
+  const seen=new Set(),q=[...land];
+  while(q.length){const x=q.shift();(rev[x]||[]).forEach(y=>{if(!seen.has(y)&&!land.includes(y)){seen.add(y);q.push(y)}})}
+  return seen;
+}
+function next(h){for(const s of ORDER){if(pick(h,s)>=0)continue;if(SC[s].if&&!SC[s].if(h))continue;return s}return null}
+const health=D=>{const x=D.drift.length+D.stale.length;return x===0?'sound':x<=2?'fair':x<=5?'shaky':'condemned'};
+
+/* ---------- the building ---------- */
+function scene(h,curS,tokHit,ending){
+  const D=derive(h),pk=s=>pick(h,s),svg=$('#scene'),W=svg.clientWidth||900,H=340;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const BLUE='#3d6bff',TEAL='#19c2b0',ORG='#ff8a1f',PUR='#c77dff',GRN='#4ae04a',WALL='#c9b38a',WIN='#10163a',BRICK='#b5523b';
+  const rb=pk('rebrand'),sp=pk('season'),INFO=rb===0?TEAL:BLUE;
+  const TH={halloween:{P:'#ff7a00',L:['#ff7a00','#9b4dff'],deco:'pump'},winter:{P:'#d6263a',L:['#d6263a','#2fbf5a','#ffd27a'],deco:'snow'},valentine:{P:'#ff4f8b',L:['#ff4f8b','#ffd1e0'],deco:'heart'}};
+  const th=sp===1?TH[S.theme]:null;let P=(rb===0||rb===1)?TEAL:BLUE;if(th)P=th.P;
+  const wide=pk('pad')===1,x0=wide?1:2,x1=wide?39:38;
+  const f3=pk('saved')===1||pk('saved')===2,f3ok=pk('saved')===1||pk('objConf')===1||pk('objConf')===2;
+  const floors=f3?3:2,topY=3+floors*9,promoTok=pk('promo')>=1||pk('promoMore')>=1;
+  const c=Math.min((H-50)/(topY+9),W/72),ox=W/2-20*c+(W>640?c*5:0),gy=H-30;
+  const X=x=>ox+x*c,Y=y=>gy-y*c,f=n=>n.toFixed(1);
+  const R=(x,y,w,hh,fill,cl='')=>`<rect x="${f(X(x))}" y="${f(Y(y+hh))}" width="${f(w*c)}" height="${f(hh*c)}" fill="${fill}"${cl?` class="${cl}"`:''}/>`;
+  const T=(x,y,t,cl='tx',a='middle')=>`<text x="${f(X(x))}" y="${f(Y(y))}" class="${cl}" text-anchor="${a}">${t}</text>`;
+  const on=(...ss)=>ss.includes(curS)?'nw':'';
+  const dr=id=>D.drift.find(d=>d.id===id),dcl=id=>{const d=dr(id);return d&&d.s===curS?'nw':''};
+  const lab=(y,t)=>W>640?`<text x="10" y="${f(Y(y)+5)}" class="fl">${t}</text>`:'';
+  let o=`<rect x="0" y="${gy}" width="${W}" height="3" fill="#f4f4f4"/>`;
+  o+=`<rect x="0" y="${gy+3}" width="${W}" height="${H-gy-3}" fill="#3a2614"/>`;for(let i=0;i<W;i+=26)o+=`<rect x="${i+((i*7)%9)}" y="${gy+9+((i*5)%9)}" width="6" height="3" fill="${['#3d6bff','#ff8a1f','#9a9a9a'][(i/26|0)%3]}" opacity=".7"/>`;
+  if(W>640)o+=`<text x="10" y="${gy+19}" class="fl" style="fill:#f4f4f4">BRAND (the ground it stands on)</text>`;
+  /* foundation */
+  o+=R(-1,0,42,3,'#5a5a5a',tokHit?'nw':'');
+  const studs=[P,'#9a9a9a',INFO];if(promoTok)studs.push(ORG);if(pk('focus')===2)studs.push(PUR);if(pk('pad')===2)studs.push(GRN);
+  studs.forEach((col,i)=>o+=R(1+i*4.4,1,3,1,col));
+  o+=lab(1.6,'TOKENS');o+=lab(7.5,'ATOMS + MOLECULES');o+=lab(16.5,'ORGANISMS');if(f3)o+=lab(25.5,'OBJECTS');
+  /* floors */
+  const xs=wide?[4,10,25,31]:[5,11,25,31],ww=wide?5:4;
+  for(let fl=0;fl<floors;fl++){
+    const yb=3+fl*9,top=fl===2;
+    o+=R(x0,yb,x1-x0,9,WALL,top?on('saved','objConf'):on(pk('pad')===1?'pad':'-'));
+    for(let yy=yb+3;yy<yb+9;yy+=3)o+=R(x0,yy,x1-x0,.18,'#a8946c');
+    o+=R(x0-.5,yb+8.2,x1-x0+1,.8,P);
+    xs.forEach(wx=>{
+      const wrong=top&&!f3ok;
+      o+=R(wx,yb+2.5,ww,4.5,wrong?'#7a5a2a':P)+R(wx+.5,yb+3,ww-1,3.5,wrong?'#2a1a08':WIN);
+      if(wrong)o+=T(wx+ww/2,yb+4,'?','dm');
+      if((pk('focus')===1&&fl===0)||pk('focus')===2)o+=R(wx-.3,yb+2,ww+.6,.5,pk('focus')===2?PUR:P,on('focus'));
+      if(dr('obj2')&&top)o+=R(wx-.4,yb+4.4,ww+.8,.6,'#8a5a2a',dcl('obj2'))+R(wx-.4,yb+5.6,ww+.8,.6,'#8a5a2a');
+    });
+  }
+  /* door, sign, roof */
+  o+=R(18,3,4,7,P)+R(18.6,3,2.8,6.4,promoTok?ORG:'#22305a',promoTok?on('promo','promoMore'):'');
+  o+=R(15.5,10.3,9,1.4,INFO,rb===0?on('rebrand'):'')+T(20,10.55,'INFO');
+  o+=R(x0-1,topY,x1-x0+2,1.5,'#3a3a3a');
+  if(f3ok){o+=R(8,topY+1.5,.4,6,'#9a9a9a')+R(8.4,topY+5,6,2,P,on('saved','objConf'))+T(11.4,topY+5.4,'SAVED')}
+  if(th){for(let fl=0;fl<floors;fl++){const y=3+fl*9+9.1;let i=0;for(let x=x0;x<x1;x+=1.6)o+=R(x,y,.6,.6,th.L[i++%th.L.length],on('season'))}
+    if(th.deco==='snow')o+=R(x0-1,topY+1.5,x1-x0+2,.7,'#ffffff')+[x0+2,x0+9,x0+17,x0+27,x1-4].map(x=>R(x,topY+.9,.5,.7,'#ffffff')).join('');
+    if(th.deco==='pump')[x0+3,x0+15,x1-6].forEach(x=>o+=R(x,topY+1.5,2.2,1.7,'#ff7a00')+R(x+.9,topY+3.2,.4,.6,'#2fbf5a'));
+    if(th.deco==='heart')[x0+3,x0+15,x1-6].forEach(x=>o+=R(x,topY+2.6,.8,.8,'#ff4f8b')+R(x+1.2,topY+2.6,.8,.8,'#ff4f8b')+R(x,topY+2,2,.8,'#ff4f8b')+R(x+.4,topY+1.5,1.2,.6,'#ff4f8b'));}
+  /* system additions */
+  if(pk('pad')===2){o+=R(x0-8,3,8,7,WALL,on('pad'))+R(x0-8.4,9.4,8.8,.6,P);[x0-7.2,x0-4.6,x0-2].forEach(x=>o+=R(x,5.5,1.6,2.6,P)+R(x+.3,5.8,1,2,WIN));o+=T(x0-4,10.8,'mobile','fl')}
+  if(pk('promoMore')===2){const bx=x0-(pk('pad')===2?19:11);o+=R(bx-.5,0,10,3,'#5a5a5a')+R(bx+1,3,.5,4,'#9a9a9a')+R(bx+7.5,3,.5,4,'#9a9a9a')+R(bx,7,9,4,P,on('promoMore'))+R(bx+.5,7.5,8,3,ORG)+T(bx+4.5,8.3,'PROMO').replace('class="tx"','class="tx" style="fill:#000"')}
+  if(pk('dropdown')===1){o+=R(x1-3.2,3,2.6,topY-3,P,on('dropdown'));for(let y=4;y<topY-1;y+=2)o+=R(x1-2.9,y,2,1.2,'#9ad1ff')}
+  if(pk('focus')===2)for(let i=0;i<6;i++)o+=R(22+i,0,1,3-i*.5,PUR,i?'':on('focus'));
+  /* one-offs: bolted on, mismatched, they keep their own colors */
+  const marks=[],awn=(id,wx,yb)=>{if(!dr(id))return;o+=`<polygon points="${f(X(wx-.6))},${f(Y(yb+7.7))} ${f(X(wx+ww+.8))},${f(Y(yb+7.2))} ${f(X(wx+ww+1.4))},${f(Y(yb+6))} ${f(X(wx-1))},${f(Y(yb+6.7))}" fill="${ORG}"${dcl(id)?' class="nw"':''}/>`;marks.push([wx+ww/2,yb+8.6])};
+  awn('hol',xs[3],3);awn('p1',xs[0],3);awn('p2',xs[1],12);awn('p3',xs[2],12);
+  if(dr('pad')){o+=R(xs[0]-1.2,13.6,ww+2.6,6.4,'#8a8a8a',dcl('pad'))+R(xs[0]-.4,14.3,ww+1,5,WIN);marks.push([xs[0]+1,20.6])}
+  if(dr('foc')){o+=R(xs[0]-.6,5,ww+1.2,.6,'#ffd27a',dcl('foc'));marks.push([xs[0]+ww/2,10])}
+  if(dr('ssc')){o+=R(x1,3,7,6,BRICK,dcl('ssc'))+`<polygon points="${f(X(x1))},${f(Y(9))} ${f(X(x1+7.6))},${f(Y(9))} ${f(X(x1))},${f(Y(11.5))}" fill="#6a3a1a"/>`+R(x1+2.5,5,3,2.6,BLUE)+R(x1+2.9,5.4,2.2,1.8,WIN);marks.push([x1+5.5,11])}
+  if(dr('fork')){o+=R(15,topY+1.5,11,4,BRICK,dcl('fork'))+R(14.6,topY+5.3,11.8,.6,BLUE)+R(18,topY+2.5,3,2,WIN);marks.push([20.5,topY+7])}
+  const dd=dr('dd');
+  if(dd&&pk('dropdown')===0){for(let i=0;i<10&&3+i*1.6<topY;i++)o+=R(x1+7.5+(i%3)*1.2,3+i*1.6,3,.5,'#8a4a2a',i?'':dcl('dd'));o+=R(x1+11.4,3,.3,topY-4,BLUE);marks.push([x1+9,topY-.5])}
+  if(dd&&pk('dropdown')===2){for(let y=3;y<topY;y+=3)o+=R(x1+7.5,y,5,.3,'#9a9a9a',y===3?dcl('dd'):'');o+=R(x1+7.5,3,.3,topY-3,'#9a9a9a')+R(x1+12.2,3,.3,topY-3,'#9a9a9a')+R(x1+7.8,8,4.2,1.6,'#ffd27a')+T(x1+9.9,8.3,'TICKET').replace('class="tx"','class="tx" style="fill:#000"');marks.push([x1+10,topY+1])}
+  if(dr('rb1')){o+=R(18,3,4,7,TEAL,dcl('rb1'))+R(18.6,3,2.8,6.4,promoTok?ORG:'#155f58');marks.push([20,11.8])}
+  if(dr('rb2')){o+=R(xs[0],5.5,ww,4.5,TEAL,dcl('rb2'))+R(xs[0]+.5,6,ww-1,3.5,WIN)}
+  if(dr('rb3')){o+=R(x0-.5,20.2,(x1-x0+1)/2,.8,TEAL,dcl('rb3'));marks.push([x0+3,22.5])}
+  if(dr('th1')){let i=0;for(let x=x0;x<(x0+x1)/2;x+=1.6)o+=R(x,12.1,.6,.6,i++%2?'#2fbf5a':'#d6263a',i===1?dcl('th1'):'');marks.push([x0+3,13.6])}
+  if(dr('th2')){o+=R(x0-1,topY+1.5,(x1-x0)/3,.7,'#ffffff',dcl('th2'));marks.push([x0+4,topY+4])}
+  if(dr('th3')){o+=R(18.8,7.2,2.4,2.4,'#2fbf5a',dcl('th3'))+R(19.4,7.8,1.2,1.2,promoTok?ORG:'#22305a')+R(19.6,6.9,.8,.5,'#d6263a');marks.push([22.6,10])}
+  if(dr('th4')){let i=0;for(let x=(x0+x1)/2;x<x1;x+=1.6)o+=R(x,12.1,.6,.6,i++%2?'#2fbf5a':'#d6263a',i===1?dcl('th4'):'');o+=R(18.6,3,2.8,6.4,'#d6263a');marks.push([x1-4,13.6])}
+  marks.forEach(([x,y])=>o+=T(x,y,'!','dm'));
+  if(ending==='bad')o+=`<g transform="rotate(-12 ${f(X(20))} ${f(Y(topY/2))})">${R(-3,topY/2-2,46,4,'#ff4fa3')}${T(20,topY/2-1,'CONDEMNED','dm').replace('class="dm"','class="dm" style="fill:#000;font-size:16px"')}</g>`;
+  if(ending==='good')o+=R(25,topY+1.5,.4,6,'#9a9a9a')+R(25.4,topY+5,8,2,GRN)+T(29.4,topY+5.4,'OPEN').replace('class="tx"','class="tx" style="fill:#000"');
+  svg.innerHTML=o;
+}
+
+/* ---------- state + render ---------- */
+let S={hist:[],phase:'choose',pv:0,sel:null,theme:'default'};
+function render(){
+  const h=S.hist,cur=S.phase==='result'?h[h.length-1].s:next(h);
+  let D,land=[],newIds=[];
+  if(S.phase==='result'){D=derive(h.slice(0,-1).concat({s:cur,k:S.pv}));const c=SC[cur].c[S.pv];land=c.land||[];newIds=c.show||[]}
+  else D=derive(h);
+  const R=reach(land,D.uses);
+  const dAt={};D.drift.forEach(d=>(dAt[d.at]=dAt[d.at]||[]).push(d));
+  $('#map').innerHTML=LY.map(([ly,t])=>`<div class="ly"><h4>${t}</h4><div class="ns">${N.filter(n=>n.ly===ly&&D.shown.has(n.id)).map(n=>{
+    const cl=['n',ly==='prim'||ly==='sem'||ly==='brand'?'tok':'',land.includes(n.id)?'land':R.has(n.id)?'reach':'',newIds.includes(n.id)?'new':'',dAt[n.id]?'hasd':'',S.sel===n.id?'sel':''].join(' ');
+    return `<button class="${cl}" data-n="${n.id}">${n.l}${newIds.includes(n.id)?'<span class="nw">*new</span>':''}${dAt[n.id]?`<span class="d"> !${dAt[n.id].length}</span>`:''}</button>`}).join('')}</div></div>`).join('');
+  const RD=derive(h);
+  $('#sHealth').textContent=health(RD);{const n=RD.drift.length+RD.stale.length,hl=health(RD),a=RD.drift.length,m=RD.stale.length,pt=(a===1?'1 part':a+' parts')+' bolted on'+(m?`, plus ${m} the rebrand missed`:'');$('#sNote').innerHTML=(hl==='sound'?'<b>Sound:</b> everything is built into the system, so every change reaches every part.':hl==='fair'?`<b>Fair:</b> ${pt}. The building works, but future changes will miss ${n===1?'it':'those spots'}.`:hl==='shaky'?`<b>Shaky:</b> ${pt}. Changes now miss a lot, and every update means hunting down strays.`:`<b>Condemned:</b> ${pt}. Too much of the building ignores the system to pass inspection.`)+' <span>Scale: sound 0 · fair 1–2 · shaky 3–5 · condemned 6+ (bolted-on parts plus anything a rebrand missed).</span>'}$('#sDrift').textContent=RD.drift.length;$('#sNow').textContent=RD.now;$('#sLater').textContent=RD.later;
+  info(D);const RDh=health(RD);const bh=S.phase==='result'?h.slice(0,-1).concat({s:cur,k:S.pv}):h;themeUI(bh,derive(bh));scene(bh,S.phase==='result'?cur:null,land.some(id=>/brand|prim|sem/.test(NB[id].ly)),cur?null:(RDh==='shaky'||RDh==='condemned'?'bad':'good'));
+  const st=$('#story');
+  if(!cur){st.innerHTML=endHTML(RD);return}
+  const sc=SC[cur];
+  if(S.phase==='choose'){
+    st.innerHTML=`<div class="ch">Request ${h.length+1}: ${sc.lm}</div><h2>${sc.h.toUpperCase()}</h2><p class="lead">${sc.p(h)}</p><p>You may:</p>
+    <div class="opts">${sc.c.map((c,i)=>`<button class="opt" data-pick="${i}"><span>${i+1}.</span><span>${c.t}<span class="ds">${c.d} (${c.now} day${c.now===1?'':'s'})</span></span></button>`).join('')}</div>
+    <div class="ask">What is your choice? <span class="cur"></span></div>${NOTES[cur]?`<div class="note"><b>FIELD NOTE</b> ${NOTES[cur][0]} <a href="${NOTES[cur][1]}" target="_blank" rel="noopener">${NOTES[cur][2]}</a></div>`:''}${h.length?logHTML():''}`;
+  }else{
+    const mine=h[h.length-1].k,c=sc.c[S.pv],isMine=S.pv===mine,reached=[...R].map(id=>NB[id].l);
+    const before=derive(h.slice(0,-1)),addD=c.drift||[],stale=cur==='rebrand'?D.stale:[];
+    const fixed=(c.fix||[]).filter(f=>before.drift.some(d=>d.id===f));
+    st.innerHTML=`<div class="ch">${sc.lm}. ${isMine?'You chose:':'Had you chosen instead:'}</div><h2>${c.t.toUpperCase()}</h2>
+    <div class="res"><p class="lead">${c.why}</p>
+    <h3>LANDED ON</h3><p>${land.map(id=>NB[id].l).join(', ')}${reached.length?`. Cascaded to ${reached.length} more: ${reached.join(', ')}.`:'. No cascade. This change stays put.'}</p>
+    ${cur==='rebrand'&&R.has('link')?`<p class="bad">Unintended: Link and every screen using it turned teal too.</p>`:''}
+    ${addD.length?`<h3 class="bad">NEW ONE-OFFS: ${addD.length}</h3><ul>${addD.map(d=>`<li>${NB[d.at].l}: ${d.l}</li>`).join('')}</ul>`:''}
+    ${fixed.length?`<h3>ONE-OFFS PAID OFF: ${fixed.length}</h3>`:''}
+    ${stale.length?`<h3 class="bad">MISSED BY THE REBRAND: ${stale.length}</h3><ul>${stale.map(d=>`<li>${NB[d.at].l}: ${d.l} <span class="dim">(from ${SC[d.s].lm})</span></li>`).join('')}</ul>`:''}</div>
+    <div class="pills" role="group" aria-label="Compare paths">${sc.c.map((o,i)=>`<button class="pill" data-pv="${i}" aria-pressed="${i===S.pv}">${i+1}. ${i===mine?'your path':o.t}</button>`).join('')}</div>
+    <p class="dim" style="margin-top:6px">Pick another path to see where it would have landed.</p>
+    <div class="acts"><button class="bp" id="cont">${next(h)?'Next request':'Final inspection'}</button><button class="bs" data-rew="${h.length-1}">Choose again</button></div>
+    <div class="ask dim">Press SPACE BAR to continue <span class="cur"></span></div>`;
+  }
+}
+function themeUI(bh,BD){
+  const sp=pick(bh,'season'),el=$('#thm');if(sp<0){el.innerHTML='';return}
+  const nm={default:'Default',halloween:'Halloween',winter:'Winter',valentine:'Valentine’s'};
+  const off=BD.drift.filter(d=>d.k!=='theme').length;
+  const msg=sp===1?(S.theme==='default'?'Default mode. Every system part is back to normal, no cleanup needed.':`${nm[S.theme]} mode: everything built into the system switched together.`+(off?` ${off} bolted-on part${off>1?'s':''} did not, and ${off>1?'they':'it'} stick${off>1?'':'s'} out.`:''))
+    :sp===0?(S.theme==='winter'?'Only three screens got winter colors by hand. The rest of the building never got the memo.':`It is ${nm[S.theme]==='Default'?'not a holiday':nm[S.theme]}, but the hand-placed winter decorations are still up. Nothing else changed.`)
+    :(S.theme==='winter'?'One page is dressed for winter. The rest of the product is not.':`The Holiday page still says winter. Nobody took it down.`);
+  el.innerHTML=`<div class="thm"><span>Season:</span>${Object.entries(nm).map(([k,v])=>`<button class="pill" data-th="${k}" aria-pressed="${S.theme===k}">${v}</button>`).join('')}</div><div class="thmsg">${msg}</div>`;
+}
+function logHTML(){return `<div class="log"><div class="dim">Build log. Select an entry to go back and build it another way.</div>${S.hist.map((e,i)=>`<button data-rew="${i}"><i>${SC[e.s].lm}:</i> ${SC[e.s].c[e.k].t}</button>`).join('')}</div>`}
+function endHTML(D){
+  const hl=health(D),dead=hl==='shaky'||hl==='condemned';
+  const byS={};D.drift.forEach(d=>(byS[d.at]=byS[d.at]||[]).push(d));
+  return dead?`<div class="ch">Final inspection</div><h2>CONDEMNED. YOUR SYSTEM DIED OF DRIFT.</h2>
+    <p class="lead">${D.drift.length} parts were bolted on${D.stale.length?` and ${D.stale.length} missed the rebrand`:''}. You spent ${D.now} days and owe ${D.later} more to bring it up to code.</p>${driftList(byS,D)}${logHTML()}<div class="acts"><button class="bp" id="again">Build it again</button></div>`
+  :`<div class="ch">Final inspection</div><h2>CERTIFICATE OF OCCUPANCY. STRUCTURE: ${hl.toUpperCase()}.</h2>
+    <p class="lead">${D.drift.length?`${D.drift.length} part${D.drift.length>1?'s were':' was'} bolted on.`:'Not one bolted-on part. Everything was built into the structure.'} You spent ${D.now} days and owe ${D.later} later.</p>${driftList(byS,D)}
+    <p>Every request was a real need, and fast choices aren’t wrong. Untracked ones are what hurt: each bolted-on part is a place the next change won’t reach. Saying yes through the system is what makes the next yes fast.</p>${logHTML()}<div class="acts"><button class="bp" id="again">Build it again</button></div>`;
+}
+const driftList=(byS,D)=>(Object.keys(byS).length?`<div class="res"><h3 class="bad">WHERE THE DRIFT LIVES</h3><ul>${Object.entries(byS).map(([at,a])=>`<li>${NB[at].l}: ${a.map(d=>d.l).join('; ')}</li>`).join('')}</ul></div>`:'')+(D.stale.length?`<div class="res"><h3 class="bad">THE REBRAND MISSED</h3><ul>${D.stale.map(d=>`<li>${NB[d.at].l}: ${d.l}</li>`).join('')}</ul></div>`:'');
+function info(D){
+  const id=S.sel,el=$('#ninfo');if(!id||!D.shown.has(id)){el.innerHTML='Select any node to see what it uses and what uses it.';return}
+  const uses=D.uses[id].filter(x=>D.shown.has(x)).map(x=>NB[x].l);
+  const by=Object.entries(D.uses).filter(([k,a])=>a.includes(id)&&D.shown.has(k)).map(([k])=>NB[k].l);
+  const dr=D.drift.filter(d=>d.at===id);
+  el.innerHTML=`<b>${NB[id].l}</b> ${uses.length?`uses ${uses.join(', ')}`:'is a base value'}. ${by.length?`Used by ${by.join(', ')}.`:'Nothing uses it yet.'}${dr.length?`<div class="bad">One-offs here: ${dr.map(d=>d.l).join('; ')}</div>`:''}`;
+}
+const top=()=>{const s=$('#story');if(s.getBoundingClientRect().top<0)s.scrollIntoView({behavior:'smooth'})};
+function choose(k){const s=next(S.hist);if(!s)return;if(s==='season')S.theme='winter';S.hist.push({s,k});S.phase='result';S.pv=k;render();top()}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.pick!=null)choose(+t.dataset.pick);
+  else if(t.dataset.pv!=null){S.pv=+t.dataset.pv;render()}
+  else if(t.dataset.th){S.theme=t.dataset.th;render()}
+  else if(t.id==='cont'){S.phase='choose';render();top()}
+  else if(t.dataset.rew!=null){S.hist=S.hist.slice(0,+t.dataset.rew);S.phase='choose';render();top()}
+  else if(t.id==='again'||t.id==='reset'){S.theme='default';S.hist=[];S.phase='choose';S.sel=null;render();top()}
+  else if(t.dataset.n){S.sel=S.sel===t.dataset.n?null:t.dataset.n;render()}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,select'))return;
+  if(S.phase==='choose'&&/^[1-3]$/.test(e.key))choose(+e.key-1);
+  else if(S.phase==='result'&&e.key===' '){e.preventDefault();S.phase='choose';render();top()}
+  else if(S.phase==='result'&&/^[1-3]$/.test(e.key)){S.pv=+e.key-1;render()}
+});
+let rw=0;new ResizeObserver(e=>{const w=Math.round(e[0].contentRect.width);if(w!==rw){rw=w;render()}}).observe($('#scene'));
+window.claude?.hot?.snapshot?.(()=>S);
+function start(d){if(d&&Array.isArray(d.hist))S={...S,...d};render()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

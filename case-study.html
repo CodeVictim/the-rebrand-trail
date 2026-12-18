@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail Journal: The Rebrand Trail case study</title>
+<meta name="claude:search" content="A case study for The Rebrand Trail, a retro Oregon Trail style game that shows how Atomic Design, design tokens, design and tech debt, and OOUX work. Covers the spark, the problem, how the two parts play, how marketing is treated as a partner, and how it was built with two AI models. Includes a walkthrough video. Dark terminal look with pixel headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090d;--panel:#0c1017;--ink:#f3f0e6;--dim:#9aa3b2;--line:#3a4659;--grn:#4ae04a;--amb:#ff9e2c;--mag:#ff4fa3;--blu:#4fb3ff;--teal:#19c2b0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:23px/1.35 VT323,ui-monospace,monospace;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+h1,h2,h3,.px{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;line-height:1.5;margin:0}
+p{margin:0 0 .7em;max-width:66ch}
+a{color:var(--blu)}
+:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:clamp(28px,5vw,56px)}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;font:11px/1.4 "Press Start 2P",monospace;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:#000;outline:0}
+.btn.go{background:var(--grn);border-color:var(--grn);color:#000}
+.btn.go:hover,.btn.go:focus-visible{background:var(--ink);border-color:var(--ink)}
+.hero{border:4px double var(--ink);margin-top:22px;padding:clamp(22px,4vw,44px)}
+.kick{color:var(--amb);font-size:12px}
+.hero h1{font-size:clamp(20px,3.6vw,34px);color:var(--grn);margin:14px 0 18px}
+.hero .lede{font-size:clamp(24px,2.4vw,28px);max-width:52ch}
+.facts{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:18px;color:var(--dim)}
+.facts b{color:var(--ink);font-weight:400}
+</style>
+<header class="wrap top">
+  <nav class="nav" aria-label="Case study">
+    <a class="btn back-game" href="index.html">◂ BACK TO THE TRAIL</a>
+    <a class="btn go play-game" href="index.html">PLAY THE GAME ▸</a>
+  </nav>
+  <div class="hero">
+    <div class="px kick">TRAIL JOURNAL · CASE STUDY</div>
+    <h1>THE REBRAND TRAIL</h1>
+    <p class="lede">A retro, Oregon Trail style game that shows how a design system works, so people can see it instead of hearing it explained one more time.</p>
+    <div class="facts">
+      <span>Role: <b>Concept, direction and design</b></span>
+      <span>Built with: <b>Claude and Google’s Antigravity</b></span>
+      <span>Covers: <b>Atomic Design, tokens, debt, OOUX</b></span>
+      <span>Dec 2026</span>
+    </div>
+  </div>
+</header>
+
+<style>
+section{padding-top:clamp(36px,5vw,56px)}
+section h2{font-size:clamp(13px,1.6vw,16px);color:var(--grn);margin-bottom:16px}
+section h2 span{color:var(--dim)}
+.vid{border:4px double var(--ink);padding:10px;background:#000}
+.vid video{display:block;width:100%;height:auto;background:#000}
+.cap{color:var(--dim);font-size:20px;margin-top:8px}
+</style>
+<main class="wrap">
+<section aria-labelledby="h-vid">
+  <h2 id="h-vid"><span>01 ·</span> THE WALKTHROUGH</h2>
+  <div class="vid">
+    <video controls playsinline preload="metadata" poster="rebrand-trail-poster.jpg">
+      <source src="rebrand-trail-demo.mp4" type="video/mp4">
+      Your browser can’t play this video.
+    </video>
+  </div>
+  <p class="cap">76-second captioned walkthrough of both parts, with no sound. Made with Google’s Antigravity.</p>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{border:2px solid var(--line);background:var(--panel);padding:20px 22px}
+.card h3{font-size:11px;margin-bottom:12px}
+.card.p1 h3{color:var(--amb)}.card.p2 h3{color:var(--blu)}
+.card p:last-child{margin-bottom:0}
+.pull{border-left:6px solid var(--amb);padding:6px 0 6px 18px;font-size:clamp(26px,2.6vw,30px);max-width:40ch;margin:8px 0 20px}
+</style>
+<section aria-labelledby="h-spark">
+  <h2 id="h-spark"><span>02 ·</span> THE SPARK</h2>
+  <p>It started with a conversation with another designer, going through how design systems work and why they help. Somewhere in that conversation it became clear that showing it is often better than explaining each piece in words.</p>
+  <p class="pull">Design systems are easy to describe and hard to picture.</p>
+  <p>The hard part is that a design system is abstract. You can’t <em>see</em> a token change cascade through a button, a card and four screens, or a one-off override quietly drift out of sync. Explaining it again rarely helps. And for some reason, Oregon Trail was on my mind. A trail of choices, limited supplies and consequences you only feel later seemed like a fun way to explain both concepts.</p>
+</section>
+
+<section aria-labelledby="h-play">
+  <h2 id="h-play"><span>03 ·</span> HOW IT PLAYS</h2>
+  <div class="two">
+    <div class="card p1">
+      <h3>PART 1 · THE REBRAND TRAIL</h3>
+      <p><b>Atomic Design + debt.</b> Travel four quarters of real requests from Marketing, Product, Engineering, UX Research and Accessibility, ending at a Q4 rebrand.</p>
+      <p>Every choice has real alternatives. Live mini screens and a system map show where each change lands and how far it cascades, or mark it as a one-off that drifts. Sprint days, design debt and tech debt carry from quarter to quarter, and a seasonal theme switch shows what holds together and what looks way off.</p>
+    </div>
+    <div class="card p2">
+      <h3>PART 2 · OOUX CAMPAIGN PLANNER</h3>
+      <p><b>OOUX + Atomic.</b> Plan the next campaign objects first, using Sophia Prater’s ORCA method: Objects, Relationships, CTAs, Attributes.</p>
+      <p>Wire each object to Atomic components, then switch campaign ideas or themes and watch all four screens re-assemble together, with zero pages redrawn. A “skip OOUX” trap shows what breaks when everything gets poured into one card.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.rule{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:6px}
+@media(min-width:860px){.rule{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rule div{border-top:3px solid var(--teal);padding-top:10px}
+.rule b{display:block;font:10px/1.6 "Press Start 2P",monospace;color:var(--teal);margin-bottom:6px;font-weight:400}
+</style>
+<section aria-labelledby="h-mkt">
+  <h2 id="h-mkt"><span>04 ·</span> NO VILLAINS ON THIS TRAIL</h2>
+  <p>There are no villains in this game. Every team on the trail has good reasons, and several things are at play at once: the brand, the business needs, the users, and the product. A design system usually starts from the brand and lives close to it. It isn’t the brand, but it has to respect it, and it has to respect the business needs too. So every request is treated as real, and the question is always <em>how</em> the system says yes.</p>
+  <div class="rule">
+    <div><b>BRAND IS THE GROUND</b>Every screen stands on the brand. The system translates it into tokens, components and campaign themes.</div>
+    <div><b>REQUESTS ARE REAL</b>Campaigns, seasonal looks and promos are business needs, not interruptions.</div>
+    <div><b>SAY YES THROUGH THE SYSTEM</b>Campaign themes and a marketing layer let teams ship fast without bolting things on.</div>
+  </div>
+  <p style="margin-top:18px">This framing follows real practice: Brad Frost describes <a href="https://bradfrost.com/blog/post/the-many-faces-of-themeable-design-systems/">campaign themes layered over core and brand</a>, and Adobe and GitHub each run <a href="https://www.devx.com/web-ui/product-design-system/">marketing systems built on shared foundations</a>.</p>
+</section>
+
+<style>
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px dotted var(--line)}
+.steps li:last-child{border-bottom:1px dotted var(--line)}
+.steps i{font:12px/1.8 "Press Start 2P",monospace;font-style:normal;color:var(--amb)}
+.steps b{font-weight:400;color:var(--grn)}
+.tool{display:inline-block;font:9px/1.6 "Press Start 2P",monospace;padding:2px 6px;margin-left:6px;vertical-align:2px;border:1px solid}
+.tool.c{color:var(--amb)}.tool.g{color:var(--blu)}
+</style>
+<section aria-labelledby="h-built">
+  <h2 id="h-built"><span>05 ·</span> HOW IT WAS BUILT</h2>
+  <p>The idea started in Claude, but bringing in a second model, Google’s Antigravity, is what gave it focus. Working with two different models produced a sharper result than continuing to circle in one place.</p>
+  <ol class="steps">
+    <li><i>1</i><div><b>Direction</b> <span class="tool c">CLAUDE</span><br>I brought the core idea and steered each round: make it a game, not a demo; every choice should build something different; go retro instead of “modern”; include seasonal themes that only stay consistent when the system is set up right; keep it clear there are no villains, only teams with real needs.</div></li>
+    <li><i>2</i><div><b>Three iterations</b> <span class="tool c">CLAUDE</span><br>An explainer, a choose-your-own-adventure with a live system map, then an Oregon Trail style building that grew one choice at a time. Each got closer, but kept refining one concept instead of rethinking it. Claude also researched how real teams handle brand and marketing in a design system.</div></li>
+    <li><i>3</i><div><b>The handoff brief</b> <span class="tool c">CLAUDE</span><br>A one-page brief: the goal, the audience, how to treat marketing, the must-haves, what had been tried and why it fell short. It asked for two or three new concepts before building anything.</div></li>
+    <li><i>4</i><div><b>A fresh take</b> <span class="tool g">GOOGLE’S ANTIGRAVITY</span><br>Working from the brief, Google’s Antigravity produced The Rebrand Trail: a more focused two-part structure, named teams, sprint-day budgets, and every team treated as a partner. It also made the walkthrough video.</div></li>
+    <li><i>5</i><div><b>Back to document</b> <span class="tool c">CLAUDE</span><br>Claude read and played the Antigravity version, documented the project, hosted the playable game and built this case study.</div></li>
+  </ol>
+</section>
+
+<style>
+.learn{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:6px}
+@media(min-width:760px){.learn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.learn div{border:2px solid var(--line);background:var(--panel);padding:16px 18px}
+.learn b{display:block;color:var(--amb);font-weight:400;margin-bottom:4px}
+</style>
+<section aria-labelledby="h-learn">
+  <h2 id="h-learn"><span>06 ·</span> WHAT I LEARNED</h2>
+  <div class="learn">
+    <div><b>Show, don’t explain.</b>Seeing a change cascade, or drift, lands faster than another walkthrough of the theory.</div>
+    <div><b>There are no villains.</b>Brand, business needs and the system all matter. Framing every request as real keeps the lesson about the system, not about who asked.</div>
+    <div><b>When an idea circles, change the model.</b>A second model broke the loop and gave a more focused concept.</div>
+    <div><b>The brief makes the handoff.</b>Writing down the goal, the must-haves and what fell short is what let the next tool start in the right place.</div>
+  </div>
+</section>
+
+<style>
+.refs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.end{border:4px double var(--ink);margin:clamp(36px,5vw,56px) 0 clamp(40px,6vw,72px);padding:clamp(20px,3vw,32px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.end p{margin:0;font-size:clamp(24px,2.4vw,28px)}
+</style>
+<section aria-labelledby="h-refs">
+  <h2 id="h-refs"><span>07 ·</span> REFERENCES</h2>
+  <ul class="refs">
+    <li><a href="https://atomicdesign.bradfrost.com/">Atomic Design</a> by Brad Frost</li>
+    <li><a href="https://www.ooux.com/">OOUX and the ORCA process</a> by Sophia Prater</li>
+    <li><a href="https://bradfrost.com/blog/post/the-many-faces-of-themeable-design-systems/">The Many Faces of Themeable Design Systems</a>, Brad Frost</li>
+    <li><a href="https://www.devx.com/web-ui/product-design-system/">One Design System for the Product and the Marketing Site, or Two?</a>, DevX</li>
+  </ul>
+  <div class="end">
+    <p>Ready to see it for yourself?</p>
+    <a class="btn go play-game" href="index.html">HIT THE TRAIL ▸</a>
+  </div>
+</section>
+</main>
+
+<script>
+{
+  /* The game is index.html when hosted, rebrand-trail.html in the project folder. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('.back-game,.play-game').forEach(a => a.setAttribute('href', 'rebrand-trail.html'));
+  }
+}
+</script>
+</body>
+</html>
