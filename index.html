@@ -56,12 +56,12 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 /* ---------- Top HUD ---------- */
 .hud {
-  border: 3px double var(--line-hi);
+  border: 1px solid var(--line);
   background: var(--panel);
-  padding: 10px 14px;
+  padding: 9px 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 .hud-top {
   display: flex;
@@ -170,9 +170,14 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 /* ---------- Live Mini-Screens Stage ---------- */
 .stage {
-  border: 3px double var(--line-hi);
+  border: 2px solid var(--line);
   background: var(--panel);
   padding: 10px 14px 10px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.stage.focus-ring {
+  border-color: var(--amb);
+  box-shadow: 0 0 0 1px rgba(255, 158, 44, .35), 0 0 18px rgba(255, 158, 44, .12);
 }
 .stage-head {
   display: flex;
@@ -219,7 +224,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .badge-drift { background: var(--mag); color: #000; font-family: "Press Start 2P", monospace; font-size: 7.5px; padding: 2px 4px; }
 .badge-sys { background: var(--grn); color: #000; font-family: "Press Start 2P", monospace; font-size: 7.5px; padding: 2px 4px; }
 .badge-mkt { background: var(--amb); color: #000; font-family: "Press Start 2P", monospace; font-size: 7.5px; padding: 2px 4px; }
-.scr-svg { width: 100%; height: 122px; display: block; shape-rendering: crispEdges; }
+.scr-svg { width: 100%; height: 148px; display: block; shape-rendering: crispEdges; }
 .brand-ground {
   margin-top: 8px;
   padding: 5px 10px;
@@ -236,20 +241,62 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .brand-ground b { font-family: "Press Start 2P", monospace; font-size: 8.5px; color: var(--amb); font-weight: 400; }
 .season-bar .lbl.super { color: var(--grn); }
 
-/* ---------- Main 2-Column Workspace ---------- */
+/* ---------- Main Workspace ---------- */
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 @media (min-width: 960px) {
-  .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; }
+  .grid.with-map { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; }
+  .grid:not(.with-map) .story { max-width: 820px; width: 100%; margin: 0 auto; }
 }
 .box {
-  border: 3px double var(--line-hi);
+  border: 2px solid var(--line);
   background: var(--panel);
   padding: 14px 16px;
+  transition: border-color .2s, box-shadow .2s;
 }
+.box.focus-move {
+  border-color: var(--grn);
+  box-shadow: 0 0 0 1px rgba(74, 224, 74, .35), 0 0 18px rgba(74, 224, 74, .12);
+}
+.box.focus-watch {
+  border-color: var(--amb);
+  box-shadow: 0 0 0 1px rgba(255, 158, 44, .3), 0 0 16px rgba(255, 158, 44, .1);
+}
+.cue {
+  display: inline-block;
+  font-family: "Press Start 2P", monospace;
+  font-size: 8.5px;
+  padding: 2px 7px;
+  margin-right: 6px;
+  background: var(--grn);
+  color: #000;
+  vertical-align: 1px;
+}
+.cue.watch { background: var(--amb); }
+.map-dim .n:not(.land):not(.reach):not(.dep-up):not(.dep-dn):not(.sel):not(.hasd) {
+  opacity: .34;
+}
+details.fold {
+  margin-top: 10px;
+  border: 1px dashed var(--line);
+  padding: 5px 10px;
+  font-size: 19px;
+  color: var(--dim);
+}
+details.fold.note-fold { border-color: var(--blu); color: #cdd9ea; }
+details.fold summary {
+  cursor: pointer;
+  color: var(--blu);
+  font-size: 19px;
+  list-style: none;
+}
+details.fold summary::-webkit-details-marker { display: none; }
+details.fold.log-fold summary { color: var(--dim); }
+details.fold[open] summary { margin-bottom: 6px; }
+details.fold a { color: var(--blu); }
 
 /* Left: Story / Event Console */
 .kicker {
@@ -701,9 +748,9 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   <!-- STARTUP / TITLE SCREEN -->
   <section class="splash" id="splashView" aria-label="Welcome to The Rebrand Trail">
     <div class="splash-head">
-      <div class="splash-eyebrow">1985 RETRO EDITION · A TWO-PART DESIGN SYSTEM EXPEDITION</div>
+      <div class="splash-eyebrow">1985 RETRO EDITION · A DESIGN SYSTEM GAME</div>
       <h1>THE REBRAND TRAIL</h1>
-      <p class="splash-sub">Learn why Atomic Design, Tokens, Debt, and OOUX work together—first by surviving a year of real requests to the Q4 Rebrand, then by planning your next campaign without redrawing pages from scratch.</p>
+      <p class="splash-sub">See how design systems cascade — and what happens when shortcuts pile up.</p>
     </div>
 
     <div class="splash-art" aria-hidden="true">
@@ -766,22 +813,20 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
     <div class="splash-grid">
       <div class="splash-card p1">
-        <h2>PART 1 · THE REBRAND TRAIL (ATOMIC DESIGN + DEBT)</h2>
-        <p>Guide <b>live product screens</b> across 4 quarters of real requests (Marketing, Product, Eng, Accessibility) to the <b>Q4 Rebrand</b>. Every screen is wired to your Atomic system map.</p>
-        <p>Balance <b>Sprint Days</b>, <b>Design Debt</b> (what users &amp; brand feel), and <b>Tech Debt</b> (overrides that steal days from future quarters). Use <b>Compare paths</b> or rewind anytime.</p>
+        <h2>PART 1 · HIT THE TRAIL</h2>
+        <p>Survive 4 quarters of real requests to the <b>Q4 Rebrand</b>. Balance <b>Sprint Days</b>, <b>Design Debt</b>, and <b>Tech Debt</b> across live screens.</p>
       </div>
       <div class="splash-card p2">
-        <h2>PART 2 · OOUX CAMPAIGN PLANNER (ORCA × ATOMIC)</h2>
-        <p>Once your Atomic system is set up, plan your next campaign using <b>Sophia Prater’s ORCA Object Map</b> (Objects, Relationships, CTAs, Attributes) and assign Atomic components to each object.</p>
-        <p>See why you stop rethinking pages from scratch: change an object or switch campaign ideas once, and <b>all 4 screens update together with 0 pages redrawn</b>.</p>
+        <h2>PART 2 · CHART THE MAP</h2>
+        <p>Plan your next campaign with an <b>ORCA Object Map</b> + Atomic components — <b>1 edit updates all 4 screens</b> with <b>0 pages redrawn</b>.</p>
       </div>
     </div>
 
     <div class="splash-legend">
-      <span class="sw-amb"><b>Amber:</b> change landed</span>
-      <span class="sw-grn"><b>Green:</b> cascaded automatically</span>
-      <span class="sw-mag"><b>Magenta !:</b> one-off drift</span>
-      <span class="sw-blu"><b>Interactive maps:</b> click nodes or ORCA stickies live</span>
+      <span class="sw-amb"><b>Amber:</b> landed</span>
+      <span class="sw-grn"><b>Green:</b> cascaded</span>
+      <span class="sw-mag"><b>Magenta !:</b> drift</span>
+      <span class="sw-blu"><b>Click map:</b> trace links</span>
     </div>
 
     <div class="splash-cta">
@@ -800,15 +845,13 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
     <div class="hud-top">
       <div class="brand-title">
         <h1>THE REBRAND TRAIL</h1>
-        <span class="tag">4 quarters to the Q4 rebrand. Real deadlines. Real system trade-offs.</span>
       </div>
       <div class="stats" aria-live="polite">
-        <span class="stat" id="stDays">Sprint days: <b id="vDays">3.0d</b><span class="drag-tag" id="vDrag"></span></span>
+        <span class="stat" id="stDays">Days left: <b id="vDays">3.0d</b><span class="drag-tag" id="vDrag"></span></span>
         <span class="stat" id="stDD" title="UX, brand, and accessibility gaps users see">Design debt: <b id="vDD">0</b></span>
-        <span class="stat" id="stTD" title="Hard-coded overrides, forks, and code-only widgets. Every 3 pts costs -0.5d next quarter.">Tech debt: <b id="vTD">0</b></span>
+        <span class="stat" id="stTD" title="Hard-coded overrides & forks. Every 3 pts costs -0.5d next quarter.">Tech debt: <b id="vTD">0</b></span>
         <span class="stat" id="stHealth">System: <b id="vHealth">sound</b></span>
-        <span class="stat">Spent: <b id="vNow">0d</b></span>
-        <span class="stat">Owed: <b id="vLater">0d</b></span>
+        <button class="btn-sm" id="toggleMap" aria-pressed="false">System Map ▸</button>
         <button class="btn-sm" id="goPart2Hud">Chart the Map (Pt 2)</button>
         <button class="btn-sm" id="howTo">Start screen</button>
         <button class="btn-sm" id="reset">Start over</button>
@@ -821,35 +864,34 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   </header>
 
   <!-- LIVE MINI-SCREENS -->
-  <section class="stage" aria-label="Live product screens">
+  <section class="stage" id="stageBox" aria-label="Live product screens">
     <div class="stage-head">
-      <h2>LIVE PRODUCT SCREENS (WATCH CHANGES CASCADE OR DRIFT)</h2>
-      <div class="stage-msg dim" id="stageMsg">Every screen is built from the tokens, atoms, and objects below.</div>
+      <h2><span class="cue watch" id="stageCue" hidden>▸ WATCH</span>LIVE SCREENS</h2>
+      <div class="stage-msg dim" id="stageMsg">Wired to your tokens, atoms, and objects below.</div>
     </div>
     <div class="screens" id="screens"></div>
     <div class="brand-ground">
       <span><b>BRAND FOUNDATION (MARKETING + BRAND)</b> — Every screen stands on your brand.</span>
-      <span>The design system translates Brand into Tokens, Components &amp; Campaign Themes so every team ships faster.</span>
     </div>
   </section>
 
   <!-- WORKSPACE -->
-  <main class="grid">
+  <main class="grid" id="p1Grid">
     <section class="box story" id="story" aria-live="polite"></section>
-    <aside class="box mapcol" aria-label="Atomic and OOUX system map">
-      <h3>ATOMIC + OOUX SYSTEM MAP</h3>
+    <aside class="box mapcol" id="mapBox" hidden aria-label="Atomic and OOUX system map">
+      <h3><span class="cue watch" id="mapCue" hidden>▸ CASCADE</span>SYSTEM MAP</h3>
       <div class="key">
-        <span class="k1">change landed</span>
-        <span class="k2">cascaded / used by</span>
+        <span class="k1">landed</span>
+        <span class="k2">cascaded</span>
         <span class="k4">uses</span>
-        <span class="k3">one-off drift</span>
+        <span class="k3">drift</span>
       </div>
       <div id="map"></div>
-      <div class="ninfo" id="ninfo">Click any node to light up its connections and see which screens depend on it.</div>
+      <div class="ninfo" id="ninfo">Click any node to trace what depends on it.</div>
     </aside>
   </main>
 
-  <footer class="foot">Sample company, screens, and requests. Keys: 1–4 to choose or compare paths · Space to continue.</footer>
+  <footer class="foot">Keys: 1–4 to choose or compare · Space to continue.</footer>
   </div>
 
   <!-- PART 2: OOUX CAMPAIGN PLANNER -->
@@ -857,17 +899,16 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
     <header class="hud">
       <div class="hud-top">
         <div class="brand-title">
-          <h1>PART 2: OOUX CAMPAIGN PLANNER</h1>
-          <span class="tag">Plan the Spring Campaign with Objects (ORCA) first, then assign Atomic components.</span>
+          <h1>PART 2: CHART THE MAP (OOUX)</h1>
         </div>
         <div class="stats" aria-live="polite">
           <span class="stat good">Objects: <b id="p2ObjCount">3/3</b></span>
           <span class="stat" id="p2AlignStat">Alignment: <b id="p2Align">clean</b></span>
-          <span class="stat good" title="Every object edit updates every screen automatically—no redrawing pages from scratch">Pages redrawn: <b id="p2Redrawn">0</b></span>
+          <span class="stat good" title="Every object edit updates every screen automatically">Pages redrawn: <b id="p2Redrawn">0</b></span>
           <span class="stat good" id="p2LevStat" hidden>Leverage: <b id="p2Lev">0 → 0</b></span>
           <button class="btn-sm" id="goPart1">◂ Part 1: Trail</button>
           <button class="btn-sm" id="goSplashP2">Start screen</button>
-          <button class="btn-sm" id="p2Reset">Reset Part 2</button>
+          <button class="btn-sm" id="p2Reset">Reset</button>
         </div>
       </div>
       <div class="trail-row">
@@ -878,20 +919,19 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
     <section class="stage" aria-label="Auto-assembled campaign screens">
       <div class="stage-head">
-        <h2>4 CAMPAIGN SCREENS (AUTO-ASSEMBLED FROM YOUR OOUX OBJECTS)</h2>
-        <div class="stage-msg" id="p2StageMsg">Change an object or component below and watch every screen using it update together.</div>
+        <h2>4 CAMPAIGN SCREENS</h2>
+        <div class="stage-msg" id="p2StageMsg">Edit an object or component below — every screen updates together.</div>
       </div>
       <div class="screens" id="p2Screens"></div>
       <div class="brand-ground">
-        <span><b>TEAL BRAND + OOUX + ATOMIC</b> — Define the real-world objects once, wire them to Atomic components, and every screen stays in sync.</span>
-        <span>Click any ORCA card on the right to see which screens display it.</span>
+        <span><b>OOUX + ATOMIC</b> — Define objects once, wire to Atomic components, never redraw pages from scratch.</span>
       </div>
     </section>
 
-    <main class="grid">
-      <section class="box story" id="p2Work" aria-live="polite"></section>
+    <main class="grid with-map">
+      <section class="box story focus-move" id="p2Work" aria-live="polite"></section>
       <aside class="box mapcol" aria-label="Interactive ORCA Object Map Table">
-        <h3>ORCA OBJECT MAP (CLICK STICKIES TO EDIT LIVE)</h3>
+        <h3>ORCA OBJECT MAP (CLICK STICKIES)</h3>
         <div class="orca-proc"><b>Official OOUX ORCA Rounds (<a href="https://www.ooux.com/" target="_blank" rel="noopener">ooux.com</a>):</b> 1. Discovery → 2. Requirements → 3. Prioritization → 4. Representation · <a href="https://www.ooux.com/resources/the-orca-process" target="_blank" rel="noopener">Read the ORCA guide ↗</a></div>
         <div class="orca-key">
           <span class="ok-o">Blue: Objects &amp; Nested</span>
@@ -986,7 +1026,7 @@ const PROMO = { land: ['actPromo', 'button'], show: ['actPromo'], add: { button:
 const SC = {
   promo: {
     q: 1, who: 'Marketing', lm: 'Holiday storefront', h: 'The holiday button',
-    p: () => 'Marketing is launching a major holiday campaign Friday. The Buy button on Holiday Landing needs to be orange to match the ads, emails, and store signage—but our system doesn’t have a campaign layer ready yet.',
+    p: () => 'Friday holiday launch: Holiday Landing needs an orange Buy button, but our system has no campaign layer yet.',
     c: [
       {
         t: 'Detach it and recolor', d: 'Detach that one Button and paint it #F97316.',
@@ -1199,7 +1239,7 @@ const SC = {
   },
   season: {
     q: 3, who: 'Marketing', lm: 'Seasonal themes', h: 'Holiday season arrives',
-    p: () => 'Seasonal campaigns drive a huge share of the year: Halloween in October, Winter now, Valentine’s in February. Winter goes live Monday—how does the system support it?',
+    p: () => 'Halloween, Winter, and Valentine’s campaigns run all year. Winter launches Monday — how does the system support it?',
     c: [
       {
         t: 'Decorate three screens by hand', d: 'Hand-paint winter colors onto Home, Search Results, and Holiday.',
@@ -1227,8 +1267,8 @@ const SC = {
     q: 4, who: 'Brand + Marketing', lm: 'The Rebrand', h: 'Q4 LANDMARK: THE REBRAND',
     p: h => {
       const n = derive(h).drift.filter(d => d.k === 'color').length;
-      return 'Brand & Marketing launched a refreshed identity: brand blue becomes TEAL. Everything meaning “primary action” rolls out Monday morning.'
-        + (n ? ` Watch closely: ${n} earlier color one-off${n > 1 ? 's are' : ' is'} still out on your screens—let’s see if the new brand reaches them.` : ' Your wagon has zero color drift—let’s see how cleanly the system delivers their new brand.');
+      return 'Brand blue becomes TEAL on Monday. Every “primary action” must flip.'
+        + (n ? ` You have ${n} color one-off${n > 1 ? 's' : ''} out there — watch what gets missed.` : ' Zero color drift — watch how clean this is.');
     },
     c: [
       {
@@ -1267,7 +1307,7 @@ const NOTES = {
 const ORDER = ['promo', 'promoMore', 'pad', 'saved', 'objConf', 'focus', 'fort', 'dropdown', 'focusFollowup', 'season', 'rebrand'];
 
 /* ---------- State & Graph Derivation ---------- */
-let S = { started: false, view: 'splash', hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default' };
+let S = { started: false, view: 'splash', showMap: false, hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default' };
 
 const pick = (h, s) => { const x = h.find(e => e.s === s); return x ? x.k : -1; };
 
@@ -1638,7 +1678,7 @@ function render() {
   // HUD stats
   const hl = health(RD);
   $('#vDays').textContent = cur ? `${RD.qDays.toFixed(1)}d` : 'DONE';
-  $('#vDrag').textContent = (cur && RD.drag > 0) ? ` (-${RD.drag}d tech drag)` : '';
+  $('#vDrag').textContent = (cur && RD.drag > 0) ? ` (-${RD.drag}d drag)` : '';
   $('#stDays').className = 'stat ' + (RD.qDays < 0 ? 'bad' : RD.qDays <= 1 ? 'warn' : 'good');
   $('#vDD').textContent = RD.designDebt;
   $('#stDD').className = 'stat ' + (RD.designDebt === 0 ? 'good' : RD.designDebt <= 2 ? 'warn' : 'bad');
@@ -1646,8 +1686,22 @@ function render() {
   $('#stTD').className = 'stat ' + (RD.techDebt === 0 ? 'good' : RD.techDebt <= 2 ? 'warn' : 'tech');
   $('#vHealth').textContent = hl;
   $('#stHealth').className = 'stat ' + (hl === 'sound' ? 'good' : hl === 'fair' ? 'warn' : 'bad');
-  $('#vNow').textContent = `${RD.now}d`;
-  $('#vLater').textContent = `${RD.later}d`;
+
+  // Active focus spotlight ("where to look") + Carmen Sandiego-style System Map toggle
+  const isResult = S.phase === 'result' && !!cur;
+  const isChoose = S.phase === 'choose' && !!cur;
+  $('#p1Grid').classList.toggle('with-map', S.showMap);
+  $('#mapBox').hidden = !S.showMap;
+  const tm = $('#toggleMap');
+  if (tm) {
+    tm.setAttribute('aria-pressed', String(S.showMap));
+    tm.textContent = S.showMap ? 'Hide Map ▾' : 'System Map ▸';
+  }
+  $('#story').classList.toggle('focus-move', isChoose);
+  $('#stageBox').classList.toggle('focus-ring', isResult);
+  $('#mapBox').classList.toggle('focus-watch', S.showMap && (isResult || !!S.sel));
+  $('#stageCue').hidden = !isResult;
+  $('#mapCue').hidden = !isResult;
 
   // Trail progress bar
   const activeQ = cur ? SC[cur].q : 5;
@@ -1692,10 +1746,12 @@ function render() {
   // Live Mini-Screens
   renderScreens(bh, D, land, R, selDown);
 
-  // System Map
+  // System Map (dim uninvolved nodes when a change lands or node is selected)
   const dAt = {};
   D.drift.forEach(d => (dAt[d.at] = dAt[d.at] || []).push(d));
-  $('#map').innerHTML = LY.map(([ly, t]) =>
+  const mapEl = $('#map');
+  mapEl.classList.toggle('map-dim', land.length > 0 || !!S.sel);
+  mapEl.innerHTML = LY.map(([ly, t]) =>
     `<div class="ly"><h4>${t}</h4><div class="ns">${N.filter(n => n.ly === ly && D.shown.has(n.id)).map(n => {
       const cl = [
         'n',
@@ -1723,7 +1779,7 @@ function render() {
   if (S.phase === 'choose') {
     st.innerHTML = `
       <div class="kicker">
-        <span>${QUARTERS[sc.q - 1].name} · STOP ${stopNum} · ${sc.lm}</span>
+        <span><span class="cue">▸ YOUR MOVE</span>${QUARTERS[sc.q - 1].name} · STOP ${stopNum}</span>
         <span class="who">${sc.who}</span>
       </div>
       <h2 class="${sc.isFort ? 'fort' : ''}">${sc.h.toUpperCase()}</h2>
@@ -1737,8 +1793,7 @@ function render() {
           <span class="cost ${over ? 'over' : ''}">${cost}d${over ? ' CRUNCH' : ''}</span>
         </button>`;
       }).join('')}</div>
-      <div class="ask">What is your choice? <span class="cur"></span></div>
-      ${NOTES[cur] ? `<div class="note"><b>FIELD NOTE</b> ${NOTES[cur][0]} <a href="${NOTES[cur][1]}" target="_blank" rel="noopener">${NOTES[cur][2]}</a></div>` : ''}
+      ${NOTES[cur] ? `<details class="fold note-fold"><summary>▸ Field note (${NOTES[cur][2]})</summary>${NOTES[cur][0]} <a href="${NOTES[cur][1]}" target="_blank" rel="noopener">Read more ↗</a></details>` : ''}
       ${h.length ? renderLog() : ''}
     `;
   } else {
@@ -1800,9 +1855,9 @@ function renderNodeInfo(D) {
 }
 
 function renderLog() {
-  return `<div class="log"><div class="log-h">Trail log (click any stop to rewind and try another path):</div><div class="log-list">${
+  return `<details class="fold log-fold"><summary>↺ Trail log (${S.hist.length} stop${S.hist.length > 1 ? 's' : ''} — rewind)</summary><div class="log-list">${
     S.hist.map((e, i) => `<button class="log-btn" data-rew="${i}"><i>${SC[e.s].lm}:</i> ${SC[e.s].c[e.k].t}</button>`).join('')
-  }</div></div>`;
+  }</div></details>`;
 }
 
 function renderEnding(D) {
@@ -2331,6 +2386,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button');
   if (!t || t.disabled) return;
   if (t.id === 'startTrail') { S.started = true; S.view = 'part1'; render(); }
+  else if (t.id === 'toggleMap') { S.showMap = !S.showMap; render(); }
   else if (t.id === 'howTo' || t.id === 'goSplashP2' || t.id === 'goSplashEnd' || t.id === 'goSplashP2End') { S.view = 'splash'; render(); }
   else if (t.id === 'goPart2Splash' || t.id === 'goPart2Hud' || t.id === 'goPart2End') { S.view = 'part2'; render(); }
   else if (t.id === 'goPart1' || t.id === 'goPart1End') { S.started = true; S.view = 'part1'; render(); }
@@ -2355,7 +2411,7 @@ document.addEventListener('click', e => {
   else if (t.id === 'p2TestEnds') { P2.attrs.offer.ends = !P2.attrs.offer.ends; P2.edits++; P2.screensUpdated += 4; P2.tested.ends = true; render(); }
   else if (t.id === 'p2TestTheme') { P2.theme = P2.theme === 'flash' ? 'teal' : 'flash'; P2.edits++; P2.screensUpdated += 4; P2.tested.theme = true; render(); }
   else if (t.id === 'splashReset') {
-    S = { started: true, view: 'part1', hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default' };
+    S = { started: true, view: 'part1', showMap: false, hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default' };
     render();
   }
   else if (t.dataset.pick != null) choose(+t.dataset.pick);
@@ -2369,7 +2425,7 @@ document.addEventListener('click', e => {
     render();
   }
   else if (t.id === 'again' || t.id === 'reset') {
-    S = { started: true, view: 'part1', hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default' };
+    S = { started: true, view: 'part1', showMap: false, hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default' };
     render();
   }
   else if (t.dataset.n) {
