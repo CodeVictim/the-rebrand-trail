@@ -82,9 +82,9 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .stats {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-wrap: wrap;
-  font-size: 21px;
+  font-size: 20px;
 }
 .stat { display: inline-flex; align-items: baseline; gap: 5px; }
 .stat b { font-weight: 400; color: var(--amb); }
@@ -93,6 +93,113 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .stat.bad b { color: var(--mag); }
 .stat.tech b { color: var(--pur); }
 .drag-tag { color: var(--pur); font-size: 17px; }
+.office-scene {
+  border: 2px solid var(--line);
+  background: #06090f;
+  padding: 6px;
+  margin: 0 0 10px;
+}
+.office-scene svg { width: 100%; height: 112px; display: block; shape-rendering: crispEdges; }
+.office-scene.hero { border-color: var(--grn); padding: 8px; margin: 4px 0 14px; }
+.office-scene.hero.stressed { border-color: var(--amb); }
+.office-scene.hero.bad { border-color: var(--mag); }
+.office-scene.hero svg { height: 205px; }
+.grid.fullscreen .story { max-width: 960px; width: 100%; margin: 0 auto; }
+.grid.carmen-mode .story { max-width: 1080px; width: 100%; margin: 0 auto; }
+
+/* ---------- Carmen Sandiego Left-Image / Right-Choices Layout ---------- */
+.carmen {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: 16px;
+  align-items: stretch;
+}
+@media (max-width: 820px) { .carmen { grid-template-columns: minmax(0, 1fr); } }
+.carmen-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.carmen-loc {
+  background: #000;
+  border: 2px solid var(--line-hi);
+  padding: 6px 10px;
+  text-align: center;
+}
+.carmen-loc b {
+  display: block;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  color: var(--ink);
+  letter-spacing: .5px;
+}
+.carmen-loc span {
+  display: block;
+  font-size: 19px;
+  color: var(--amb);
+  margin-top: 2px;
+}
+.carmen-art {
+  border: 3px solid var(--line-hi);
+  background: #05080d;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.carmen-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: pixelated;
+}
+.carmen-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+}
+.carmen-talk {
+  border: 2px solid var(--line-hi);
+  background: #070a10;
+  padding: 12px 14px;
+}
+.carmen-talk h2 { margin-bottom: 6px; }
+.carmen-talk .lead { margin-bottom: 0; font-size: 22px; }
+.carmen-menu {
+  border: 2px solid var(--grn);
+  background: #070a10;
+  padding: 10px 12px;
+}
+.carmen-menu .opts { margin: 0; gap: 5px; }
+.crt-led {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--grn);
+  box-shadow: 0 0 6px var(--grn);
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+.q-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.q-stat {
+  border: 1px solid var(--line);
+  background: #0a0f17;
+  padding: 8px 10px;
+}
+.q-stat .ql { font-size: 16px; color: var(--dim); display: block; }
+.q-stat .qv { font-family: "Press Start 2P", monospace; font-size: 13px; color: var(--ink); margin-top: 3px; display: block; }
+.q-stat.good .qv { color: var(--grn); }
+.q-stat.warn .qv { color: var(--amb); }
+.q-stat.bad .qv { color: var(--mag); }
+.q-stat.tech .qv { color: var(--pur); }
 .ledger {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -194,8 +301,8 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 .screens {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
 }
 .scr-card {
   border: 2px solid var(--line);
@@ -205,7 +312,57 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   flex-direction: column;
   gap: 5px;
   transition: border-color .15s;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
 }
+.scr-card:hover { border-color: var(--ink); }
+.spot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 12px;
+  margin: 10px 0 6px;
+  padding: 10px 12px;
+  border: 2px solid var(--amb);
+  background: #090d14;
+  align-items: start;
+}
+@media (max-width: 680px) { .spot { grid-template-columns: minmax(0, 1fr); } }
+.spot-svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 180 / 114;
+  display: block;
+  shape-rendering: crispEdges;
+  border: 1px solid var(--line);
+  background: #070a10;
+}
+.spot-meta h4 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  color: var(--amb);
+  margin: 0 0 6px;
+}
+.spot-lbl { font-size: 16px; color: var(--dim); margin: 6px 0 3px; text-transform: uppercase; letter-spacing: .5px; }
+.spot-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.stag {
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  font-size: 17px;
+  color: #cdd6e3;
+  background: #0f1520;
+}
+.stag.hit { border-color: var(--amb); background: #261b0b; color: var(--amb); }
+.stag.casc { border-color: var(--grn); background: #0c2112; color: var(--grn); }
+.stag.drf { border-color: var(--mag); background: #260d19; color: var(--mag); }
+.spot-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.spot-tab {
+  border: 1px solid var(--line);
+  padding: 1px 7px;
+  font-size: 16px;
+  color: var(--dim);
+}
+.spot-tab[aria-pressed="true"] { border-color: var(--amb); background: var(--amb); color: #000; }
 .scr-card.hit { border-color: var(--amb); animation: pulse .45s steps(2) 3; }
 .scr-card.casc { border-color: var(--grn); }
 .scr-card.drifted { border-color: var(--mag); }
@@ -224,7 +381,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .badge-drift { background: var(--mag); color: #000; font-family: "Press Start 2P", monospace; font-size: 7.5px; padding: 2px 4px; }
 .badge-sys { background: var(--grn); color: #000; font-family: "Press Start 2P", monospace; font-size: 7.5px; padding: 2px 4px; }
 .badge-mkt { background: var(--amb); color: #000; font-family: "Press Start 2P", monospace; font-size: 7.5px; padding: 2px 4px; }
-.scr-svg { width: 100%; height: 148px; display: block; shape-rendering: crispEdges; }
+.scr-svg { width: 100%; height: 106px; display: block; shape-rendering: crispEdges; }
 .brand-ground {
   margin-top: 8px;
   padding: 5px 10px;
@@ -387,8 +544,25 @@ details.fold a { color: var(--blu); }
 .pill[aria-pressed="true"] { background: var(--ink); color: #000; }
 
 .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
-.bp { background: var(--grn); color: #000; padding: 5px 16px; min-height: 38px; font-size: 22px; }
+.bp {
+  background: var(--grn);
+  color: #000;
+  padding: 8px 18px;
+  min-height: 42px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10.5px;
+  box-shadow: 0 0 12px rgba(74, 224, 74, .35);
+}
 .bp:hover, .bp:focus-visible { background: #7af27a; outline: 0; }
+.res-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.res-top-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .bs { border: 2px solid var(--line-hi); padding: 3px 12px; min-height: 38px; font-size: 20px; }
 .bs:hover, .bs:focus-visible { background: var(--ink); color: #000; outline: 0; }
 
@@ -748,73 +922,91 @@ details.fold a { color: var(--blu); }
   <!-- STARTUP / TITLE SCREEN -->
   <section class="splash" id="splashView" aria-label="Welcome to The Rebrand Trail">
     <div class="splash-head">
-      <div class="splash-eyebrow">1985 RETRO EDITION · A DESIGN SYSTEM GAME</div>
+      <div class="splash-eyebrow">1995 OFFICE CRT EDITION · ⚙ WIDGET WORKS → ⚡ SPARK</div>
       <h1>THE REBRAND TRAIL</h1>
-      <p class="splash-sub">See how design systems cascade — and what happens when shortcuts pile up.</p>
+      <p class="splash-sub"><b>YOUR ROLE:</b> You work for <b>Widget Works</b>, evolving into its new name and brand, <b>⚡ Spark</b> — changing not just the logo, but its colors and how it approaches its products. Maintain the new design system as teams get used to it, balancing department goals and dev timelines while keeping drift and Design &amp; Tech Debt down through Q4.</p>
     </div>
 
     <div class="splash-art" aria-hidden="true">
       <svg viewBox="0 0 760 112" role="presentation">
-        <!-- Night sky stars -->
-        <rect x="44" y="14" width="3" height="3" fill="#4fb3ff"/>
-        <rect x="168" y="10" width="3" height="3" fill="#f3f0e6"/>
-        <rect x="312" y="18" width="3" height="3" fill="#4ae04a"/>
-        <rect x="492" y="12" width="3" height="3" fill="#f3f0e6"/>
-        <rect x="646" y="16" width="3" height="3" fill="#19c2b0"/>
-        <!-- Distant pixel mountains -->
-        <polygon points="520,76 585,26 650,76" fill="#132234"/>
-        <polygon points="610,76 680,18 750,76" fill="#0f2d2e"/>
-        <polygon points="668,28 680,18 692,28" fill="#19c2b0"/>
-        <!-- Ground & Brand soil -->
-        <rect x="0" y="76" width="760" height="3" fill="#e8e4d8"/>
-        <rect x="0" y="79" width="760" height="33" fill="#1e150e"/>
-        <!-- Trail dashes -->
-        <rect x="20" y="88" width="16" height="3" fill="#4fb3ff"/>
-        <rect x="52" y="88" width="16" height="3" fill="#4fb3ff"/>
-        <rect x="84" y="88" width="16" height="3" fill="#4fb3ff"/>
-        <rect x="195" y="88" width="16" height="3" fill="#4ae04a"/>
-        <rect x="227" y="88" width="16" height="3" fill="#4ae04a"/>
-        <rect x="259" y="88" width="16" height="3" fill="#4ae04a"/>
-        <rect x="350" y="88" width="16" height="3" fill="#ff9e2c"/>
-        <rect x="382" y="88" width="16" height="3" fill="#ff9e2c"/>
-        <rect x="414" y="88" width="16" height="3" fill="#ff9e2c"/>
-        <rect x="515" y="88" width="16" height="3" fill="#19c2b0"/>
-        <rect x="547" y="88" width="16" height="3" fill="#19c2b0"/>
-        <rect x="579" y="88" width="16" height="3" fill="#19c2b0"/>
-        <!-- Milestone posts -->
-        <text x="58" y="106" fill="#9aa3b2" font-family="VT323,monospace" font-size="16" text-anchor="middle">Q1 SPRING</text>
-        <text x="235" y="106" fill="#9aa3b2" font-family="VT323,monospace" font-size="16" text-anchor="middle">Q2 SUMMER</text>
-        <text x="395" y="106" fill="#9aa3b2" font-family="VT323,monospace" font-size="16" text-anchor="middle">Q3 HOLIDAYS</text>
-        <text x="675" y="106" fill="#19c2b0" font-family="Press Start 2P,monospace" font-size="9" text-anchor="middle">★ Q4 REBRAND</text>
-        <!-- Pixel covered wagon (carrying UI screens!) -->
-        <g transform="translate(108,34)">
-          <!-- Canopy -->
-          <rect x="6" y="4" width="54" height="22" fill="#f3f0e6"/>
-          <rect x="10" y="0" width="46" height="4" fill="#f3f0e6"/>
-          <!-- Mini token stripes on canopy -->
-          <rect x="14" y="10" width="10" height="8" fill="#3d6bff"/>
-          <rect x="28" y="10" width="10" height="8" fill="#ff9e2c"/>
-          <rect x="42" y="10" width="10" height="8" fill="#19c2b0"/>
-          <!-- Wagon bed -->
-          <rect x="2" y="26" width="64" height="10" fill="#a0642a"/>
-          <rect x="66" y="30" width="14" height="3" fill="#a0642a"/>
-          <!-- Wheels -->
-          <rect x="10" y="34" width="12" height="12" fill="#e8e4d8"/>
-          <rect x="13" y="37" width="6" height="6" fill="#06090f"/>
-          <rect x="46" y="34" width="12" height="12" fill="#e8e4d8"/>
-          <rect x="49" y="37" width="6" height="6" fill="#06090f"/>
+        <!-- Office cubicle wall -->
+        <rect x="0" y="0" width="760" height="84" fill="#141b26"/>
+        <rect x="0" y="82" width="760" height="3" fill="#3a4659"/>
+        <!-- Desk surface -->
+        <rect x="0" y="85" width="760" height="27" fill="#2e2218"/>
+        <rect x="0" y="85" width="760" height="2" fill="#5c4632"/>
+        <!-- Left cubicle corkboard / sticky notes (OOUX & Tokens!) -->
+        <rect x="26" y="14" width="136" height="58" fill="#231c15" stroke="#5c4632" stroke-width="2"/>
+        <rect x="34" y="22" width="24" height="18" fill="#4fb3ff"/>
+        <rect x="64" y="22" width="24" height="18" fill="#ffd84d"/>
+        <rect x="94" y="22" width="24" height="18" fill="#ff77b7"/>
+        <rect x="124" y="22" width="24" height="18" fill="#4ae04a"/>
+        <rect x="34" y="46" width="52" height="18" fill="#ff9e2c"/>
+        <rect x="94" y="46" width="54" height="18" fill="#19c2b0"/>
+        <text x="94" y="11" fill="#9aa3b2" font-family="VT323,monospace" font-size="13" text-anchor="middle">TOKENS + ORCA BOARD</text>
+
+        <!-- Centerpiece: Chunky 90s Beige CRT Monitor on Desk -->
+        <g transform="translate(274,8)">
+          <!-- Monitor outer casing -->
+          <rect x="0" y="0" width="196" height="70" fill="#c9c2b0"/>
+          <rect x="4" y="4" width="188" height="62" fill="#aba390"/>
+          <!-- Dark CRT glass screen -->
+          <rect x="12" y="8" width="172" height="48" fill="#071018"/>
+          <!-- Mini live UI screens glowing inside the CRT! -->
+          <rect x="18" y="13" width="36" height="38" fill="#101b2c" stroke="#4fb3ff"/>
+          <rect x="22" y="18" width="20" height="4" fill="#19c2b0"/>
+          <rect x="22" y="38" width="26" height="7" fill="#ff9e2c"/>
+          <rect x="59" y="13" width="36" height="38" fill="#101b2c" stroke="#4ae04a"/>
+          <rect x="63" y="18" width="20" height="4" fill="#19c2b0"/>
+          <rect x="63" y="38" width="26" height="7" fill="#19c2b0"/>
+          <rect x="100" y="13" width="36" height="38" fill="#101b2c" stroke="#ff9e2c"/>
+          <rect x="104" y="18" width="26" height="4" fill="#ff9e2c"/>
+          <rect x="104" y="38" width="26" height="7" fill="#ff9e2c"/>
+          <rect x="141" y="13" width="36" height="38" fill="#101b2c" stroke="#c77dff"/>
+          <rect x="145" y="18" width="22" height="4" fill="#c77dff"/>
+          <rect x="145" y="38" width="26" height="7" fill="#19c2b0"/>
+          <!-- Power LED & brand badge -->
+          <rect x="174" y="59" width="6" height="4" fill="#4ae04a"/>
+          <rect x="12" y="59" width="34" height="3" fill="#5b5548"/>
+          <!-- Monitor stand -->
+          <rect x="66" y="70" width="64" height="8" fill="#9a9280"/>
+          <rect x="46" y="76" width="104" height="4" fill="#c9c2b0"/>
         </g>
-        <!-- Rebrand Town Signpost -->
-        <rect x="673" y="48" width="4" height="28" fill="#9aa3b2"/>
-        <rect x="640" y="40" width="70" height="14" fill="#19c2b0"/>
-        <text x="675" y="50" fill="#000" font-family="Press Start 2P,monospace" font-size="7" text-anchor="middle">TEAL CITY</text>
+
+        <!-- Keyboard & Mouse on desk -->
+        <rect x="292" y="92" width="160" height="13" fill="#c9c2b0"/>
+        <rect x="298" y="95" width="148" height="7" fill="#7c7668"/>
+        <rect x="470" y="93" width="18" height="12" fill="#c9c2b0"/>
+        <rect x="470" y="93" width="18" height="4" fill="#9a9280"/>
+
+        <!-- Steaming Coffee Mug on left of desk -->
+        <rect x="210" y="76" width="20" height="22" fill="#f3f0e6"/>
+        <rect x="230" y="80" width="6" height="12" fill="none" stroke="#f3f0e6" stroke-width="2"/>
+        <rect x="214" y="80" width="12" height="6" fill="#19c2b0"/>
+        <!-- Steam pixels -->
+        <rect x="215" y="68" width="2" height="5" fill="#9aa3b2"/>
+        <rect x="221" y="64" width="2" height="7" fill="#9aa3b2"/>
+
+        <!-- Right side: Office Wall Calendar (Q1 -> Q4 REBRAND!) -->
+        <rect x="556" y="14" width="178" height="60" fill="#0d131d" stroke="#3a4659" stroke-width="2"/>
+        <rect x="556" y="14" width="178" height="15" fill="#19c2b0"/>
+        <text x="645" y="25" fill="#000" font-family="Press Start 2P,monospace" font-size="7.5" text-anchor="middle">YEARLY ROADMAP</text>
+        <rect x="564" y="36" width="36" height="14" fill="#182234" stroke="#4fb3ff"/>
+        <text x="582" y="46" fill="#4fb3ff" font-family="VT323,monospace" font-size="13" text-anchor="middle">Q1</text>
+        <rect x="606" y="36" width="36" height="14" fill="#182234" stroke="#4ae04a"/>
+        <text x="624" y="46" fill="#4ae04a" font-family="VT323,monospace" font-size="13" text-anchor="middle">Q2</text>
+        <rect x="648" y="36" width="36" height="14" fill="#182234" stroke="#ff9e2c"/>
+        <text x="666" y="46" fill="#ff9e2c" font-family="VT323,monospace" font-size="13" text-anchor="middle">Q3</text>
+        <rect x="690" y="36" width="36" height="14" fill="#19c2b0"/>
+        <text x="708" y="46" fill="#000" font-family="VT323,monospace" font-size="13" text-anchor="middle">Q4★</text>
+        <text x="645" y="66" fill="#9aa3b2" font-family="VT323,monospace" font-size="14" text-anchor="middle">WIDGET WORKS → ⚡ SPARK</text>
       </svg>
     </div>
 
     <div class="splash-grid">
       <div class="splash-card p1">
         <h2>PART 1 · HIT THE TRAIL</h2>
-        <p>Survive 4 quarters of real requests to the <b>Q4 Rebrand</b>. Balance <b>Sprint Days</b>, <b>Design Debt</b>, and <b>Tech Debt</b> across live screens.</p>
+        <p>Survive 4 quarters of real requests to the <b>Q4 Rebrand</b>. Balance <b>Sprint Days</b>, <b>Design Debt</b>, and <b>Tech Debt</b> to unlock the <b>Clean Launch</b> &amp; <b>Stakeholder Bonuses</b>.</p>
       </div>
       <div class="splash-card p2">
         <h2>PART 2 · CHART THE MAP</h2>
@@ -847,9 +1039,10 @@ details.fold a { color: var(--blu); }
         <h1>THE REBRAND TRAIL</h1>
       </div>
       <div class="stats" aria-live="polite">
-        <span class="stat" id="stDays">Days left: <b id="vDays">3.0d</b><span class="drag-tag" id="vDrag"></span></span>
-        <span class="stat" id="stDD" title="UX, brand, and accessibility gaps users see">Design debt: <b id="vDD">0</b></span>
-        <span class="stat" id="stTD" title="Hard-coded overrides & forks. Every 3 pts costs -0.5d next quarter.">Tech debt: <b id="vTD">0</b></span>
+        <span class="stat" id="stDays" title="Dedicated Rebrand & Design System Sprint Days left this quarter (15d/quarter). Overspending drains Trust.">Days left: <b id="vDays">15d</b><span class="drag-tag" id="vDrag"></span></span>
+        <span class="stat good" id="stTrust" title="Stakeholder & team trust. Going into Crunch drains Trust — hit 0 and the system gets paused!">Trust: <b id="vTrust">4/5</b></span>
+        <span class="stat" id="stDD" title="Design Debt: UX, brand, and accessibility gaps users see">Design debt: <b id="vDD">0</b></span>
+        <span class="stat" id="stTD" title="Tech Debt: Hard-coded overrides & forks. Every 2 pts costs -1d next quarter.">Tech debt: <b id="vTD">0</b></span>
         <span class="stat" id="stHealth">System: <b id="vHealth">sound</b></span>
         <button class="btn-sm" id="toggleMap" aria-pressed="false">System Map ▸</button>
         <button class="btn-sm" id="goPart2Hud">Chart the Map (Pt 2)</button>
@@ -859,23 +1052,10 @@ details.fold a { color: var(--blu); }
     </div>
     <div class="trail-row">
       <div class="trail-track" id="trailTrack" aria-label="Trail progress"></div>
-      <div class="season-bar" id="seasonBar"></div>
     </div>
   </header>
 
-  <!-- LIVE MINI-SCREENS -->
-  <section class="stage" id="stageBox" aria-label="Live product screens">
-    <div class="stage-head">
-      <h2><span class="cue watch" id="stageCue" hidden>▸ WATCH</span>LIVE SCREENS</h2>
-      <div class="stage-msg dim" id="stageMsg">Wired to your tokens, atoms, and objects below.</div>
-    </div>
-    <div class="screens" id="screens"></div>
-    <div class="brand-ground">
-      <span><b>BRAND FOUNDATION (MARKETING + BRAND)</b> — Every screen stands on your brand.</span>
-    </div>
-  </section>
-
-  <!-- WORKSPACE -->
+  <!-- WORKSPACE (TOP: Carmen Sandiego choices / Result + Zoomed Spotlight) -->
   <main class="grid" id="p1Grid">
     <section class="box story" id="story" aria-live="polite"></section>
     <aside class="box mapcol" id="mapBox" hidden aria-label="Atomic and OOUX system map">
@@ -890,6 +1070,10 @@ details.fold a { color: var(--blu); }
       <div class="ninfo" id="ninfo">Click any node to trace what depends on it.</div>
     </aside>
   </main>
+
+  <div class="brand-ground" id="brandGround">
+    <span><b>BRAND FOUNDATION: ⚙ WIDGET WORKS (BLUE) → ⚡ SPARK (Q4 TEAL)</b> — Build today’s requests through the system so they flip cleanly.</span>
+  </div>
 
   <footer class="foot">Keys: 1–4 to choose or compare · Space to continue.</footer>
   </div>
@@ -955,49 +1139,43 @@ const $ = s => document.querySelector(s);
 /* ---------- Atomic + OOUX System Graph ---------- */
 const N = [
   ['brandG', 'Brand guidelines', 'brand', []],
-  ['blue500', 'blue.500', 'prim', ['brandG']],
-  ['teal500', 'teal.500', 'prim', ['brandG']],
-  ['orange500', 'orange.500', 'prim', ['brandG']],
+  ['blue500', 'widget.blue.500', 'prim', ['brandG']],
+  ['teal500', 'spark.teal.500', 'prim', ['brandG']],
+  ['teal700', 'spark.teal.700 (a11y)', 'prim', ['brandG'], 1],
+  ['orange500', 'promo.orange.500', 'prim', ['brandG']],
   ['gray300', 'gray.300', 'prim', ['brandG']],
-  ['space3', 'space.3', 'prim', []],
-  ['space4', 'space.4', 'prim', []],
 
   ['actPrimary', 'color.action.primary', 'sem', ['blue500']],
-  ['actPromo', 'color.action.promo', 'sem', ['orange500'], 1],
-  ['info', 'color.text.info', 'sem', ['blue500']],
+  ['textLink', 'color.text.link', 'sem', ['blue500']],
+  ['brandMkt', 'color.brand.campaign', 'sem', ['teal500'], 1],
+  ['themeSlot', 'theme.whitelabel.slot', 'sem', ['brandG'], 1],
   ['borderDef', 'color.border.default', 'sem', ['gray300']],
-  ['borderFocus', 'color.border.focus', 'sem', ['blue500'], 1],
-  ['cardPad', 'space.card.padding', 'sem', ['space4']],
-  ['cardPadM', 'space.card.padding (mobile)', 'sem', ['space3'], 1],
-  ['campaign', 'campaign theme: holiday', 'sem', ['orange500'], 1],
-  ['modes', 'theme modes: seasons', 'sem', ['brandG'], 1],
+  ['statusTok', 'color.status.semantic', 'sem', ['brandG'], 1],
 
   ['button', 'Button', 'atom', ['actPrimary']],
-  ['link', 'Link', 'atom', ['info']],
-  ['input', 'Input', 'atom', ['borderDef']],
-  ['badge', 'Badge', 'atom', ['actPrimary']],
-  ['label', 'Label', 'atom', []],
-  ['dropdown', 'Dropdown', 'atom', ['borderDef']],
+  ['link', 'Link', 'atom', ['textLink']],
+  ['input', 'Text Field', 'atom', ['borderDef']],
+  ['badge', 'Status Badge', 'atom', ['actPrimary']],
+  ['logoAtom', 'Brand Logo & Look', 'atom', ['brandG']],
 
-  ['search', 'Search field', 'mol', ['input', 'button']],
-  ['field', 'Form field', 'mol', ['label', 'input']],
-  ['filter', 'Filter menu', 'mol', ['dropdown', 'badge']],
+  ['field', 'Form Field', 'mol', ['input', 'button']],
+  ['modal', 'Dialog Modal', 'mol', ['button', 'borderDef']],
+  ['table', 'Data Table', 'mol', ['badge', 'button']],
 
-  ['nav', 'Nav bar', 'org', ['search', 'link']],
-  ['mkt', 'Promo banner (mkt layer)', 'org', ['button', 'label', 'actPromo'], 1],
-  ['card', 'Card', 'org', ['badge', 'button', 'label', 'cardPad']],
-  ['signup', 'Sign-up form', 'org', ['field', 'button']],
-  ['fpanel', 'Filter panel', 'org', ['filter', 'button']],
+  ['nav', 'Nav Bar', 'org', ['logoAtom', 'link', 'button']],
+  ['form', 'Address & Signup Form', 'org', ['field', 'button']],
+  ['hero', 'Campaign Hero', 'org', ['button', 'brandMkt']],
+  ['emailTpl', 'Transactional Email', 'org', ['logoAtom', 'button', 'link']],
 
-  ['oProject', 'Project', 'obj', ['card']],
-  ['oUser', 'User', 'obj', ['nav']],
-  ['oSaved', 'Saved search', 'obj', ['card'], 1],
+  ['oBilling', 'Billing (Paid)', 'obj', ['badge'], 1],
+  ['oProject', 'Project (In progress)', 'obj', ['table', 'badge']],
+  ['oUser', 'User (Online)', 'obj', ['nav', 'badge']],
 
-  ['home', 'Home', 'scr', ['nav', 'card', 'oProject']],
-  ['results', 'Search results', 'scr', ['nav', 'fpanel', 'card', 'oProject']],
-  ['holiday', 'Holiday landing', 'scr', ['nav', 'card', 'button']],
-  ['checkout', 'Sign-up', 'scr', ['signup', 'link']],
-  ['saved', 'Saved searches', 'scr', ['nav', 'card'], 1]
+  ['home', 'Home', 'scr', ['nav', 'modal', 'oProject']],
+  ['forms', 'Forms & Sign-up', 'scr', ['nav', 'form']],
+  ['campaign', 'Campaign', 'scr', ['nav', 'hero']],
+  ['tables', 'Tables & Status', 'scr', ['nav', 'table', 'oProject']],
+  ['email', 'Email & Settings', 'scr', ['emailTpl', 'oUser']]
 ].map(([id, l, ly, u, h]) => ({ id, l, ly, u, h: !!h }));
 
 const NB = Object.fromEntries(N.map(n => [n.id, n]));
@@ -1013,340 +1191,503 @@ const LY = [
 ];
 
 const QUARTERS = [
-  { id: 1, name: 'Q1 SPRING', budget: 3.0 },
-  { id: 2, name: 'Q2 SUMMER', budget: 3.0 },
-  { id: 3, name: 'Q3 FALL', budget: 3.0 },
-  { id: 4, name: 'Q4 WINTER', budget: 2.0 },
-  { id: 5, name: '★ REBRAND', budget: 0 }
+  { id: 1, name: 'Q1 SPRING', budget: 15 },
+  { id: 2, name: 'Q2 CAMPAIGNS', budget: 15 },
+  { id: 3, name: 'Q3 LONG MIDDLE', budget: 15 },
+  { id: 4, name: 'Q4 ⚡ SPARK', budget: 15 },
+  { id: 5, name: '★ LAUNCHED', budget: 0 }
 ];
 
-const PROMO = { land: ['actPromo', 'button'], show: ['actPromo'], add: { button: ['actPromo'] } };
-
-/* ---------- Trail Stops / Scenarios ---------- */
+/* ---------- 12-Stop + 3-Side-Quest Widget Works -> Spark Timeline ---------- */
 const SC = {
-  promo: {
-    q: 1, who: 'Marketing', lm: 'Holiday storefront', h: 'The holiday button',
-    p: () => 'Friday holiday launch: Holiday Landing needs an orange Buy button, but our system has no campaign layer yet.',
+  hexHunt: {
+    q: 1, who: 'Engineering', lm: 'The Hex Hunt', h: 'The Hex Hunt',
+    p: () => 'A dev tries to adjust one shade of Widget Blue and finds 412 hard-coded color hex values scattered through the app. Cutover is three quarters away.',
     c: [
       {
-        t: 'Detach it and recolor', d: 'Detach that one Button and paint it #F97316.',
-        land: ['holiday'], drift: [{ id: 'hol', at: 'holiday', l: 'Detached orange Buy button', k: 'color', lt: 1 }], now: .5,
-        why: 'Shipped in half a day so Marketing hit Friday’s launch! Because the system wasn’t ready for campaigns yet, that Button had to be detached—now future updates will skip past it.'
+        t: 'Tokenize it all', d: 'Map every hex to a semantic token now.',
+        land: ['actPrimary', 'textLink'], now: 6, ddDelta: -1, tdDelta: -1, trustDelta: 1,
+        why: 'Nothing looks different today — and that’s the win. The Spark Teal swap later is now a single token file, and you’ll skip Ghost Blue in Q2.'
       },
       {
-        t: 'Add a Promo variant', d: 'Create color.action.promo and add a Promo variant to Button.',
-        ...PROMO, now: 1.5,
-        why: 'Campaign launched on Friday—and now Promo lives in the system! Marketing can reuse it on any screen without waiting on a custom build.'
+        t: 'Top screens only', d: 'Tokenize the 5 busiest screens; leave settings & emails.',
+        land: ['home', 'forms'], drift: [{ id: 'hexPart', at: 'email', l: 'Hard-coded Widget Blue in settings & emails', k: 'color', lt: 1, dd: 0, td: 1 }], now: 3,
+        why: 'Main screens are tokenized, but settings and emails still carry hard-coded Widget Blue. Expect Ghost Blue to pop up in Q2.'
       },
       {
-        t: 'Add a Campaign Theme layer', d: 'Layer a holiday campaign theme over the brand for Holiday Landing.',
-        land: ['campaign'], show: ['campaign'], add: { holiday: ['campaign'] }, now: 1.0,
-        why: 'Marketing gets the exact orange they need through a theme layer. When the promo ends, it switches off in one click—and the next campaign takes minutes.'
+        t: 'Find-and-replace at launch', d: '“We’ll just swap Blue for Teal in Q4.”',
+        land: ['email'], drift: [{ id: 'hexNone', at: 'email', l: '412 hard-coded Widget Blue hexes', k: 'color', lt: 2, dd: 0, td: 1 }], now: 0, trustDelta: -1,
+        why: 'Zero days today, but 412 raw hex values stay buried in code. Ghost Blue will haunt Q2 and launch-week contrast fixes will cost double.'
       }
     ]
   },
-  promoMore: {
-    q: 1, who: 'Marketing', lm: 'Orange everywhere', h: 'They loved it!',
-    if: h => pick(h, 'promo') === 0,
-    p: () => 'The orange button lifted holiday sign-ups! Marketing wants to roll that win out to Home, Search Results, and Sign-up for the rest of the campaign.',
+  textFields: {
+    q: 1, who: 'Product', lm: 'Three Text Fields', h: 'Three text fields walk into a form',
+    p: () => 'Product needs a new address form. The app already has three text field components, each with different padding, errors, and labels.',
     c: [
       {
-        t: 'Detach three more', d: 'Same fast trick on three more screens.',
-        land: ['home', 'results', 'checkout'],
-        drift: [
-          { id: 'p1', at: 'home', l: 'Detached orange CTA', k: 'color', lt: 1 },
-          { id: 'p2', at: 'results', l: 'Detached orange CTA', k: 'color', lt: 1 },
-          { id: 'p3', at: 'checkout', l: 'Detached orange CTA', k: 'color', lt: 1 }
-        ], now: .5,
-        why: 'Campaign is live today, but without system support one workaround became four hard-coded buttons someone has to hunt down when the promo ends.'
+        t: 'Consolidate to one', d: 'Merge into one Text Field atom with variants.',
+        land: ['input', 'field'], now: 6, ddDelta: -1, tdDelta: -1, trustDelta: 1,
+        why: 'Every form now shares height, labels, and error styles. Future form requests ship cleanly in a fraction of the time.'
       },
       {
-        t: 'Promote to a Promo variant', d: 'Create color.action.promo, add Button variant, re-attach Holiday.',
-        ...PROMO, fix: ['hol'], now: 1.5,
-        why: 'Marketing’s conversion win becomes a shared system capability. All four screens share one Promo token and the earlier drift is gone.'
+        t: 'Pick the best, deprecate the rest', d: 'Use the newest field for new work; clean up old ones later.',
+        land: ['forms'], drift: [{ id: 'tfDep', at: 'forms', l: '2 deprecated text fields waiting for cleanup', k: 'space', lt: 1, dd: 0, td: 1 }], now: 2,
+        why: 'The new form looks right, while older forms still mismatch. Adds cleanup work to Q4’s Cleanup Sprint.'
       },
       {
-        t: 'Build a Marketing Layer', d: 'Add campaign blocks on the same Brand + Token foundation.',
-        land: ['mkt'], show: ['mkt', 'actPromo'], add: { holiday: ['mkt'] }, fix: ['hol'], now: 2.0,
-        why: 'Marketing superpower unlocked (like Adobe Consonant & GitHub Primer Brand): Marketing ships at campaign speed on their own blocks while staying anchored to the shared brand and tokens.'
+        t: 'Build a fourth', d: '“Make one that fits this form.”',
+        land: ['forms'], drift: [{ id: 'tf4', at: 'forms', l: '4th one-off text field style', k: 'space', lt: 2, dd: 1, td: 1 }], now: 2,
+        why: 'A 4th label style appears on Forms, and Q4’s Cleanup Sprint just got +2d heavier.'
       }
     ]
   },
-  pad: {
-    q: 1, who: 'Mobile Eng', lm: 'Cramped cards', h: 'Cards feel cramped on mobile',
-    p: () => 'The mobile developer reports that Cards feel squished on small screens. Users are mis-tapping buttons.',
+  sqBooth: {
+    q: 1, who: '★ SIDE QUEST', lm: 'The Booth Demo', h: '★ SIDE QUEST: THE BOOTH DEMO',
+    isFort: true, scene: 'sideQuest',
+    p: () => 'The CEO landed a keynote at the year’s biggest trade show in 10 days and wants a sneak peek of Spark Teal running in the real product.',
     c: [
       {
-        t: 'Override Home mobile only', d: 'Bump padding on the mobile Home screen in CSS.',
-        land: ['home'], drift: [{ id: 'pad', at: 'home', l: 'Card padding overridden on Home', k: 'space', lt: 1 }], now: .5,
-        why: 'Home breathes better, fast. Search Results is still cramped, and code now hides a one-off magic number.'
+        t: 'Demo-only theme', d: 'Throwaway Spark Teal theme on a separate demo build.',
+        land: ['teal500'], now: 5, trustDelta: 1,
+        why: 'The booth laptop shines in Spark Teal while production stays safe (+1 Trust) — and it exposes un-tokenized blue early!'
       },
       {
-        t: 'Change space.card.padding', d: 'Point the token at a larger spacing step globally.',
-        land: ['cardPad'], now: .5,
-        why: 'Every Card everywhere got wider padding—including Desktop, which didn’t need it. Watch the blast radius!'
+        t: 'Polished mockups', d: 'Show crisp design slides instead of live production.',
+        land: [], now: 2,
+        why: 'Fast and zero risk to production. The keynote slides look great without touching app code.'
       },
       {
-        t: 'Add a mobile token mode', d: 'Give space.card.padding its own mobile value.',
-        land: ['cardPadM'], show: ['cardPadM'], add: { card: ['cardPadM'] }, now: 1.5,
-        why: 'Cards get roomier on mobile across every screen with one decision, while Desktop stays crisp.'
+        t: 'Ship a Teal toggle to production', d: '“Customers will love a preview.”',
+        land: ['home'], drift: [{ id: 'boothProd', at: 'home', l: 'Half-Teal preview toggle in production', k: 'color', lt: 1, dd: 1, td: 1 }], now: 3, trustDelta: -1,
+        why: 'Real customers hit a half-Blue, half-Teal app — expect “broken colors” support tickets in Q2 (-1 Trust).'
       }
     ]
   },
-  saved: {
-    q: 2, who: 'Product', lm: 'Saved search', h: 'A new thing: Saved search',
-    p: () => 'Users can now save a search and get alerts. It needs a card and a brand-new Saved Searches screen.',
+  brandIdentity: {
+    q: 2, who: 'Marketing & Brand', lm: 'Logo & Look', h: 'The New Logo & Look-and-Feel',
+    p: () => 'The new ⚡ Spark logo, type scale, and sharper look-and-feel just got board sign-off! Marketing needs it live ASAP for campaigns and the company wants to see Spark taking shape — right in the middle of Q2 work.',
     c: [
       {
-        t: 'Draw a one-off card', d: 'Build a custom SavedSearchCard from scratch, styles copied by eye.',
-        land: ['saved'], show: ['saved'], drift: [{ id: 'ssc', at: 'saved', l: 'Lookalike card (not using Card)', k: 'color', lt: 2, dd: 1, td: 2 }], now: 1.0,
-        why: 'Looks right today. But it is a lookalike—not wired to Card—so future token and rebrand changes won’t reach it.'
+        t: 'Build a shared Logo & Look-and-Feel kit', d: 'Create one &lt;BrandLogo&gt; atom & style tokens (takes real Sprint Days away from other Q2 work).',
+        land: ['logoAtom', 'nav'], now: 6, ddDelta: -1, tdDelta: -1, trustDelta: 1,
+        why: 'Big Q2 time investment (6d), and it pays off right away: every screen gets the crisp ⚡ Spark logo & sharp look-and-feel (+1 Trust), Marketing gets the official kit ASAP, and “Live by Friday” drops to 2d!'
       },
       {
-        t: 'Map the Object first (OOUX)', d: 'Define Saved search (query, filters, alerts, Run/Edit) and render through Card.',
-        land: ['oSaved', 'card', 'saved'], show: ['oSaved', 'saved'], add: { saved: ['oSaved'] }, now: 1.5,
-        why: 'ORCA in action: Object = Saved search; Attributes = query, filters, alert cadence; CTAs = Run, Edit, Delete. Rendered via Card, so it inherits every system update.'
+        t: 'Swap the logo on Home & Marketing only', d: 'Show ⚡ Spark on top-traffic pages ASAP; leave Forms, Tables & Email on Widget for now.',
+        land: ['home', 'campaign'], drift: [{ id: 'logoSplit', at: 'tables', l: 'Old Widget logo still on Forms, Tables & Email', k: 'color', lt: 1, dd: 1, td: 0 }], now: 3,
+        why: 'Marketing gets the new logo on Home & Campaign fast — but customers see ⚡ Spark on some screens and ⚙ Widget on Forms, Tables, and Emails.'
       },
       {
-        t: 'Pour into the Project card', d: 'It’s already a card—just drop Saved searches into Project card.',
-        land: ['saved', 'card'], show: ['saved'], drift: [{ id: 'obj', at: 'saved', l: 'Project fields shown on Saved search', k: 'object', lt: 1, dd: 2, td: 0 }], now: .5,
-        why: 'Consistent paint, wrong meaning. Look at the Saved Searches screen: it shows “BID DATE” and “LOC” for a search query! Pure Design Debt (drift in meaning, not code).'
+        t: 'Email the logo file to teams', d: 'Send out the PNG/SVG pack and let each team drop it in and tweak styles themselves.',
+        land: ['campaign', 'forms'], drift: [{ id: 'logoPng', at: 'forms', l: 'Stretched / mismatched DIY logo files across teams', k: 'color', lt: 2, dd: 1, td: 1 }], now: 1, trustDelta: -1,
+        why: 'Almost free today (1d), but squished logos and inconsistent headers pop up across screens (-1 Trust) and add +2d to Q4’s Cleanup Sprint.'
       }
     ]
   },
-  objConf: {
-    q: 2, who: 'UX Research', lm: 'Confused users', h: 'Users are lost on Saved searches',
-    if: h => pick(h, 'saved') === 2,
-    p: () => 'Support tickets are pouring in. Saved Searches show “Bid date” and “Location,” which make no sense for a search alert.',
+  liveFriday: {
+    q: 2, who: 'Marketing', lm: 'Live by Friday', h: 'Live by Friday',
+    p: () => 'A major campaign launches Friday and Marketing wants the campaign signup page in Spark Teal now — four months before the product rebrands.',
     c: [
       {
-        t: 'Hide fields per card', d: 'Add per-card overrides to hide the Project fields.',
-        land: ['saved'], drift: [{ id: 'obj2', at: 'saved', l: 'Project fields hidden by override', k: 'object', lt: 1, dd: 1, td: 2 }], now: .5,
-        why: 'Two layers of patches now. The next update to Project card will scramble what gets hidden.'
+        t: 'Publish shared brand tokens', d: 'Marketing uses real Spark Teal tokens while product stays Blue.',
+        land: ['brandMkt', 'hero'], show: ['brandMkt'], add: { hero: ['brandMkt'] }, nowFn: (D, h) => pick(h, 'brandIdentity') === 0 ? 2 : 3, ddDelta: -1, trustDelta: 1,
+        why: 'Marketing ships Friday in real Spark Teal (+1 Trust)! And your Teal tokens get battle-tested four months before cutover.'
       },
       {
-        t: 'Model Saved search with OOUX', d: 'Define Saved search properly and render through Card.',
-        land: ['oSaved', 'card'], show: ['oSaved'], add: { saved: ['oSaved'] }, fix: ['obj'], now: 1.5,
-        why: 'The mismatch disappears. Saved search owns its own attributes and CTAs while still riding on shared Card.'
+        t: 'Marketing styles it themselves', d: 'Agency builds the campaign page independently.',
+        land: ['campaign'], drift: [{ id: 'mktTwoTeal', at: 'campaign', l: 'Slightly different agency Teal', k: 'color', lt: 1, dd: 1, td: 0 }], now: 0,
+        why: 'Zero engineering days today — but the campaign page uses a slightly different Teal, so two Teals will clash at cutover.'
       },
       {
-        t: 'Fork Project card', d: 'Duplicate Project card into SavedSearchCard and edit labels.',
-        land: ['saved'], fix: ['obj'], drift: [{ id: 'fork', at: 'saved', l: 'Forked copy of Card', k: 'color', lt: 2, dd: 1, td: 2 }], now: 1.0,
-        why: 'Labels fixed, but now two separate Cards exist. Any future change to Card only updates one of them.'
+        t: 'Copy product buttons & recolor', d: 'Grab app buttons and hard-code Teal in campaign code.',
+        land: ['campaign'], drift: [{ id: 'btnClone', at: 'campaign', l: 'Forked Teal button copy in campaign', k: 'color', lt: 2, dd: 1, td: 1 }], now: 2,
+        why: 'Live by Friday, but forked button code rarely stays put — watch for Campaign Clones to spread in Q3.'
       }
     ]
   },
-  focus: {
-    q: 2, who: 'Accessibility', lm: 'Focus audit', h: 'The accessibility audit',
-    p: () => 'An audit flags the Sign-up form: keyboard focus rings on inputs fail contrast. Launch is blocked until it is cleared.',
+  modalGap: {
+    q: 2, who: 'QA', lm: 'Modal Gap', h: 'The modal that wouldn’t shrink',
+    p: () => 'QA files a bug: a short confirmation dialog has a huge empty gap. The coded min-height came from the random frame size a designer drew on canvas.',
     c: [
       {
-        t: 'Request a launch waiver', d: 'Ship Friday with a temporary legal waiver and a ticket for next quarter.',
-        land: ['checkout'], drift: [{ id: 'focW', at: 'checkout', l: 'Unresolved focus contrast (waiver)', k: 'a11y', lt: 2, dd: 2, td: 1 }], now: 0,
-        why: 'Zero days today—you hit Friday’s launch. But keyboard users are still locked out across every screen, and that waiver has an expiration date.'
+        t: 'Trace it and remove it', d: 'Confirm no rule exists and delete the bogus min-height.',
+        land: ['modal'], now: 3, ddDelta: -1, tdDelta: -1, trustDelta: 1,
+        why: 'Every dialog hugs its content cleanly (+1 Trust), and “where did this number come from?” becomes part of design review.'
       },
       {
-        t: 'Patch Sign-up form only', d: 'Override the focus ring on Sign-up inputs to pass the re-test.',
-        land: ['checkout'], drift: [{ id: 'foc', at: 'checkout', l: 'Hard-coded focus ring on Sign-up', k: 'color', lt: 1 }], now: .5,
-        why: 'Sign-up passes today. The exact same Input still fails in Search and Nav—the audit just didn’t check those screens yet.'
+        t: 'Patch this one dialog', d: 'Override height on Home’s modal only.',
+        land: ['home'], drift: [{ id: 'modPatch', at: 'home', l: 'Height override on one modal', k: 'space', lt: 1, dd: 0, td: 1 }], now: 1,
+        why: 'One dialog looks fixed, six others still have the giant gap, and code now holds a one-off override.'
       },
       {
-        t: 'Fix the Input atom', d: 'Update focus contrast on the Input atom itself.',
-        land: ['input'], now: 1.0,
-        why: 'Every Input across the product passes now. Still, Dropdown and Button carry the old low-contrast ring.'
-      },
-      {
-        t: 'Create color.border.focus', d: 'Add a semantic focus token and wire it to Input, Dropdown, and Button.',
-        land: ['borderFocus'], show: ['borderFocus'], add: { input: ['borderFocus'], dropdown: ['borderFocus'], button: ['borderFocus'] }, now: 1.5,
-        why: 'One semantic token fixes keyboard focus everywhere a person can tab. Look how far that cascaded—and no follow-up audit will catch you.'
+        t: 'Update the design file to match', d: '“Code is the truth now.”',
+        land: ['home'], drift: [{ id: 'modGap', at: 'home', l: 'Giant empty gap codified in Figma', k: 'space', lt: 1, dd: 1, td: 0 }], now: 1,
+        why: 'Designers now draw gappy dialogs on purpose, and every new screen inherits the accidental gap.'
       }
     ]
   },
-  fort: {
-    q: 3, who: 'Fort Refactor', lm: 'Fort Refactor', h: 'Pit stop: Fort Refactor',
-    isFort: true,
-    if: h => derive(h, false).drift.length > 0,
+  ghostBlue: {
+    q: 2, who: 'Engineering', lm: 'The Ghost Blue', h: 'Branch: The Ghost Blue',
+    if: h => pick(h, 'hexHunt') === 1 || pick(h, 'hexHunt') === 2,
+    p: () => 'The Spark Teal preview build is 80% teal — but old Widget Blue keeps haunting error states, chart legends, email footers, and one very loud settings page.',
+    c: [
+      {
+        t: 'Stop and tokenize the rest', d: 'Finish what Stop 1 started and wipe out Ghost Blue.',
+        land: ['actPrimary', 'textLink'], fix: ['hexPart', 'hexNone'], now: 6, ddDelta: -1, tdDelta: -1, trustDelta: 1,
+        why: 'Every stray Widget Blue is gone from the preview build (+1 Trust), and Q4 cutover is back on track.'
+      },
+      {
+        t: 'Global find-and-replace', d: 'Blindly swap every Blue hex for Teal.',
+        land: ['blue500'], fix: ['hexPart', 'hexNone'], drift: [{ id: 'ghostReplace', at: 'tables', l: 'Find-and-replace broke hover contrast & chart legends', k: 'color', lt: 2, dd: 1, td: 1 }], now: 2, trustDelta: -1,
+        why: 'Find-and-replace swaps colors, not meanings: hover states fail contrast and chart legends lose meaning (-1 Trust).'
+      },
+      {
+        t: 'Start a ghost list', d: 'Log every stray blue for Q4’s Cleanup Sprint.',
+        land: ['email'], drift: [{ id: 'ghostList', at: 'email', l: 'Logged Ghost Blue backlog (+2d cleanup)', k: 'color', lt: 2, dd: 0, td: 1 }], now: 1,
+        why: 'Visible and tracked, but old Widget Blue stays in preview builds and adds +2d to Q4’s Cleanup Sprint.'
+      }
+    ]
+  },
+  contrast: {
+    q: 2, who: 'QA / Accessibility', lm: 'Contrast Check', h: 'The contrast check',
+    p: () => 'An accessibility audit finds Spark Teal text on white is 3.1:1 — below the 4.5:1 WCAG requirement for body text. Brand loves this Teal.',
+    c: [
+      {
+        t: 'Add an accessible teal step', d: 'Keep bright Spark Teal for heroes; add spark.teal.700 for text & links.',
+        land: ['teal700', 'textLink'], show: ['teal700'], set: { textLink: ['teal700'] }, now: 3, ddDelta: -1, trustDelta: 1,
+        why: 'Links pass 4.5:1 everywhere while Marketing keeps vibrant Spark Teal for big moments (+1 Trust).'
+      },
+      {
+        t: 'Waive it until after launch', d: 'Document a temporary exception and keep moving.',
+        land: ['forms'], drift: [{ id: 'a11yWaiver', at: 'forms', l: 'Light-teal 3.1:1 contrast waiver', k: 'a11y', lt: 2, dd: 1, td: 0 }], now: 1, trustDelta: -1,
+        why: 'Fast today, but light-teal links fail app-wide (-1 Trust) — and accessibility waivers always come due before launch.'
+      },
+      {
+        t: 'Darken brand teal globally', d: 'Change spark.teal.500 everywhere, including marketing.',
+        land: ['teal500'], now: 2, trustDelta: -1,
+        why: 'Text passes contrast, but Spark Teal looks muddy on marketing pages — Marketing has to reopen campaign assets (-1 Trust).'
+      }
+    ]
+  },
+  activeObj: {
+    q: 3, who: 'Product', lm: 'What Is "Active"?', h: 'What does “Active” mean?',
+    p: () => 'Three teams use the same green “Active” badge: in Billing it means Paid, in Projects it means In progress, and in Users it means Online. Spark promises clearer statuses.',
+    c: [
+      {
+        t: 'Map the objects first (OOUX)', d: 'Define Billing, Project, and User states clearly via ORCA.',
+        land: ['oBilling', 'statusTok', 'badge'], show: ['oBilling', 'statusTok'], add: { badge: ['statusTok'], tables: ['oBilling'] }, now: 5, ddDelta: -1, tdDelta: -1, trustDelta: 1,
+        why: '“Paid,” “In progress,” and “Online” each read clearly (+1 Trust) — and Table Stakes next stop costs 2d less!'
+      },
+      {
+        t: 'Rename labels per screen', d: 'Keep the same shared green badge, change text locally.',
+        land: ['tables'], now: 2,
+        why: 'Clearer words today, though one green pill still means three different things across the app.'
+      },
+      {
+        t: 'Each team picks a color', d: 'Let every team invent their own badge colors.',
+        land: ['tables'], drift: [{ id: 'badgeRain', at: 'tables', l: '11 undocumented badge colors (rainbow)', k: 'color', lt: 2, dd: 1, td: 1 }], now: 2,
+        why: 'Instant badge rainbow: 11 undocumented colors appear, adding +2d to Q4’s Cleanup Sprint.'
+      }
+    ]
+  },
+  tables: {
+    q: 3, who: 'Engineering', lm: 'Table Stakes', h: 'Table stakes',
+    p: () => 'The app has five separate data table builds. Spark’s table needs sorting, row selection, and empty states — and every team wants theirs migrated first.',
+    c: [
+      {
+        t: 'One table, migrate by traffic', d: 'Build one shared Data Table and upgrade the busiest screens first.',
+        land: ['table'], nowFn: (D, h) => pick(h, 'activeObj') === 0 ? 4 : 6, ddDelta: -1, tdDelta: -1, trustDelta: 1,
+        why: 'Top tables match and sorting behaves identically (+1 Trust) — making Q4’s Cleanup Sprint much lighter.'
+      },
+      {
+        t: 'Reskin all five tables', d: 'Paint Teal onto all five separate table implementations.',
+        land: ['tables'], drift: [{ id: 'tbl5', at: 'tables', l: '5 reskinned tables with mismatched sort icons', k: 'space', lt: 1, dd: 0, td: 1 }], now: 3,
+        why: 'They look Teal, but sort icons sit in different spots and keyboard bugs will surface in launch QA.'
+      },
+      {
+        t: 'New table for new screens only', d: 'Leave the old five tables alone.',
+        land: ['tables'], drift: [{ id: 'tbl6', at: 'tables', l: '6th separate data table in code', k: 'space', lt: 2, dd: 1, td: 1 }], now: 2,
+        why: 'Now there are six tables! Adds +2d to Q4’s Cleanup Sprint.'
+      }
+    ]
+  },
+  sqAiRebrand: {
+    q: 3, who: '★ SIDE QUEST', lm: 'AI Rebrand PR', h: '★ SIDE QUEST: “JUST HAVE AI DO THE REBRAND!”',
+    isFort: true, scene: 'sideQuest',
+    p: () => 'Management saw an AI coding demo and asks why we don’t let AI rebrand the rest of the app overnight. A prototype PR just landed — it guessed 5 different teals, forgot required component states (hover, focus, disabled, error), turned &lt;button&gt;s into clickable &lt;div&gt;s, and dropped form labels.',
+    c: [
+      {
+        t: 'Wire AI to your tokens + component states + a11y checks', d: 'Reject the raw PR, feed AI your real semantic tokens & full component state specs, and enforce ESLint + a11y checks.',
+        land: ['actPrimary', 'button'], now: 5, ddDelta: -1, tdDelta: -1, trustDelta: 1,
+        why: 'AI shines as a co-pilot once it’s wired to real tokens, required component states, and automated a11y checks (+1 Trust) — zero guessed hexes, full hover/focus/error states, and real &lt;button&gt; atoms.'
+      },
+      {
+        t: 'Merge the AI PR and hand-patch the bugs', d: 'Fix the wrong teal hexes by hand so leadership sees fast progress — and patch missing states as QA finds them.',
+        land: ['home', 'forms'], drift: [{ id: 'aiPatch', at: 'forms', l: 'AI components missing focus/disabled/error states & a11y labels', k: 'a11y', lt: 1, dd: 1, td: 1 }], now: 3,
+        why: 'Looks fine in screenshots, but you have to go back and retrofit missing hover/focus/disabled/error states and accessibility labels — adding +2d to Q4’s Cleanup Sprint.'
+      },
+      {
+        t: 'Ship the AI PR as-is (“close enough!”)', d: 'Merge the overnight AI rebrand straight to production to save Sprint Days.',
+        land: ['home', 'forms'], drift: [{ id: 'aiSlop', at: 'home', l: '5 guessed AI teals, missing hover/focus/error states & broken a11y', k: 'color', lt: 2, dd: 1, td: 2 }], now: 1, trustDelta: -1,
+        why: '5 off-brand teals, missing hover/focus/disabled/error states, clickable &lt;div&gt; buttons, and broken accessibility hit users (-1 Trust) — triggering launch-week a11y bugs and +3d cleanup!'
+      }
+    ]
+  },
+  clones: {
+    q: 3, who: 'Engineering', lm: 'Campaign Clones', h: 'Branch: The Campaign Clones',
+    if: h => pick(h, 'liveFriday') === 2,
+    p: () => 'The spring campaign’s copied buttons have spread! Three product screens now import the campaign clone, which never got focus states or token updates.',
+    c: [
+      {
+        t: 'Point them back to the library', d: 'Replace all clones with the real system Button.',
+        land: ['button'], fix: ['btnClone'], now: 3, ddDelta: -1, tdDelta: -1, trustDelta: 1,
+        why: 'Focus rings return and buttons match everywhere (+1 Trust). Clones eliminated.'
+      },
+      {
+        t: 'Update the clones too', d: 'Patch the campaign buttons so both sets match today.',
+        land: ['campaign'], drift: [{ id: 'cloneMaint', at: 'campaign', l: '2 parallel button libraries to maintain', k: 'color', lt: 1, dd: 0, td: 1 }], now: 2,
+        why: 'Matches today, but now you maintain two button sets — it will drift again on the next token change.'
+      },
+      {
+        t: 'Leave them', d: '“It’s only three screens.”',
+        land: ['forms'], drift: [{ id: 'cloneLeft', at: 'forms', l: 'Cloned buttons missing keyboard focus', k: 'a11y', lt: 2, dd: 1, td: 1 }], now: 0, trustDelta: -1,
+        why: 'Keyboard users lose focus on Sign-up (-1 Trust), and this makes launch-week QA even worse.'
+      }
+    ]
+  },
+  sqCustomer: {
+    q: 3, who: '★ SIDE QUEST', lm: 'Biggest Customer', h: '★ SIDE QUEST: THE BIGGEST CUSTOMER’S LOGO',
+    isFort: true, scene: 'sideQuest',
+    p: () => 'Widget Works’ largest customer will renew if they can see their own logo and accent color in the app by quarter end. The revenue is real.',
+    c: [
+      {
+        t: 'Theme slot on the token layer', d: 'Build a reusable white-label slot using the same token architecture.',
+        land: ['themeSlot'], show: ['themeSlot'], add: { nav: ['themeSlot'] }, now: 6, tdDelta: -1, trustDelta: 1,
+        why: 'Their logo and accent shine safely (+1 Trust) — and you just proved your token theme switch works before Q4 Cutover!'
+      },
+      {
+        t: 'Logo only', d: 'Swap their logo in the header, keep standard colors.',
+        land: ['nav'], now: 2,
+        why: 'Clean compromise: their logo sits in the header with zero color overrides to maintain.'
+      },
+      {
+        t: 'Custom one-off styles', d: 'Write a custom CSS override layer just for this customer.',
+        land: ['home'], drift: [{ id: 'vipCust', at: 'home', l: 'Custom white-label override layer', k: 'color', lt: 2, dd: 1, td: 1 }], now: 3,
+        why: 'Deal signed today, but at Q4 Cutover their app goes half-Widget Blue, half-custom!'
+      }
+    ]
+  },
+  cleanup: {
+    q: 4, who: 'Engineering', lm: 'Cleanup Sprint', h: 'The Cleanup Sprint',
+    isFort: true, scene: 'fort',
     p: h => {
-      const D = derive(h);
-      const n = D.drift.length;
-      return `Your wagon reaches Fort Refactor before the Fall holiday rush. You are carrying ${n} bolted-on one-off${n > 1 ? 's' : ''}. You can spend sprint days to fold them into the system now, or press on and risk them breaking during Seasons and the Rebrand.`;
+      const n = derive(h, false).drift.length;
+      return n
+        ? `One sprint before code freeze to pay down ${n} item${n > 1 ? 's' : ''} of debt (deprecated fields, ghosts, badges, extra tables). What gets cleaned up?`
+        : 'One sprint before code freeze — and your backlog is spotless! Use this sprint to lock in a smooth cutover.';
     },
     c: [
       {
-        t: 'Refactor all drift now', d: 'Fold every current one-off back into the system.',
-        fixAll: true, nowFn: D => Math.max(1, +(D.drift.length * .75).toFixed(2)),
-        why: 'Hard work at the fort, but your wagon rolls into Q3 completely clean. Future theme switches and the rebrand will reach every screen.'
+        t: 'Delete what’s been replaced', d: 'Remove deprecated components and fold all drift into the system.',
+        land: ['actPrimary'], fixAll: true, nowFn: (D, h) => {
+          let base = 6;
+          if (pick(h, 'textFields') === 2) base += 2;
+          if (pick(h, 'brandIdentity') === 2) base += 2;
+          if (pick(h, 'ghostBlue') === 2) base += 2;
+          if (pick(h, 'activeObj') === 2) base += 2;
+          if (pick(h, 'tables') === 2) base += 2;
+          if (pick(h, 'sqAiRebrand') === 1) base += 2;
+          if (pick(h, 'sqAiRebrand') === 2) base += 3;
+          return Math.min(11, base);
+        }, ddDelta: -1, tdDelta: -1, trustDelta: 1,
+        why: 'Nothing visibly flashy, yet fewer wrong choices for devs (+1 Trust) and a dramatically smoother Cutover Night.'
       },
       {
-        t: 'Clean up color drift only', d: 'Re-attach hard-coded colors so the Rebrand won’t miss them.',
-        fixColor: true, nowFn: D => { const c = D.drift.filter(d => d.k === 'color').length; return c ? +(c * .75).toFixed(2) : .5; },
-        why: 'Smart triage: color one-offs are re-attached before the Rebrand, while non-color shortcuts wait for later.'
+        t: 'Fix only what Teal will expose', d: 'Clean up color & launch-path drift first.',
+        land: ['home', 'forms'], fixColor: true, now: 3, ddDelta: -1, trustDelta: 1,
+        why: 'Launch-path screens are clean (+1 Trust). Older screens are flagged for post-launch cleanup.'
       },
       {
-        t: 'Press on without stopping', d: 'Save all your sprint days for Q3 and hope for the best.',
-        land: [], now: 0,
-        why: 'Zero days spent today. Every existing one-off stays bolted to the wagon as you head into Holiday Season and the Rebrand.'
+        t: 'Trade it for a feature', d: 'Ship a valid customer feature instead of cleanup.',
+        land: [], now: 0, ddDelta: 1, tdDelta: 1, trustDelta: -1,
+        why: 'The feature ships, but all debt rides straight into Cutover Night (+3d extra cutover cost, -1 Trust).'
       }
     ]
   },
-  dropdown: {
-    q: 3, who: 'Engineering', lm: 'Rogue dropdown', h: 'The rogue multi-select',
-    p: () => 'A feature team built their own multi-select in code because the system Dropdown didn’t support it. It’s already live in Search Results.',
+  launchContrast: {
+    q: 4, who: 'QA / Accessibility', lm: 'Launch Contrast Bug', h: 'Branch: Launch-Week Contrast Bug',
+    if: h => derive(h, false).drift.some(d => d.id === 'a11yWaiver' || d.id === 'cloneLeft' || d.id === 'aiSlop'),
+    p: () => 'Final regression finds light-teal links failing contrast on 40 screens — and a major customer’s accessibility review is next week.',
     c: [
       {
-        t: 'Let it ship as-is', d: 'It works. Leave it alone.',
-        land: ['results'], drift: [{ id: 'dd', at: 'results', l: 'Code-only multi-select (off-system)', k: 'color', lt: 2, dd: 1, td: 2 }], now: 0,
-        why: 'Zero days today, but Figma and code now disagree. Designers don’t know it exists, and token updates won’t reach it.'
+        t: 'Ship the accessible teal token now', d: 'One semantic token fix across all 40 screens.',
+        land: ['teal700', 'textLink'], show: ['teal700'], set: { textLink: ['teal700'] }, fix: ['a11yWaiver', 'cloneLeft', 'aiSlop'],
+        nowFn: (D, h) => pick(h, 'hexHunt') === 2 && pick(h, 'ghostBlue') !== 0 ? 6 : 3, ddDelta: -1, trustDelta: 1,
+        why: 'Links darken cleanly everywhere in one change (+1 Trust) and the customer accessibility review passes!'
       },
       {
-        t: 'Fold into Dropdown atom', d: 'Design the multi-select state, document it, and map it to code.',
-        land: ['dropdown'], now: 1.5,
-        why: 'Their real need upgrades the whole system. Filter Menu, Filter Panel, and Search Results all get multi-select cleanly.'
+        t: 'Fix the top 10 screens by hand', d: 'Hand-patch the highest-traffic pages.',
+        land: ['forms'], fix: ['a11yWaiver'], drift: [{ id: 'a11y30', at: 'tables', l: '30 remaining screens still fail contrast', k: 'a11y', lt: 1, dd: 0, td: 1 }], now: 2,
+        why: 'Top 10 pass, 30 screens still fail — post-launch rework guaranteed.'
       },
       {
-        t: 'Log a tracked exception', d: 'Keep theirs for launch, open an owned ticket to fold it in.',
-        land: ['results'], drift: [{ id: 'dd', at: 'results', l: 'Tracked multi-select exception', k: 'color', lt: 1 }], now: .5,
-        why: 'Still drift, but visible and owned. Under a tight deadline, an honest tracked exception beats silent drift.'
+        t: 'Launch and patch later', d: 'Ship Monday and deal with the review afterward.',
+        land: [], now: 0, ddDelta: 1, trustDelta: -1,
+        why: 'Customer review flags the failure immediately — major trust hit at cutover (-1 Trust).'
       }
     ]
   },
-  focusFollowup: {
-    q: 3, who: 'Compliance', lm: 'Follow-up audit', h: 'Follow-up accessibility hold',
-    if: h => derive(h, false).drift.some(d => d.id === 'focW' || d.id === 'foc'),
+  cutover: {
+    q: 4, who: 'Everyone', lm: 'Cutover Night', h: 'Q4 LANDMARK: CUTOVER NIGHT (⚡ SPARK)',
     p: h => {
-      const hasWaiver = derive(h, false).drift.some(d => d.id === 'focW');
-      return hasWaiver
-        ? 'Your Q2 accessibility waiver just expired—and an enterprise buyer’s review flagged failing focus contrast on Sign-up, Search, and Nav. Legal put a hard hold on Q3 Holiday launch until it’s fixed.'
-        : 'A follow-up accessibility spot check tested Search and Nav—and caught the exact same Input failing focus contrast! Q3 launch is paused until you fix what the Sign-up patch skipped.';
+      const n = derive(h, false).drift.filter(d => d.k === 'color').length;
+      return '⚡ Spark launches Monday! Marketing site, product, emails, and settings all need to flip from Widget Works Blue to Spark Teal.'
+        + (n ? ` Watch closely: ${n} color one-off${n > 1 ? 's are' : ' is'} still out there.` : ' Zero color drift on the books — ready to flip the switch!');
     },
     c: [
       {
-        t: 'Emergency hotfix Search & Nav', d: 'Hand-patch the flagged inputs so Q3 can ship.',
-        land: ['home', 'results'], fix: ['focW'],
-        drift: [
-          { id: 'foc2', at: 'home', l: 'Hotfix focus ring on Home', k: 'color', lt: 1 },
-          { id: 'foc3', at: 'results', l: 'Hotfix focus ring on Search', k: 'color', lt: 1 }
-        ], now: 1.0,
-        why: 'The hold lifts—but now you have scattered focus overrides across screens, Dropdown and Button still fail, and you paid extra days under Q3 crunch.'
+        t: 'Flip the token switch', d: 'Staged semantic token rollout with instant rollback ready.',
+        land: ['actPrimary'], set: { actPrimary: ['teal500'] },
+        nowFn: (D, h) => pick(h, 'cleanup') === 2 ? 6 : 3, trustDelta: 1,
+        why: 'Everything wired to tokens flips to ⚡ Spark Teal in one clean stroke (+1 Trust)! Only unresolved one-offs stay stranded in old Blue.'
       },
       {
-        t: 'Wire color.border.focus now', d: 'Add the semantic focus token to Input, Dropdown, and Button, and remove earlier patches.',
-        land: ['borderFocus'], show: ['borderFocus'], fix: ['focW', 'foc'],
-        add: { input: ['borderFocus'], dropdown: ['borderFocus'], button: ['borderFocus'] }, now: 2.0,
-        why: 'Fixed everywhere for good—every interactive atom passes now. Notice it cost 2.0d under Q3 emergency crunch instead of 1.5d back in Q2.'
+        t: 'Big-bang find-and-replace', d: 'Swap every color across the codebase over the weekend.',
+        land: ['blue500'], now: 6, ddDelta: 1, tdDelta: 1, trustDelta: -1,
+        why: 'A grueling weekend of hotfixes and unintended color swaps — Links and info states got caught in the blast (-1 Trust).'
+      },
+      {
+        t: 'Phase it by product area', d: 'Roll out Spark Teal section by section over 3 weeks.',
+        land: ['home', 'campaign'], set: { actPrimary: ['teal500'] },
+        drift: [{ id: 'twoTone', at: 'forms', l: 'Two-tone Blue & Teal rollout', k: 'color', lt: 1, dd: 1, td: 0 }], now: 5,
+        why: 'Lower engineering risk, but customers see Widget Blue and Spark Teal side by side for weeks.'
       }
     ]
   },
-  season: {
-    q: 3, who: 'Marketing', lm: 'Seasonal themes', h: 'Holiday season arrives',
-    p: () => 'Halloween, Winter, and Valentine’s campaigns run all year. Winter launches Monday — how does the system support it?',
+  sqEmail: {
+    q: 4, who: '★ SIDE QUEST', lm: 'The Unowned Email', h: '★ SIDE QUEST: THE EMAIL NOBODY OWNED',
+    isFort: true, scene: 'sideQuest',
+    p: () => 'Two days after launch, customers receive a password-reset email in old Widget Works Blue with the old gear logo. It was built years ago and nobody owns it.',
     c: [
       {
-        t: 'Decorate three screens by hand', d: 'Hand-paint winter colors onto Home, Search Results, and Holiday.',
-        land: ['home', 'results', 'holiday'],
-        drift: [
-          { id: 'th1', at: 'home', l: 'Hand-placed winter decorations', k: 'theme', lt: 1 },
-          { id: 'th2', at: 'results', l: 'Hand-placed winter decorations', k: 'theme', lt: 1 },
-          { id: 'th3', at: 'holiday', l: 'Hand-placed winter decorations', k: 'theme', lt: 1 }
-        ], now: 1.0,
-        why: 'Festive on Monday—but without theme modes in the system, winter stays stuck up in October and Marketing has to wait on another dev sprint for every holiday. Try the Season bar above!'
+        t: 'Name an owner, then fix', d: 'Assign transactional email ownership and connect it to Spark tokens.',
+        land: ['emailTpl', 'email'], fix: ['hexPart', 'hexNone', 'ghostList'], now: 3, ddDelta: -1, trustDelta: 1,
+        why: 'Emails now match ⚡ Spark (+1 Trust) — and the next rebrand surprise finally has an owner on record.'
       },
       {
-        t: 'Add semantic Season Theme Modes', d: 'Give semantic color tokens modes for Default, Halloween, Winter, and Valentine’s.',
-        land: ['modes'], show: ['modes'], add: { actPrimary: ['modes'] }, now: 2.0,
-        why: 'Marketing superpower unlocked! Marketing can now launch Halloween, Winter, and Valentine’s across the whole product in one click—no 2-week dev sprint, no leftover banners. Try the Marketing Theme Switch above!'
+        t: 'Hotfix the colors and logo', d: 'Swap the header logo and teal button quickly.',
+        land: ['email'], now: 2,
+        why: 'The email looks right today — and goes right back to being unowned on the next change.'
       },
       {
-        t: 'Override Holiday Landing only', d: 'Hand-paint just the Holiday page for winter.',
-        land: ['holiday'], drift: [{ id: 'th4', at: 'holiday', l: 'Page-level winter override', k: 'theme', lt: 1 }], now: .5,
-        why: 'Fast for one campaign, as long as someone remembers to take it down. Switch the Season bar above to see what happens when October arrives.'
-      }
-    ]
-  },
-  rebrand: {
-    q: 4, who: 'Brand + Marketing', lm: 'The Rebrand', h: 'Q4 LANDMARK: THE REBRAND',
-    p: h => {
-      const n = derive(h).drift.filter(d => d.k === 'color').length;
-      return 'Brand blue becomes TEAL on Monday. Every “primary action” must flip.'
-        + (n ? ` You have ${n} color one-off${n > 1 ? 's' : ''} out there — watch what gets missed.` : ' Zero color drift — watch how clean this is.');
-    },
-    c: [
-      {
-        t: 'Change primitive blue.500 → teal', d: 'Swap the raw blue.500 paint swatch to teal.',
-        land: ['blue500'], now: .5,
-        why: 'Everything wired to blue.500 turned teal—including Info links that were supposed to stay blue! Primitives are raw paint, not intent.'
-      },
-      {
-        t: 'Repoint color.action.primary → teal.500', d: 'Point the semantic primary-action token at teal.500.',
-        land: ['actPrimary'], set: { actPrimary: ['teal500'] }, now: .5,
-        why: 'Only what means “primary action” turned teal; Info links stayed blue. This is why semantic tokens exist—and every missed one-off is now exposed!'
-      },
-      {
-        t: 'Repaint screens by hand', d: 'Manually update Home, Search Results, and Holiday to teal.',
-        land: ['home', 'results', 'holiday'],
-        drift: [
-          { id: 'rb1', at: 'home', l: 'Hard-coded teal on Home', k: 'color', lt: 1 },
-          { id: 'rb2', at: 'results', l: 'Hard-coded teal on Search', k: 'color', lt: 1 },
-          { id: 'rb3', at: 'holiday', l: 'Hard-coded teal on Holiday', k: 'color', lt: 1 }
-        ], now: 2.0,
-        why: 'Two days of manual clicking, three new one-offs, and Sign-up was missed completely.'
+        t: 'Design system team absorbs it', d: '“You do colors, right?”',
+        land: ['email'], drift: [{ id: 'unscopedEmail', at: 'email', l: 'Unscoped email surface owned by DS team', k: 'space', lt: 1, dd: 0, td: 1 }], now: 0,
+        why: 'Fixed eventually, but the design system team just inherited an unscoped legacy surface.'
       }
     ]
   }
 };
 
 const NOTES = {
-  promo: ['Brad Frost models seasonal promos as a theme layer (core + brand + campaign)—like a Valentine’s promo with pink buttons that switches off cleanly.', 'https://bradfrost.com/blog/post/the-many-faces-of-themeable-design-systems/', 'The Many Faces of Themeable Design Systems'],
-  promoMore: ['Adobe built Consonant (marketing) on top of Spectrum; GitHub pairs Primer Product UI with Primer Brand. Marketing needs campaign speed on shared brand foundations.', 'https://www.devx.com/web-ui/product-design-system/', 'One Design System for Product & Marketing, or Two?'],
-  saved: ['Sophia Prater’s OOUX (ORCA) defines Objects, Relationships, CTAs, and Attributes before screens—so one object definition stays consistent everywhere.', 'https://www.ooux.com/', 'OOUX & ORCA'],
-  focus: ['Accessibility is a systemic property, not a one-screen bug. Audits sample a few flows—so screen-level patches and waivers almost always resurface under worse deadline pressure.', 'https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html', 'WCAG 2.2: Focus Appearance'],
-  season: ['Seasonal looks use the same token-mode architecture as white-label and sub-brand themes: campaign tokens override semantic values cleanly.', 'https://bradfrost.com/blog/post/the-many-faces-of-themeable-design-systems/', 'Themeable Design Systems'],
-  rebrand: ['Separating primitives (blue.500) from semantic roles (color.action.primary) lets a rebrand update intent without breaking unrelated elements like Info links.', 'https://dev.wix.com/docs/wix-design-system/foundations/tokens-and-theming-basics', 'Tokens and Theming Basics']
+  hexHunt: ['Hard-coded values stay invisible until the day you try to change all of them at once. Semantic tokens turn 412 edits into one file.', 'https://dev.wix.com/docs/wix-design-system/foundations/tokens-and-theming-basics', 'Tokens & Theming Basics'],
+  textFields: ['Duplicate components are rarely laziness — each one was a reasonable fix under a deadline when nobody had time to consolidate.', 'https://atomicdesign.bradfrost.com/', 'Atomic Design'],
+  sqBooth: ['Executive demos are real growth opportunities. The trick is keeping the demo from accidentally becoming production.', 'https://bradfrost.com/blog/post/the-many-faces-of-themeable-design-systems/', 'Themeable Design Systems'],
+  brandIdentity: ['Rolling out a new logo and look-and-feel takes real Sprint Days away from feature work. Making the logo a shared system atom beats emailing PNGs around.', 'https://atomicdesign.bradfrost.com/', 'Atomic Design'],
+  liveFriday: ['Marketing moves at campaign speed and product UI moves at release speed. Shared brand tokens (like Adobe Consonant / GitHub Primer Brand) bridge both.', 'https://www.devx.com/web-ui/product-design-system/', 'Product & Marketing Design Systems'],
+  modalGap: ['Design-to-code drift often starts with a magic number nobody meant as a rule.', 'https://atomicdesign.bradfrost.com/', 'Atomic Design'],
+  contrast: ['Brand palettes are often chosen on posters and slides. Product UI has to meet WCAG 4.5:1 for every reader at small sizes.', 'https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html', 'WCAG Contrast Minimum'],
+  activeObj: ['When one word (“Active”) means three different things, you have an OOUX object-model problem disguised as a styling problem.', 'https://www.ooux.com/', 'OOUX & ORCA (Sophia Prater)'],
+  sqCustomer: ['White-label requests arrive as one-off deals. Your token architecture decides whether the work is a one-off hack or a reusable theme slot.', 'https://bradfrost.com/blog/post/the-many-faces-of-themeable-design-systems/', 'Themeable Design Systems'],
+  sqAiRebrand: ['AI coding tools without design-system context routinely guess raw hex colors, forget required component states (hover, focus, disabled, error), and ship clickable &lt;div&gt;s with broken accessibility. Semantic tokens + state specs + CI a11y guardrails make AI a reliable co-pilot.', 'https://www.w3.org/WAI/WCAG22/Understanding/', 'WCAG 2.2 Accessibility Guidelines'],
+  cutover: ['A smooth cutover is mostly decided in Q1. Launch night just reveals the work you already did.', 'https://dev.wix.com/docs/wix-design-system/foundations/tokens-and-theming-basics', 'Tokens & Theming Basics']
 };
 
-const ORDER = ['promo', 'promoMore', 'pad', 'saved', 'objConf', 'focus', 'fort', 'dropdown', 'focusFollowup', 'season', 'rebrand'];
+const ORDER = [
+  'hexHunt', 'textFields', 'sqBooth',
+  'brandIdentity', 'liveFriday', 'modalGap', 'ghostBlue', 'contrast',
+  'activeObj', 'tables', 'sqAiRebrand', 'clones', 'sqCustomer',
+  'cleanup', 'launchContrast', 'cutover', 'sqEmail'
+];
 
 /* ---------- State & Graph Derivation ---------- */
-let S = { started: false, view: 'splash', showMap: false, hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default' };
+let S = { started: false, view: 'splash', showMap: false, zoomScr: null, hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default' };
 
 const pick = (h, s) => { const x = h.find(e => e.s === s); return x ? x.k : -1; };
 
-function costOf(c, D) { return typeof c.nowFn === 'function' ? c.nowFn(D) : c.now; }
+function costOf(c, D, h = S.hist) { return typeof c.nowFn === 'function' ? c.nowFn(D, h) : c.now; }
 
 const ddOf = d => (d.dd ?? 1);
 const tdOf = d => (d.td ?? 1);
-const techDrag = td => Math.min(1.5, Math.floor(td / 3) * 0.5);
+const techDrag = td => Math.min(5, Math.floor(td / 2));
+const crunchPenalty = deficit => deficit > 0 ? Math.ceil(deficit / 2) : 0;
 
 function derive(h, withNext = true) {
   const uses = {}, shown = new Set();
   N.forEach(n => { uses[n.id] = [...n.u]; if (!n.h) shown.add(n.id); });
   let drift = [], now = 0, stale = [], overtime = 0, totalDrag = 0, lastDrag = 0;
+  let ddAdj = 0, tdAdj = 0;
+  let trust = 4;
   let curQ = 1, qDays = QUARTERS[0].budget;
 
-  for (const { s, k } of h) {
+  for (let i = 0; i < h.length; i++) {
+    const { s, k } = h[i];
+    if (s === 'qFix') {
+      const targetQ = h[i].q;
+      while (targetQ > curQ) {
+        curQ++;
+        const carry = qDays < 0 ? 0 : Math.min(qDays, 2);
+        const tdNow = Math.max(0, drift.reduce((a, d) => a + tdOf(d), 0) + tdAdj);
+        lastDrag = techDrag(tdNow);
+        totalDrag = +(totalDrag + lastDrag).toFixed(2);
+        qDays = +(QUARTERS[curQ - 1].budget + carry - lastDrag).toFixed(2);
+      }
+      const cost = h[i].cost || 0;
+      const prevQDays = qDays;
+      now = +(now + cost).toFixed(2);
+      qDays = +(qDays - cost).toFixed(2);
+      if (qDays < 0) {
+        const addedDeficit = prevQDays > 0 ? Math.abs(qDays) : cost;
+        overtime = +(overtime + addedDeficit).toFixed(2);
+        trust = Math.max(0, trust - crunchPenalty(addedDeficit));
+      }
+      drift = [];
+      ddAdj = 0;
+      tdAdj = 0;
+      continue;
+    }
     const sc = SC[s];
+    const hPrefix = h.slice(0, i);
     while (sc.q > curQ) {
       curQ++;
-      const carry = qDays < 0 ? qDays : Math.min(qDays, 1.0);
-      const tdNow = drift.reduce((a, d) => a + tdOf(d), 0);
+      const carry = qDays < 0 ? 0 : Math.min(qDays, 2);
+      const tdNow = Math.max(0, drift.reduce((a, d) => a + tdOf(d), 0) + tdAdj);
       lastDrag = techDrag(tdNow);
       totalDrag = +(totalDrag + lastDrag).toFixed(2);
       qDays = +(QUARTERS[curQ - 1].budget + carry - lastDrag).toFixed(2);
     }
     const c = sc.c[k];
     const tmpD = { uses, shown, drift, now, stale, later: 0 };
-    const cost = costOf(c, tmpD);
+    const cost = costOf(c, tmpD, hPrefix);
+    const prevQDays = qDays;
     now = +(now + cost).toFixed(2);
     qDays = +(qDays - cost).toFixed(2);
-    if (qDays < 0) overtime = +(overtime + Math.abs(qDays)).toFixed(2);
+    if (qDays < 0) {
+      const addedDeficit = prevQDays > 0 ? Math.abs(qDays) : cost;
+      overtime = +(overtime + addedDeficit).toFixed(2);
+      trust = Math.max(0, trust - crunchPenalty(addedDeficit));
+    }
+    if (c.ddDelta) ddAdj = Math.max(0, ddAdj + c.ddDelta);
+    if (c.tdDelta) tdAdj = Math.max(0, tdAdj + c.tdDelta);
+    if (c.trustDelta) trust = Math.max(0, Math.min(5, trust + c.trustDelta));
 
     (c.show || []).forEach(x => shown.add(x));
     for (const [id, a] of Object.entries(c.add || {})) a.forEach(x => uses[id].includes(x) || uses[id].push(x));
     for (const [id, a] of Object.entries(c.set || {})) uses[id] = [...a];
-    if (c.fixAll) drift = [];
+    if (c.fixAll) { drift = []; ddAdj = 0; tdAdj = 0; }
     else if (c.fixColor) drift = drift.filter(d => d.k !== 'color');
     else if (c.fix) drift = drift.filter(d => !c.fix.includes(d.id));
-    if (s === 'rebrand') stale = drift.filter(d => d.k === 'color');
+    if (s === 'cutover') stale = drift.filter(d => d.k === 'color');
     (c.drift || []).forEach(d => drift.push({ ...d, s }));
   }
 
@@ -1356,20 +1697,20 @@ function derive(h, withNext = true) {
   let dispDrag = lastDrag;
   if (nx && SC[nx].q > curQ) {
     let tq = curQ, td = qDays;
-    const tdNow = drift.reduce((a, d) => a + tdOf(d), 0);
+    const tdNow = Math.max(0, drift.reduce((a, d) => a + tdOf(d), 0) + tdAdj);
     while (SC[nx].q > tq) {
       tq++;
-      const carry = td < 0 ? td : Math.min(td, 1.0);
+      const carry = td < 0 ? 0 : Math.min(td, 2);
       dispDrag = techDrag(tdNow);
       td = +(QUARTERS[tq - 1].budget + carry - dispDrag).toFixed(2);
     }
     dispQDays = td;
   }
 
-  const designDebt = drift.reduce((a, d) => a + ddOf(d), 0) + stale.length;
-  const techDebt = drift.reduce((a, d) => a + tdOf(d), 0);
+  const designDebt = Math.max(0, drift.reduce((a, d) => a + ddOf(d), 0) + stale.length + ddAdj);
+  const techDebt = Math.max(0, drift.reduce((a, d) => a + tdOf(d), 0) + tdAdj);
   const later = drift.reduce((a, d) => a + d.lt, 0) + stale.length;
-  return { uses, shown, drift, now, stale, later, designDebt, techDebt, drag: dispDrag, totalDrag, curQ: nx ? SC[nx].q : curQ, qDays: dispQDays, overtime };
+  return { uses, shown, drift, now, stale, later, designDebt, techDebt, trust, drag: dispDrag, totalDrag, curQ: nx ? SC[nx].q : curQ, qDays: dispQDays, overtime };
 }
 
 function next(h) {
@@ -1416,224 +1757,202 @@ const THEMES = {
 
 function renderScreens(bh, BD, land, R, selDown) {
   const pk = s => pick(bh, s);
-  const BLUE = '#3d6bff', TEAL = '#19c2b0', ORG = '#ff8a1f', PUR = '#c77dff', WIN_RED = '#d6263a', WIN_GRN = '#2fbf5a';
-  const rb = pk('rebrand');
-  const sp = pk('season');
-  const thMode = sp === 1 ? THEMES[S.theme] : null;
-
-  let P = (rb === 0 || rb === 1) ? TEAL : BLUE;
-  if (thMode && thMode.p) P = thMode.p;
-  const INFO = rb === 0 ? TEAL : BLUE;
-  const BG = (thMode && thMode.bg) ? thMode.bg : '#0c1220';
-
+  const BLUE = '#3d6bff', TEAL = '#19c2b0', TEAL_DARK = '#0e8578', TEAL_ALT = '#26d9a8', ORG = '#ff8a1f', PUR = '#c77dff';
   const hasDrift = id => BD.drift.some(d => d.id === id);
   const driftAt = scr => BD.drift.filter(d => d.at === scr);
   const isStale = id => BD.stale.some(d => d.id === id);
 
-  const promoSys = pk('promo') >= 1 || pk('promoMore') >= 1;
-  const mktLayer = pk('promoMore') === 2;
-  const campTheme = pk('promo') === 2;
-  const widePad = pk('pad') === 1;
-  const mobMode = pk('pad') === 2;
-  const focInput = pk('focus') === 2;
-  const focAll = pk('focus') === 3 || pk('focusFollowup') === 1;
-  const ddSys = pk('dropdown') === 1;
-  const showSaved = BD.shown.has('saved');
+  const cut = pk('cutover');
+  const isSparkSys = cut === 0 || cut === 1 || cut === 2;
+  const logoSys = pk('brandIdentity') === 0;
+  const logoSplit = hasDrift('logoSplit');
+  const logoPng = hasDrift('logoPng');
+  const thMode = S.theme !== 'default' ? THEMES[S.theme] : null;
 
-  // Helper for pixel seasonal ornaments
+  let P = isSparkSys ? TEAL : BLUE;
+  if (thMode && thMode.p) P = thMode.p;
+  const a11yFixed = pk('contrast') === 0 || pk('launchContrast') === 0;
+  const a11yWaived = BD.drift.some(d => d.id === 'a11yWaiver');
+  const LINK = cut === 1 ? TEAL : a11yFixed ? TEAL_DARK : a11yWaived ? '#5ef2e2' : P;
+  const BG = (thMode && thMode.bg) ? thMode.bg : '#0c1220';
+
   const decoSVG = (type, x0 = 4, w = 172) => {
     if (type === 'snow') {
       let s = `<rect x="${x0}" y="2" width="${w}" height="3" fill="#ffffff"/>`;
-      for (let x = x0 + 8; x < x0 + w - 4; x += 22) s += `<rect x="${x}" y="5" width="3" height="3" fill="#ffffff"/><rect x="${x + 10}" y="8" width="2" height="2" fill="#9ad1ff"/>`;
+      for (let x = x0 + 8; x < x0 + w - 4; x += 22) s += `<rect x="${x}" y="5" width="3" height="3" fill="#ffffff"/>`;
       return s;
     }
-    if (type === 'pump') {
-      return [24, 90, 150].map(x => `<rect x="${x}" y="3" width="8" height="6" fill="#ff7a00"/><rect x="${x + 3}" y="1" width="2" height="2" fill="#2fbf5a"/>`).join('');
-    }
-    if (type === 'heart') {
-      return [26, 92, 150].map(x => `<rect x="${x}" y="3" width="3" height="3" fill="#ff4f8b"/><rect x="${x + 4}" y="3" width="3" height="3" fill="#ff4f8b"/><rect x="${x + 1}" y="5" width="5" height="3" fill="#ff4f8b"/><rect x="${x + 2}" y="7" width="3" height="2" fill="#ff4f8b"/>`).join('');
-    }
+    if (type === 'pump') return [24, 90, 150].map(x => `<rect x="${x}" y="3" width="8" height="6" fill="#ff7a00"/><rect x="${x + 3}" y="1" width="2" height="2" fill="#2fbf5a"/>`).join('');
+    if (type === 'heart') return [26, 92, 150].map(x => `<rect x="${x}" y="3" width="3" height="3" fill="#ff4f8b"/><rect x="${x + 4}" y="3" width="3" height="3" fill="#ff4f8b"/><rect x="${x + 1}" y="5" width="5" height="3" fill="#ff4f8b"/>`).join('');
     return '';
   };
 
   const tape = (x, y, txt = '!') =>
     `<rect x="${x}" y="${y}" width="11" height="10" fill="#ff4fa3"/><text x="${x + 5.5}" y="${y + 8}" fill="#000" font-family="Press Start 2P,monospace" font-size="7" text-anchor="middle">${txt}</text>`;
 
+  const brandLogo = (x, y, isSpark, col = P, diy = false) => diy
+    ? `<rect x="${x}" y="${y + 1}" width="52" height="7" fill="#ff9e2c" stroke="#ff4fa3"/><text x="${x + 26}" y="${y + 6.5}" fill="#000" font-family="Press Start 2P,monospace" font-size="4.5" text-anchor="middle">SPARK?</text>`
+    : isSpark
+    ? `<rect x="${x}" y="${y}" width="44" height="9" fill="${col}"/><polygon points="${x + 6},${y + 1} ${x + 3},${y + 5} ${x + 6},${y + 5} ${x + 4},${y + 8} ${x + 9},${y + 4} ${x + 6},${y + 4}" fill="#000"/><text x="${x + 26}" y="${y + 7.5}" fill="#000" font-family="Press Start 2P,monospace" font-size="5.5" text-anchor="middle">SPARK</text>`
+    : `<rect x="${x}" y="${y}" width="44" height="9" fill="${col}"/><rect x="${x + 3}" y="${y + 2}" width="5" height="5" fill="#000"/><rect x="${x + 4.5}" y="${y + 3.5}" width="2" height="2" fill="${col}"/><text x="${x + 27}" y="${y + 7.5}" fill="#000" font-family="Press Start 2P,monospace" font-size="5" text-anchor="middle">WIDGET</text>`;
+
   const scrList = [
     {
       id: 'home', name: 'HOME',
       svg: () => {
-        const handWin = hasDrift('th1');
-        const btnCol = hasDrift('p1') ? ORG : hasDrift('rb1') ? TEAL : P;
-        const pad = hasDrift('pad') ? 10 : widePad ? 9 : 5;
-        const cardH = widePad ? 52 : 44;
-        let s = `<rect width="180" height="114" fill="${handWin ? '#13222b' : BG}"/>`;
+        const custSlot = pk('sqCustomer') === 0;
+        const custDrift = hasDrift('vipCust');
+        const boothToggle = hasDrift('boothProd');
+        const modalFixed = pk('modalGap') === 0;
+        const modalH = modalFixed ? 34 : 52;
+        const homeSparkLogo = isSparkSys || logoSys || logoSplit;
+        let s = `<rect width="180" height="114" fill="${BG}"/>`;
         if (thMode && thMode.deco) s += decoSVG(thMode.deco);
-        else if (handWin) s += decoSVG('snow', 4, 172);
-        // Nav bar
-        s += `<rect x="4" y="12" width="172" height="16" fill="#182234"/>`;
-        s += `<rect x="8" y="16" width="34" height="8" fill="${P}"/>`;
-        s += `<rect x="48" y="16" width="56" height="8" fill="#090e18" stroke="${hasDrift('foc2') ? '#ffd27a' : (focAll || focInput) ? PUR : '#5b687c'}" stroke-width="${hasDrift('foc2') || focAll || focInput ? 2 : 1}"/>`;
-        if (hasDrift('foc2')) s += tape(96, 13, '!');
-        s += `<text x="148" y="23" fill="${INFO}" font-family="VT323,monospace" font-size="12" text-anchor="middle">INFO</text>`;
-        if (rb === 0) s += `<rect x="133" y="13" width="30" height="13" fill="none" stroke="#ff9e2c" stroke-width="1.5"/>`;
-        // Project cards
-        [8, 94].forEach((cx, i) => {
-          s += `<rect x="${cx}" y="34" width="78" height="${cardH}" fill="#141d2e" stroke="${hasDrift('pad') && i === 0 ? '#ff4fa3' : '#2d3b52'}" stroke-width="1.5"/>`;
-          s += `<rect x="${cx + pad}" y="${34 + pad}" width="26" height="6" fill="${P}"/>`;
-          s += `<rect x="${cx + pad}" y="${44 + pad}" width="46" height="4" fill="#9aa3b2"/>`;
-          s += `<rect x="${cx + pad}" y="${51 + pad}" width="34" height="4" fill="#5e6b82"/>`;
-          s += `<rect x="${cx + pad}" y="${34 + cardH - 14}" width="32" height="9" fill="${btnCol}" stroke="${focAll ? PUR : 'none'}" stroke-width="${focAll ? 1.5 : 0}"/>`;
-          s += `<text x="${cx + pad + 16}" y="${34 + cardH - 7}" fill="#000" font-family="VT323,monospace" font-size="10" text-anchor="middle">OPEN</text>`;
-        });
-        if (hasDrift('p1')) s += tape(34, 62, isStale('p1') ? 'X' : '!');
-        if (hasDrift('pad')) s += tape(72, 32, '!');
-        if (hasDrift('th1')) s += tape(164, 2, '❄');
-        if (mobMode) s += `<rect x="8" y="92" width="164" height="16" fill="#0d1b14" stroke="#4ae04a" stroke-width="1"/><text x="90" y="103" fill="#4ae04a" font-family="VT323,monospace" font-size="12" text-anchor="middle">MOBILE MODE: ROOMY PADDING</text>`;
-        else s += `<text x="90" y="104" fill="#7c899e" font-family="VT323,monospace" font-size="11" text-anchor="middle">${widePad ? 'DESKTOP + MOBILE WIDENED' : '2 PROJECT CARDS'}</text>`;
-        return s;
-      }
-    },
-    {
-      id: 'results', name: 'SEARCH',
-      svg: () => {
-        const handWin = hasDrift('th2');
-        const btnCol = hasDrift('p2') ? ORG : hasDrift('rb2') ? TEAL : P;
-        const ddDrift = hasDrift('dd');
-        let s = `<rect width="180" height="114" fill="${handWin ? '#13222b' : BG}"/>`;
-        if (thMode && thMode.deco) s += decoSVG(thMode.deco);
-        else if (handWin) s += decoSVG('snow', 4, 172);
         // Nav
         s += `<rect x="4" y="12" width="172" height="16" fill="#182234"/>`;
-        s += `<rect x="8" y="16" width="90" height="8" fill="#090e18" stroke="${hasDrift('foc3') ? '#ffd27a' : (focAll || focInput) ? PUR : '#5b687c'}" stroke-width="${hasDrift('foc3') || focAll || focInput ? 2 : 1}"/>`;
-        if (hasDrift('foc3')) s += tape(90, 13, '!');
-        s += `<text x="148" y="23" fill="${INFO}" font-family="VT323,monospace" font-size="12" text-anchor="middle">INFO</text>`;
-        if (rb === 0) s += `<rect x="133" y="13" width="30" height="13" fill="none" stroke="#ff9e2c" stroke-width="1.5"/>`;
-        // Filter panel + dropdown
-        s += `<rect x="8" y="34" width="58" height="72" fill="#141d2e" stroke="#2d3b52"/>`;
-        s += `<text x="13" y="45" fill="#9aa3b2" font-family="VT323,monospace" font-size="11">FILTERS</text>`;
-        s += `<rect x="12" y="50" width="50" height="14" fill="${ddDrift ? '#2d1c12' : '#090e18'}" stroke="${ddDrift ? '#ff4fa3' : focAll ? PUR : ddSys ? '#4ae04a' : '#5b687c'}" stroke-width="1.5"/>`;
-        s += `<text x="37" y="60" fill="${ddDrift ? '#ff9e2c' : ddSys ? '#4ae04a' : '#f3f0e6'}" font-family="VT323,monospace" font-size="10" text-anchor="middle">${ddDrift ? 'CODE-ONLY' : ddSys ? 'MULTI ✓' : 'SELECT ▾'}</text>`;
-        if (ddDrift) s += tape(52, 46, isStale('dd') ? 'X' : '!');
-        s += `<rect x="12" y="72" width="50" height="12" fill="${btnCol}" stroke="${focAll ? PUR : 'none'}" stroke-width="${focAll ? 1.5 : 0}"/>`;
-        s += `<text x="37" y="81" fill="#000" font-family="VT323,monospace" font-size="10" text-anchor="middle">APPLY</text>`;
-        // Results list
-        [34, 72].forEach(ry => {
-          s += `<rect x="72" y="${ry}" width="100" height="33" fill="#141d2e" stroke="#2d3b52"/>`;
-          s += `<rect x="78" y="${ry + 6}" width="32" height="5" fill="${P}"/>`;
-          s += `<rect x="78" y="${ry + 15}" width="64" height="4" fill="#9aa3b2"/>`;
-          s += `<rect x="136" y="${ry + 19}" width="30" height="9" fill="${btnCol}"/>`;
-        });
-        if (hasDrift('p2')) s += tape(156, 48, isStale('p2') ? 'X' : '!');
-        if (hasDrift('th2')) s += tape(164, 2, '❄');
+        if (logoSys) s += `<rect x="4" y="12" width="172" height="2" fill="${TEAL}"/>`;
+        s += brandLogo(7, 15.5, homeSparkLogo, custDrift ? '#ffd84d' : logoSys && !isSparkSys ? TEAL : P);
+        if (custSlot) s += `<rect x="55" y="15.5" width="46" height="9" fill="#233047" stroke="${P}"/><text x="78" y="22.5" fill="${P}" font-family="VT323,monospace" font-size="9" text-anchor="middle">ACME SLOT</text>`;
+        if (boothToggle) s += `<rect x="55" y="15.5" width="48" height="9" fill="${TEAL}"/><text x="79" y="22.5" fill="#000" font-family="VT323,monospace" font-size="9" text-anchor="middle">TEAL BETA</text>`;
+        s += `<text x="150" y="23" fill="${LINK}" font-family="VT323,monospace" font-size="11" text-anchor="middle">HELP</text>`;
+        // Confirmation Modal preview
+        s += `<rect x="20" y="34" width="140" height="${modalH}" fill="#141d2e" stroke="${hasDrift('modGap') || hasDrift('modPatch') ? '#ff4fa3' : '#2d3b52'}" stroke-width="1.5"/>`;
+        s += `<text x="90" y="45" fill="#f3f0e6" font-family="VT323,monospace" font-size="11" text-anchor="middle">${modalFixed ? 'MODAL HUGS CONTENT ✓' : 'CONFIRM? (EMPTY GAP)'}</text>`;
+        if (!modalFixed) s += `<text x="90" y="64" fill="#5b687c" font-family="VT323,monospace" font-size="10" text-anchor="middle">--- empty gap ---</text>`;
+        s += `<rect x="66" y="${34 + modalH - 13}" width="48" height="9" fill="${boothToggle ? TEAL : P}"/>`;
+        s += `<text x="90" y="${34 + modalH - 6}" fill="#000" font-family="VT323,monospace" font-size="9.5" text-anchor="middle">CONFIRM</text>`;
+        if (hasDrift('modGap') || hasDrift('modPatch')) s += tape(148, 34, '!');
+        if (boothToggle) s += tape(96, 13, '!');
+        if (custDrift) {
+          s += `<rect x="8" y="91" width="164" height="17" fill="#322408" stroke="#ffd84d" stroke-width="1.5"/>`;
+          s += `<text x="86" y="102" fill="#ffd84d" font-family="VT323,monospace" font-size="11" text-anchor="middle">CUSTOM OVERRIDE LAYER</text>`;
+          s += tape(160, 90, isStale('vipCust') ? 'X' : '!');
+        } else if (hasDrift('aiSlop')) {
+          s += `<rect x="8" y="91" width="164" height="17" fill="#221033" stroke="#ff4fa3" stroke-width="1.5"/>`;
+          s += `<text x="84" y="102" fill="#2dd4bf" font-family="VT323,monospace" font-size="10.5" text-anchor="middle">AI PR: 5 GUESSED TEALS!</text>`;
+          s += tape(160, 90, isStale('aiSlop') ? 'X' : '!');
+        } else {
+          const aiOk = pk('sqAiRebrand') === 0;
+          s += `<text x="90" y="103" fill="${aiOk ? '#4ae04a' : '#7c899e'}" font-family="VT323,monospace" font-size="11" text-anchor="middle">${custSlot ? 'WHITE-LABEL TOKEN SLOT ✓' : aiOk ? 'AI + TOKEN GUARDRAILS ✓' : isSparkSys ? '⚡ SPARK HOME LIVE' : '⚙ WIDGET WORKS HOME'}</text>`;
+        }
         return s;
       }
     },
     {
-      id: 'holiday', name: 'HOLIDAY',
+      id: 'forms', name: 'FORMS',
       svg: () => {
-        const handWin = hasDrift('th3') || hasDrift('th4');
-        const holDrift = hasDrift('hol');
-        const buyCol = holDrift ? ORG : hasDrift('rb3') ? TEAL : (promoSys || campTheme) ? ORG : P;
-        let s = `<rect width="180" height="114" fill="${handWin ? '#1a1116' : campTheme ? '#1b140c' : BG}"/>`;
-        if (thMode && thMode.deco) s += decoSVG(thMode.deco);
-        else if (handWin) s += decoSVG('snow', 4, 172);
-        // Nav
-        s += `<rect x="4" y="12" width="172" height="16" fill="#182234"/>`;
-        s += `<rect x="8" y="16" width="34" height="8" fill="${P}"/>`;
-        s += `<text x="148" y="23" fill="${INFO}" font-family="VT323,monospace" font-size="12" text-anchor="middle">INFO</text>`;
-        if (rb === 0) s += `<rect x="133" y="13" width="30" height="13" fill="none" stroke="#ff9e2c" stroke-width="1.5"/>`;
-        // Hero campaign banner
-        s += `<rect x="8" y="34" width="164" height="40" fill="${handWin ? '#3b1520' : mktLayer ? '#24180d' : '#141d2e'}" stroke="${mktLayer ? ORG : campTheme ? ORG : '#2d3b52'}" stroke-width="1.5"/>`;
-        s += `<text x="90" y="49" fill="${handWin ? '#ffd27a' : '#f3f0e6'}" font-family="VT323,monospace" font-size="13" text-anchor="middle">${mktLayer ? 'MARKETING LAYER PROMO' : campTheme ? 'CAMPAIGN THEME LAYER' : 'HOLIDAY OFFER'}</text>`;
-        s += `<rect x="52" y="55" width="76" height="14" fill="${buyCol}" stroke="${focAll ? PUR : 'none'}" stroke-width="${focAll ? 1.5 : 0}"/>`;
-        s += `<text x="90" y="65" fill="#000" font-family="Press Start 2P,monospace" font-size="7" text-anchor="middle">BUY NOW</text>`;
-        if (holDrift) s += tape(120, 52, isStale('hol') ? 'X' : '!');
-        if (handWin) s += tape(164, 2, '❄');
-        // Footer card
-        s += `<rect x="8" y="80" width="164" height="26" fill="#141d2e" stroke="#2d3b52"/>`;
-        s += `<rect x="14" y="87" width="52" height="5" fill="${P}"/>`;
-        s += `<rect x="14" y="95" width="90" height="4" fill="#9aa3b2"/>`;
-        return s;
-      }
-    },
-    {
-      id: 'checkout', name: 'SIGN-UP',
-      svg: () => {
-        const focOverride = hasDrift('foc');
-        const focWaiver = hasDrift('focW');
-        const btnCol = hasDrift('p3') ? ORG : P;
-        const ringCol = focWaiver ? '#ff4fa3' : focOverride ? '#ffd27a' : (focAll || focInput) ? PUR : '#5b687c';
+        const unified = pk('textFields') === 0;
+        const fourFields = hasDrift('tf4');
+        const twoTone = hasDrift('twoTone');
+        const btnCol = twoTone ? BLUE : P;
         let s = `<rect width="180" height="114" fill="${BG}"/>`;
         if (thMode && thMode.deco) s += decoSVG(thMode.deco);
         s += `<rect x="4" y="12" width="172" height="16" fill="#182234"/>`;
-        s += `<rect x="8" y="16" width="34" height="8" fill="${P}"/>`;
-        s += `<text x="148" y="23" fill="${INFO}" font-family="VT323,monospace" font-size="12" text-anchor="middle">INFO</text>`;
-        if (rb === 0) s += `<rect x="133" y="13" width="30" height="13" fill="none" stroke="#ff9e2c" stroke-width="1.5"/>`;
-        // Form box
-        s += `<rect x="20" y="34" width="140" height="72" fill="#141d2e" stroke="#2d3b52"/>`;
-        s += `<text x="28" y="46" fill="#9aa3b2" font-family="VT323,monospace" font-size="11">EMAIL</text>`;
-        s += `<rect x="28" y="49" width="124" height="13" fill="#090e18" stroke="${ringCol}" stroke-width="${focWaiver || focOverride || focAll || focInput ? 2 : 1}"/>`;
-        if (focOverride) s += tape(142, 46, '!');
-        if (focWaiver) s += tape(142, 46, 'W');
-        s += `<text x="28" y="73" fill="#9aa3b2" font-family="VT323,monospace" font-size="11">PASSWORD</text>`;
-        s += `<rect x="28" y="76" width="124" height="11" fill="#090e18" stroke="#5b687c"/>`;
-        s += `<rect x="28" y="91" width="64" height="11" fill="${btnCol}" stroke="${focAll ? PUR : 'none'}" stroke-width="${focAll ? 1.5 : 0}"/>`;
-        s += `<text x="60" y="99" fill="#000" font-family="VT323,monospace" font-size="10" text-anchor="middle">SIGN UP</text>`;
-        if (hasDrift('p3')) s += tape(84, 88, isStale('p3') ? 'X' : '!');
+        if (logoSys) s += `<rect x="4" y="12" width="172" height="2" fill="${TEAL}"/>`;
+        s += brandLogo(7, 15.5, (isSparkSys || logoSys) && !twoTone, twoTone ? BLUE : logoSys && !isSparkSys ? TEAL : P, logoPng);
+        if (logoPng) s += tape(60, 14, '!');
+        s += `<text x="148" y="23" fill="${LINK}" font-family="VT323,monospace" font-size="11" text-anchor="middle">${a11yWaived ? '3.1:1!' : 'LINK'}</text>`;
+        if (a11yWaived) s += tape(162, 13, 'W');
+        // Address / Signup form fields
+        s += `<rect x="14" y="33" width="152" height="75" fill="#141d2e" stroke="#2d3b52"/>`;
+        if (unified) {
+          s += `<rect x="22" y="40" width="136" height="12" fill="#090e18" stroke="#4ae04a"/><text x="27" y="49" fill="#9aa3b2" font-family="VT323,monospace" font-size="10">NAME (UNIFIED FIELD ✓)</text>`;
+          s += `<rect x="22" y="57" width="136" height="12" fill="#090e18" stroke="#4ae04a"/><text x="27" y="66" fill="#9aa3b2" font-family="VT323,monospace" font-size="10">ADDRESS (SAME STYLE ✓)</text>`;
+        } else {
+          s += `<rect x="22" y="39" width="136" height="11" fill="#090e18" stroke="#5b687c"/><text x="27" y="47" fill="#9aa3b2" font-family="VT323,monospace" font-size="9.5">FIELD STYLE A</text>`;
+          s += `<rect x="22" y="53" width="136" height="14" fill="#18121f" stroke="${fourFields ? '#ff4fa3' : '#ff9e2c'}"/><text x="27" y="63" fill="#ff9e2c" font-family="VT323,monospace" font-size="9.5">${fourFields ? '4TH ONE-OFF FIELD!' : '3 DUPLICATE FIELDS'}</text>`;
+          if (fourFields || hasDrift('tfDep')) s += tape(146, 51, '!');
+        }
+        s += `<rect x="22" y="75" width="136" height="10" fill="none"/><text x="22" y="83" fill="${LINK}" font-family="VT323,monospace" font-size="10">${a11yFixed ? '4.5:1 ACCESSIBLE LINK ✓' : a11yWaived ? 'LIGHT TEAL LINK (3.1:1)' : 'TERMS & PRIVACY LINK'}</text>`;
+        s += `<rect x="22" y="89" width="64" height="12" fill="${hasDrift('aiSlop') ? '#2dd4bf' : btnCol}" stroke="${hasDrift('cloneLeft') || hasDrift('aiPatch') || hasDrift('aiSlop') ? '#ff4fa3' : 'none'}"/>`;
+        s += `<text x="54" y="98" fill="#000" font-family="VT323,monospace" font-size="10" text-anchor="middle">${hasDrift('cloneLeft') ? 'NO FOCUS!' : hasDrift('aiPatch') || hasDrift('aiSlop') ? '<DIV> BTN!' : 'SUBMIT'}</text>`;
+        if (hasDrift('cloneLeft') || hasDrift('aiPatch') || hasDrift('aiSlop') || twoTone) s += tape(78, 87, '!');
+        return s;
+      }
+    },
+    {
+      id: 'campaign', name: 'CAMPAIGN',
+      svg: () => {
+        const sharedTok = pk('liveFriday') === 0;
+        const twoTeal = hasDrift('mktTwoTeal');
+        const cloneBtn = hasDrift('btnClone') || hasDrift('cloneMaint');
+        const heroBtn = twoTeal ? TEAL_ALT : (sharedTok || isSparkSys) ? TEAL : cloneBtn ? TEAL : ORG;
+        let s = `<rect width="180" height="114" fill="${BG}"/>`;
+        if (thMode && thMode.deco) s += decoSVG(thMode.deco);
+        s += `<rect x="4" y="12" width="172" height="16" fill="#182234"/>`;
+        if (logoSys) s += `<rect x="4" y="12" width="172" height="2" fill="${TEAL}"/>`;
+        s += brandLogo(7, 15.5, isSparkSys || sharedTok || logoSys || logoSplit, (sharedTok || logoSys || logoSplit) ? TEAL : P, logoPng);
+        if (logoPng) s += tape(60, 14, '!');
+        s += `<text x="148" y="23" fill="${LINK}" font-family="VT323,monospace" font-size="11" text-anchor="middle">INFO</text>`;
+        // Marketing campaign hero
+        s += `<rect x="8" y="34" width="164" height="44" fill="${sharedTok ? '#0c2122' : '#141d2e'}" stroke="${twoTeal || cloneBtn ? '#ff4fa3' : sharedTok ? TEAL : '#2d3b52'}" stroke-width="1.5"/>`;
+        s += `<text x="90" y="48" fill="#f3f0e6" font-family="VT323,monospace" font-size="12" text-anchor="middle">${sharedTok ? 'SHARED SPARK TOKENS ✓' : twoTeal ? 'AGENCY TEAL (MISMATCH)' : cloneBtn ? 'CLONED PRODUCT BTN' : 'FRIDAY CAMPAIGN'}</text>`;
+        s += `<rect x="46" y="55" width="88" height="15" fill="${heroBtn}"/>`;
+        s += `<text x="90" y="65" fill="#000" font-family="Press Start 2P,monospace" font-size="6.5" text-anchor="middle">SIGN UP NOW</text>`;
+        if (twoTeal || cloneBtn) s += tape(158, 34, isStale('mktTwoTeal') || isStale('btnClone') ? 'X' : '!');
+        s += `<rect x="8" y="84" width="164" height="22" fill="#141d2e" stroke="#2d3b52"/>`;
+        s += `<text x="90" y="98" fill="#9aa3b2" font-family="VT323,monospace" font-size="11" text-anchor="middle">${sharedTok ? 'TESTED BEFORE CUTOVER' : 'MARKETING LANDING PAGE'}</text>`;
+        return s;
+      }
+    },
+    {
+      id: 'tables', name: 'TABLES',
+      svg: () => {
+        const ooux = pk('activeObj') === 0;
+        const rainbow = hasDrift('badgeRain');
+        const tblClean = pk('tables') === 0;
+        const tblDrift = hasDrift('tbl5') || hasDrift('tbl6') || hasDrift('ghostReplace');
+        let s = `<rect width="180" height="114" fill="${BG}"/>`;
+        if (thMode && thMode.deco) s += decoSVG(thMode.deco);
+        s += `<rect x="4" y="12" width="172" height="16" fill="#182234"/>`;
+        if (logoSys) s += `<rect x="4" y="12" width="172" height="2" fill="${TEAL}"/>`;
+        s += brandLogo(7, 15.5, isSparkSys || logoSys, logoSys && !isSparkSys ? TEAL : P);
+        if (logoSplit) s += tape(53, 14, '!');
+        s += `<text x="148" y="23" fill="${LINK}" font-family="VT323,monospace" font-size="11" text-anchor="middle">SORT ▾</text>`;
+        // Table rows with status badges (OOUX!)
+        s += `<rect x="8" y="33" width="164" height="75" fill="#141d2e" stroke="${tblDrift || rainbow ? '#ff4fa3' : tblClean ? '#4ae04a' : '#2d3b52'}" stroke-width="1.5"/>`;
+        const rows = ooux
+          ? [['BILLING', 'PAID', '#4ae04a'], ['PROJECT', 'IN PROG', '#4fb3ff'], ['USER', 'ONLINE', '#19c2b0']]
+          : rainbow
+          ? [['BILLING', 'ACTV', '#ff4fa3'], ['PROJECT', 'ACTV', '#ffd84d'], ['USER', 'ACTV', '#c77dff']]
+          : [['BILLING', 'ACTIVE', '#4ae04a'], ['PROJECT', 'ACTIVE', '#4ae04a'], ['USER', 'ACTIVE', '#4ae04a']];
+        rows.forEach(([lbl, st, col], i) => {
+          const ry = 40 + i * 19;
+          s += `<text x="14" y="${ry + 9}" fill="#f3f0e6" font-family="VT323,monospace" font-size="11">${lbl}</text>`;
+          s += `<rect x="88" y="${ry}" width="76" height="13" fill="${col}"/>`;
+          s += `<text x="126" y="${ry + 9.5}" fill="#000" font-family="VT323,monospace" font-size="10" text-anchor="middle">${st}</text>`;
+        });
+        s += `<text x="90" y="103" fill="${tblClean ? '#4ae04a' : '#9aa3b2'}" font-family="VT323,monospace" font-size="10.5" text-anchor="middle">${tblClean ? '1 UNIFIED DATA TABLE ✓' : hasDrift('tbl6') ? '6 SEPARATE TABLES!' : '5 LEGACY TABLES'}</text>`;
+        if (rainbow || tblDrift) s += tape(159, 33, '!');
+        return s;
+      }
+    },
+    {
+      id: 'email', name: 'EMAIL',
+      svg: () => {
+        const ghost = hasDrift('hexPart') || hasDrift('hexNone') || hasDrift('ghostList');
+        const emailOwned = pk('sqEmail') === 0 || pk('sqEmail') === 1;
+        const isSparkEmail = (isSparkSys && (!ghost || emailOwned)) || logoSys;
+        const col = isSparkSys && (!ghost || emailOwned) ? TEAL : BLUE;
+        let s = `<rect width="180" height="114" fill="${BG}"/>`;
+        s += `<rect x="12" y="12" width="156" height="94" fill="#141d2e" stroke="${ghost && isSparkSys ? '#ff4fa3' : '#2d3b52'}" stroke-width="1.5"/>`;
+        s += `<rect x="12" y="12" width="156" height="18" fill="#182234"/>`;
+        if (logoSys) s += `<rect x="12" y="12" width="156" height="2" fill="${TEAL}"/>`;
+        s += brandLogo(18, 16.5, isSparkEmail, logoSys && !isSparkSys ? TEAL : col);
+        s += `<text x="136" y="24" fill="#9aa3b2" font-family="VT323,monospace" font-size="10" text-anchor="middle">EMAIL</text>`;
+        s += `<text x="90" y="46" fill="#f3f0e6" font-family="VT323,monospace" font-size="12" text-anchor="middle">RESET YOUR PASSWORD</text>`;
+        s += `<rect x="46" y="54" width="88" height="14" fill="${col}"/>`;
+        s += `<text x="90" y="64" fill="#000" font-family="VT323,monospace" font-size="10.5" text-anchor="middle">RESET PASSWORD</text>`;
+        const hexDone = pk('hexHunt') === 0 || pk('ghostBlue') === 0;
+        s += `<text x="90" y="84" fill="${ghost ? '#ff9e2c' : hexDone || emailOwned ? '#4ae04a' : '#9aa3b2'}" font-family="VT323,monospace" font-size="11" text-anchor="middle">${ghost ? 'GHOST WIDGET BLUE!' : emailOwned ? 'OWNER ON RECORD ✓' : hexDone ? 'TOKENIZED EMAIL ✓' : '412 RAW HEXES'}</text>`;
+        s += `<text x="90" y="98" fill="#7c899e" font-family="VT323,monospace" font-size="10" text-anchor="middle">${hasDrift('unscopedEmail') ? 'UNSCOPED DS SURFACE' : 'SETTINGS & EMAILS'}</text>`;
+        if (ghost) s += tape(155, 12, isSparkSys ? 'X' : '!');
         return s;
       }
     }
   ];
 
-  if (showSaved) {
-    scrList.push({
-      id: 'saved', name: 'SAVED',
-      svg: () => {
-        const lookalike = hasDrift('ssc') || hasDrift('fork');
-        const wrongObj = hasDrift('obj');
-        const hiddenPatch = hasDrift('obj2');
-        const cardCol = lookalike ? BLUE : P;
-        let s = `<rect width="180" height="114" fill="${BG}"/>`;
-        if (thMode && thMode.deco) s += decoSVG(thMode.deco);
-        s += `<rect x="4" y="12" width="172" height="16" fill="#182234"/>`;
-        s += `<rect x="8" y="16" width="34" height="8" fill="${P}"/>`;
-        s += `<text x="148" y="23" fill="${INFO}" font-family="VT323,monospace" font-size="12" text-anchor="middle">INFO</text>`;
-        if (rb === 0) s += `<rect x="133" y="13" width="30" height="13" fill="none" stroke="#ff9e2c" stroke-width="1.5"/>`;
-        // Saved search card
-        s += `<rect x="12" y="34" width="156" height="72" fill="${lookalike ? '#231618' : '#141d2e'}" stroke="${lookalike || wrongObj ? '#ff4fa3' : '#2d3b52'}" stroke-width="1.5"/>`;
-        s += `<rect x="18" y="40" width="42" height="6" fill="${cardCol}"/>`;
-        if (wrongObj) {
-          s += `<text x="18" y="59" fill="#ff9e2c" font-family="VT323,monospace" font-size="12">${hiddenPatch ? '[HIDDEN FIELD]' : 'BID DATE: ???'}</text>`;
-          s += `<text x="18" y="72" fill="#ff9e2c" font-family="VT323,monospace" font-size="12">${hiddenPatch ? '[HIDDEN FIELD]' : 'LOCATION: N/A'}</text>`;
-          s += `<text x="18" y="88" fill="#ff4fa3" font-family="VT323,monospace" font-size="11">WRONG OBJECT: PROJECT</text>`;
-          s += tape(154, 34, '?');
-        } else {
-          s += `<text x="18" y="59" fill="#f3f0e6" font-family="VT323,monospace" font-size="12">QUERY: “SOLAR ROOF”</text>`;
-          s += `<text x="18" y="72" fill="#9aa3b2" font-family="VT323,monospace" font-size="12">ALERTS: WEEKLY</text>`;
-          s += `<rect x="18" y="81" width="36" height="12" fill="${cardCol}" stroke="${focAll && !lookalike ? PUR : 'none'}" stroke-width="${focAll && !lookalike ? 1.5 : 0}"/>`;
-          s += `<text x="36" y="90" fill="#000" font-family="VT323,monospace" font-size="10" text-anchor="middle">RUN</text>`;
-          s += `<rect x="60" y="81" width="36" height="12" fill="#233047"/>`;
-          s += `<text x="78" y="90" fill="#f3f0e6" font-family="VT323,monospace" font-size="10" text-anchor="middle">EDIT</text>`;
-          if (lookalike) s += tape(154, 34, isStale('ssc') || isStale('fork') ? 'X' : '!');
-        }
-        return s;
-      }
-    });
-  }
-
-  $('#screens').innerHTML = scrList.map(sc => {
-    const dr = driftAt(sc.id);
-    const isLand = land.includes(sc.id);
-    const isCasc = R.has(sc.id);
-    const isSelHit = selDown.has(sc.id) || S.sel === sc.id;
-    const cl = ['scr-card', isLand ? 'hit' : isCasc ? 'casc' : '', dr.length ? 'drifted' : '', isSelHit ? 'hi-sel' : ''].join(' ');
-    const badge = dr.length ? `<span class="badge-drift">!${dr.length} DRIFT</span>`
-      : (sc.id === 'holiday' && mktLayer) ? `<span class="badge-mkt">MKT LAYER</span>`
-      : (sc.id === 'holiday' && campTheme) ? `<span class="badge-mkt">CAMPAIGN</span>`
-      : isCasc ? `<span class="badge-sys">UPDATED</span>` : '';
-    return `<div class="${cl}"><div class="scr-top"><span class="scr-name">${sc.name}</span><span class="scr-badges">${badge}</span></div><svg class="scr-svg" viewBox="0 0 180 114" role="img" aria-label="${sc.name} screen preview">${sc.svg()}</svg></div>`;
-  }).join('');
+  return scrList.map(sc => ({ ...sc, svgHTML: sc.svg() }));
 }
 
 /* ---------- Main Render ---------- */
@@ -1677,30 +1996,40 @@ function render() {
 
   // HUD stats
   const hl = health(RD);
-  $('#vDays').textContent = cur ? `${RD.qDays.toFixed(1)}d` : 'DONE';
-  $('#vDrag').textContent = (cur && RD.drag > 0) ? ` (-${RD.drag}d drag)` : '';
-  $('#stDays').className = 'stat ' + (RD.qDays < 0 ? 'bad' : RD.qDays <= 1 ? 'warn' : 'good');
+  const burnedOut = RD.trust <= 0;
+  $('#vDays').textContent = (cur && !burnedOut) ? `${RD.qDays}d` : 'DONE';
+  $('#vDrag').textContent = (cur && !burnedOut && RD.drag > 0) ? ` (-${RD.drag}d drag)` : '';
+  $('#stDays').className = 'stat ' + (RD.qDays < 0 ? 'bad' : RD.qDays <= 3 ? 'warn' : 'good');
+  $('#vTrust').textContent = `${RD.trust}/5`;
+  $('#stTrust').className = 'stat ' + (RD.trust >= 4 ? 'good' : RD.trust >= 2 ? 'warn' : 'bad');
   $('#vDD').textContent = RD.designDebt;
   $('#stDD').className = 'stat ' + (RD.designDebt === 0 ? 'good' : RD.designDebt <= 2 ? 'warn' : 'bad');
   $('#vTD').textContent = RD.techDebt;
   $('#stTD').className = 'stat ' + (RD.techDebt === 0 ? 'good' : RD.techDebt <= 2 ? 'warn' : 'tech');
-  $('#vHealth').textContent = hl;
-  $('#stHealth').className = 'stat ' + (hl === 'sound' ? 'good' : hl === 'fair' ? 'warn' : 'bad');
+  $('#vHealth').textContent = burnedOut ? 'paused' : hl;
+  $('#stHealth').className = 'stat ' + (burnedOut ? 'bad' : hl === 'sound' ? 'good' : hl === 'fair' ? 'warn' : 'bad');
 
-  // Active focus spotlight ("where to look") + Carmen Sandiego-style System Map toggle
-  const isResult = S.phase === 'result' && !!cur;
-  const isChoose = S.phase === 'choose' && !!cur;
-  $('#p1Grid').classList.toggle('with-map', S.showMap);
-  $('#mapBox').hidden = !S.showMap;
+  // Active focus spotlight ("where to look"):
+  // Beat 1 (choose): Focused office scene + Your Move (CRT monitors hidden until you choose!)
+  // Beat 2 (result): BOOM! Office CRT monitors reveal + Zoomed Spotlight + Status + optional System Map
+  // Beat 3 (quarter / ending): Full-screen Office Intermission
+  const isEnding = !cur || ((S.phase === 'choose' || S.phase === 'quarter') && RD.trust <= 0);
+  const isFull = S.phase === 'quarter' || isEnding;
+  const isResult = S.phase === 'result' && !isEnding;
+  const isChoose = S.phase === 'choose' && !isEnding;
+
+  $('#p1Grid').classList.toggle('fullscreen', isFull);
+  $('#p1Grid').classList.toggle('carmen-mode', isChoose);
+  $('#p1Grid').classList.toggle('with-map', isResult && S.showMap);
+  $('#mapBox').hidden = !isResult || !S.showMap;
   const tm = $('#toggleMap');
   if (tm) {
+    tm.hidden = !isResult;
     tm.setAttribute('aria-pressed', String(S.showMap));
     tm.textContent = S.showMap ? 'Hide Map ▾' : 'System Map ▸';
   }
-  $('#story').classList.toggle('focus-move', isChoose);
-  $('#stageBox').classList.toggle('focus-ring', isResult);
-  $('#mapBox').classList.toggle('focus-watch', S.showMap && (isResult || !!S.sel));
-  $('#stageCue').hidden = !isResult;
+  $('#story').classList.toggle('focus-move', isChoose || S.phase === 'quarter');
+  $('#mapBox').classList.toggle('focus-watch', isResult && S.showMap);
   $('#mapCue').hidden = !isResult;
 
   // Trail progress bar
@@ -1711,40 +2040,16 @@ function render() {
     return `<div class="${cls}"><span>${q.name}</span>${icon}</div>`;
   }).join('');
 
-  // Season bar
-  const sp = pick(bh, 'season');
-  const unlocked = sp >= 0;
-  const sLbl = sp === 1 ? '<span class="lbl super">Marketing Theme Switch:</span>' : '<span class="lbl">Season:</span>';
-  $('#seasonBar').innerHTML = sLbl + Object.entries(THEMES).map(([k, v]) =>
-    `<button class="sp-pill" data-th="${k}" aria-pressed="${S.theme === k}" ${unlocked ? '' : 'disabled title="Unlocks in Q3 Holiday Season"'}>${v.label}</button>`
-  ).join('');
-
-  // Stage status message
-  const msgEl = $('#stageMsg');
-  if (sp >= 0) {
-    const off = D.drift.filter(d => d.k !== 'theme').length;
-    if (sp === 1) {
-      msgEl.className = 'stage-msg';
-      msgEl.textContent = S.theme === 'default'
-        ? 'Default mode: every system screen returned to normal cleanly.'
-        : `${THEMES[S.theme].label} mode: all connected screens flipped together.` + (off ? ` ${off} drifted spot${off > 1 ? 's' : ''} did not follow.` : '');
-    } else {
-      msgEl.className = 'stage-msg bad';
-      msgEl.textContent = S.theme === 'winter'
-        ? 'Winter was hand-painted onto specific screens—the rest of the product never got the memo.'
-        : `It is ${THEMES[S.theme].label} now, but the hand-painted winter decorations are still stuck up!`;
-    }
-  } else if (S.phase === 'result') {
-    msgEl.className = 'stage-msg';
-    msgEl.textContent = R.size ? `Change cascaded to ${R.size} connected node${R.size > 1 ? 's' : ''}. Compare paths below to preview alternatives.`
-      : 'Local change only—no system cascade.';
-  } else {
-    msgEl.className = 'stage-msg dim';
-    msgEl.textContent = 'Every screen below is wired to your tokens, atoms, and OOUX objects.';
+  // Live Mini-Screens (rendered inside Zoomed-In Spotlight)
+  const renderedScrs = renderScreens(bh, D, land, R, selDown);
+  const bgEl = $('#brandGround');
+  if (bgEl) {
+    bgEl.hidden = isFull;
+    const rbDone = pick(bh, 'cutover') >= 0;
+    bgEl.innerHTML = rbDone
+      ? `<span><b>BRAND FOUNDATION: ⚡ SPARK (TEAL) IS LIVE</b> — Everything wired to semantic tokens flipped from Widget Works to Spark.</span>`
+      : `<span><b>BRAND FOUNDATION: ⚙ WIDGET WORKS (BLUE) → ⚡ SPARK (Q4 TEAL)</b> — Build today’s requests through the system so they flip cleanly.</span>`;
   }
-
-  // Live Mini-Screens
-  renderScreens(bh, D, land, R, selDown);
 
   // System Map (dim uninvolved nodes when a change lands or node is selected)
   const dAt = {};
@@ -1769,30 +2074,115 @@ function render() {
 
   // Left Story Panel
   const st = $('#story');
-  if (!cur) {
+  if (!cur || ((S.phase === 'choose' || S.phase === 'quarter') && RD.trust <= 0)) {
     st.innerHTML = renderEnding(RD);
     return;
   }
 
   const sc = SC[cur];
-  const stopNum = h.length + 1;
-  if (S.phase === 'choose') {
+  const stopNum = h.filter(e => e.s !== 'qFix').length + 1;
+  if (S.phase === 'quarter') {
+    const qObj = QUARTERS[sc.q - 1];
+    const prevQName = QUARTERS[sc.q - 2]?.name || 'Q1 SPRING';
+    const previews = {
+      2: 'Next up in Q2 Campaign Season: Marketing needs the new ⚡ Spark logo & look-and-feel ASAP (taking real Sprint Days), plus a Friday campaign, modal gap, Ghost Blue, and Contrast Check.',
+      3: 'Next up in Q3 The Long Middle: “What does Active mean?” (OOUX), five legacy data tables, an overnight AI rebrand PR, and your biggest customer’s logo request.',
+      4: 'Final stretch — Q4 ⚡ SPARK: The Cleanup Sprint, Cutover Night, and the legacy email nobody owned!'
+    };
+    const hlQ = health(RD);
+    const happy = RD.drag === 0 && RD.drift.length <= 1 && RD.trust >= 4;
+    const moodTitle = happy
+      ? `${prevQName} COMPLETE · THE OFFICE IS CRUISING!`
+      : `${prevQName} COMPLETE · ENTERING ${qObj.name}`;
+    const fixCost = RD.drift.length * 2;
+    const afterFixDays = RD.qDays - fixCost;
+    const fixDeficit = fixCost > RD.qDays ? (RD.qDays > 0 ? Math.abs(afterFixDays) : fixCost) : 0;
+    const fixPen = crunchPenalty(fixDeficit);
     st.innerHTML = `
-      <div class="kicker">
-        <span><span class="cue">▸ YOUR MOVE</span>${QUARTERS[sc.q - 1].name} · STOP ${stopNum}</span>
-        <span class="who">${sc.who}</span>
+      <div class="carmen">
+        <div class="carmen-left">
+          <div class="carmen-loc">
+            <b>${prevQName} COMPLETE</b>
+            <span>NEXT: ${qObj.name}</span>
+          </div>
+          <div class="carmen-art" style="border-color:${happy ? 'var(--grn)' : 'var(--amb)'}">
+            <img src="${happy ? 'assets/scene-happy-office.jpg' : 'assets/scene-dev.jpg'}" alt="${happy ? 'Happy retro office celebration' : 'Busy retro office desk'}">
+          </div>
+        </div>
+        <div class="carmen-right">
+          <div class="carmen-menu">
+            <div class="kicker" style="margin-bottom:4px"><span><span class="cue">▸ CHECKPOINT</span>${happy ? 'TEAM MORALE: HIGH' : 'WATCH YOUR DEBT'}</span></div>
+            <h2 style="margin-bottom:8px">${moodTitle}</h2>
+            <div class="acts" style="margin:0;flex-wrap:wrap">
+              <button class="bp" id="contQ">Start ${qObj.name} (${RD.qDays}d) ▸</button>
+              ${RD.drift.length > 0 ? `<button class="bs" id="fixQDrift" data-q="${qObj.id}" data-cost="${fixCost}">Fix ${RD.drift.length} drift now (-${fixCost}d → ${afterFixDays}d left) ▸</button>` : ''}
+              <span class="ask" style="margin:0">Space or Enter</span>
+            </div>
+          </div>
+          <div class="carmen-talk">
+            <p class="lead">${previews[sc.q] || 'Next quarter begins.'}</p>
+            <div class="q-grid">
+              <div class="q-stat ${RD.drag > 0 ? 'warn' : 'good'}"><span class="ql">SPRINT BUDGET</span><span class="qv">${RD.qDays}d</span></div>
+              <div class="q-stat ${RD.trust >= 4 ? 'good' : RD.trust >= 2 ? 'warn' : 'bad'}"><span class="ql">LAUNCH TRUST</span><span class="qv">${RD.trust}/5</span></div>
+              <div class="q-stat ${RD.designDebt === 0 ? 'good' : RD.designDebt <= 2 ? 'warn' : 'bad'}"><span class="ql">DESIGN DEBT</span><span class="qv">${RD.designDebt} pts</span></div>
+              <div class="q-stat ${RD.techDebt === 0 ? 'good' : 'tech'}"><span class="ql">TECH DEBT</span><span class="qv">${RD.techDebt} pts</span></div>
+            </div>
+            ${RD.drag > 0
+              ? `<div class="callout bad"><b>TECH DEBT DRAG: -${RD.drag}d</b>${RD.techDebt} pts of Tech Debt stole ${RD.drag}d from ${qObj.name} (${RD.qDays}d left).</div>`
+              : happy
+              ? `<div class="callout good"><b>EVERYTHING UNDER CONTROL (${hlQ.toUpperCase()})</b>${RD.qDays}d sprint budget ready — zero Tech Debt drag!</div>`
+              : `<div class="callout"><b>HEADING INTO ${qObj.name} (${hlQ.toUpperCase()})</b>${RD.qDays}d ready — watch your ${RD.drift.length} active drift item${RD.drift.length === 1 ? '' : 's'}.</div>`}
+            ${RD.drift.length > 0 ? `
+              <div class="callout bad" style="margin-top:6px">
+                <b>FIX DRIFT BEFORE ${qObj.name}? (${fixCost}d · 2d per item)</b>
+                <ul class="dl">${RD.drift.slice(0, 4).map(d => `<li>${NB[d.at].l}: ${d.l}</li>`).join('')}${RD.drift.length > 4 ? `<li>+ ${RD.drift.length - 4} more drift item(s)</li>` : ''}</ul>
+                <div style="margin-top:4px;font-size:15px;color:#ffd84d">Fixing all ${RD.drift.length} takes <span style="color:#fff">${fixCost}d</span> (leaving <span style="color:#fff">${afterFixDays}d</span> for ${qObj.name}${fixPen ? ` · -${fixPen} TRUST crunch` : ''}) and resets drift &amp; debt to 0.</div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
       </div>
-      <h2 class="${sc.isFort ? 'fort' : ''}">${sc.h.toUpperCase()}</h2>
-      <p class="lead">${sc.p(h)}</p>
-      <div class="opts">${sc.c.map((c, i) => {
-        const cost = costOf(c, RD);
-        const over = cost > RD.qDays;
-        return `<button class="opt" data-pick="${i}">
-          <span class="num">${i + 1}.</span>
-          <span><span class="title">${c.t}</span><span class="ds">${c.d}</span></span>
-          <span class="cost ${over ? 'over' : ''}">${cost}d${over ? ' CRUNCH' : ''}</span>
-        </button>`;
-      }).join('')}</div>
+    `;
+    return;
+  }
+  if (S.phase === 'choose') {
+    const imgFile = sc.scene === 'sideQuest' ? 'assets/scene-exec.jpg'
+      : /Marketing/i.test(sc.who) ? 'assets/scene-marketing.jpg'
+      : /QA|Accessibility/i.test(sc.who) ? 'assets/scene-qa.jpg'
+      : /Product/i.test(sc.who) ? 'assets/scene-product.jpg'
+      : /Everyone|Leadership/i.test(sc.who) ? 'assets/scene-happy-office.jpg'
+      : 'assets/scene-dev.jpg';
+    st.innerHTML = `
+      <div class="carmen">
+        <div class="carmen-left">
+          <div class="carmen-loc">
+            <b>${sc.who.toUpperCase()}</b>
+            <span>${QUARTERS[sc.q - 1].name} · STOP ${stopNum}</span>
+          </div>
+          <div class="carmen-art">
+            <img src="${imgFile}" alt="${sc.who} at retro office desk">
+          </div>
+        </div>
+        <div class="carmen-right">
+          <div class="carmen-talk">
+            <h2 class="${sc.isFort ? 'fort' : ''}">${sc.h.toUpperCase()}</h2>
+            <p class="lead">${sc.p(h)}</p>
+          </div>
+          <div class="carmen-menu">
+            <div class="kicker" style="margin-bottom:6px"><span><span class="cue">▸ YOUR MOVE</span>Choose an action:</span></div>
+            <div class="opts">${sc.c.map((c, i) => {
+              const cost = costOf(c, RD, h);
+              const deficit = +(cost - Math.max(0, RD.qDays)).toFixed(2);
+              const pen = cost > RD.qDays ? crunchPenalty(RD.qDays > 0 ? deficit : cost) : 0;
+              return `<button class="opt" data-pick="${i}">
+                <span class="num">${i + 1}.</span>
+                <span><span class="title">${c.t}</span><span class="ds">${c.d}</span></span>
+                <span class="cost ${pen ? 'over' : ''}">${cost}d${pen ? ` · -${pen} TRUST` : ''}</span>
+              </button>`;
+            }).join('')}</div>
+          </div>
+        </div>
+      </div>
       ${NOTES[cur] ? `<details class="fold note-fold"><summary>▸ Field note (${NOTES[cur][2]})</summary>${NOTES[cur][0]} <a href="${NOTES[cur][1]}" target="_blank" rel="noopener">Read more ↗</a></details>` : ''}
       ${h.length ? renderLog() : ''}
     `;
@@ -1805,18 +2195,57 @@ function render() {
     const addD = c.drift || [];
     const addDD = addD.reduce((a, d) => a + ddOf(d), 0);
     const addTD = addD.reduce((a, d) => a + tdOf(d), 0);
-    const stale = cur === 'rebrand' ? D.stale : [];
+    const stale = cur === 'cutover' ? D.stale : [];
     const fixedCount = c.fixAll ? before.drift.length
       : c.fixColor ? before.drift.filter(d => d.k === 'color').length
       : (c.fix || []).filter(f => before.drift.some(d => d.id === f)).length;
 
+    // Pick zoomed-in spotlight screen (clicked screen, or first landed screen, or first cascaded screen, or Home)
+    const scrIds = renderedScrs.map(x => x.id);
+    const autoScr = land.find(id => scrIds.includes(id))
+      || [...R].find(id => scrIds.includes(id))
+      || (addD[0] && scrIds.includes(addD[0].at) ? addD[0].at : 'home');
+    const spotId = (S.zoomScr && scrIds.includes(S.zoomScr)) ? S.zoomScr : autoScr;
+    const spotObj = renderedScrs.find(x => x.id === spotId) || renderedScrs[0];
+    const directParts = (D.uses[spotId] || []).filter(id => D.shown.has(id));
+    const deepUp = [...reachUp([spotId], D.uses)].filter(id => D.shown.has(id) && !directParts.includes(id));
+    const keyTokens = deepUp.filter(id => NB[id].ly === 'sem' || NB[id].ly === 'atom').slice(0, 6);
+    const spotDrifts = D.drift.filter(d => d.at === spotId);
+
+    const tagCls = id => land.includes(id) ? 'stag hit' : R.has(id) ? 'stag casc' : 'stag';
+
+    const nextLabel = next(h) ? 'NEXT STOP ▸' : 'FINAL INSPECTION ▸';
     st.innerHTML = `
-      <div class="kicker">
-        <span>${sc.lm} · ${isMine ? 'YOU CHOSE:' : 'IF YOU HAD CHOSEN INSTEAD:'}</span>
-        <span class="who">${sc.who}</span>
+      <div class="res-top">
+        <div>
+          <div class="kicker" style="margin-bottom:2px">
+            <span>${sc.lm} · ${isMine ? 'YOU CHOSE:' : 'IF YOU HAD CHOSEN INSTEAD:'}</span>
+            <span class="who">${sc.who}</span>
+          </div>
+          <h2>${c.t.toUpperCase()}</h2>
+        </div>
+        <div class="res-top-acts">
+          <button class="bs" data-rew="${h.length - 1}">◂ Change choice</button>
+          <button class="bp" data-cont="1">${nextLabel}</button>
+        </div>
       </div>
-      <h2>${c.t.toUpperCase()}</h2>
       <p class="lead">${c.why}</p>
+      <div class="spot" aria-label="Zoomed-in screen spotlight">
+        <div>
+          <svg class="spot-svg" viewBox="0 0 180 114" role="img" aria-label="Zoomed view of ${spotObj.name}">${spotObj.svgHTML}</svg>
+          <div class="spot-tabs" role="group" aria-label="Inspect another screen">
+            ${renderedScrs.map(x => `<button class="spot-tab" data-zoom="${x.id}" aria-pressed="${x.id === spotId}">${x.name}</button>`).join('')}
+          </div>
+        </div>
+        <div class="spot-meta">
+          <h4>ZOOM: ${NB[spotId].l.toUpperCase()}</h4>
+          <div class="spot-lbl">Parts on this screen</div>
+          <div class="spot-tags">${directParts.map(id => `<span class="${tagCls(id)}">${NB[id].l}</span>`).join('')}</div>
+          <div class="spot-lbl">Powered by (atoms &amp; tokens)</div>
+          <div class="spot-tags">${keyTokens.map(id => `<span class="${tagCls(id)}">${NB[id].l}</span>`).join('')}</div>
+          ${spotDrifts.length ? `<div class="spot-lbl">One-offs bolted here</div><div class="spot-tags">${spotDrifts.map(d => `<span class="stag drf">! ${d.l}</span>`).join('')}</div>` : ''}
+        </div>
+      </div>
       <div class="res-grid">
         <div class="callout ${land.length && reached.length ? 'good' : ''}">
           <b>WHERE IT LANDED</b>
@@ -1828,18 +2257,227 @@ function render() {
         ${stale.length ? `<div class="callout bad"><b>MISSED BY THE REBRAND (${stale.length})</b><ul>${stale.map(d => `<li>${NB[d.at].l}: ${d.l} (${SC[d.s].lm})</li>`).join('')}</ul></div>` : ''}
       </div>
       <div class="compare">
-        <div class="compare-lbl">Compare paths (watch the live screens &amp; map update):</div>
+        <div class="compare-lbl">Compare paths (watch the zoomed screen &amp; map update) · Space for next stop:</div>
         <div class="pills" role="group" aria-label="Compare paths">
           ${sc.c.map((o, i) => `<button class="pill" data-pv="${i}" aria-pressed="${i === S.pv}">${i + 1}. ${i === mine ? 'Your path' : o.t}</button>`).join('')}
         </div>
       </div>
-      <div class="acts">
-        <button class="bp" id="cont">${next(h) ? 'Continue trail ▸' : 'Final inspection ▸'}</button>
-        <button class="bs" data-rew="${h.length - 1}">Choose again</button>
-        <span class="ask" style="margin:0">Space to continue</span>
-      </div>
     `;
   }
+}
+
+function officeScene(kind, label = '') {
+  const wrap = inner => `<div class="office-scene" aria-hidden="true"><svg viewBox="0 0 640 100" role="presentation"><rect width="640" height="74" fill="#131a25"/><rect y="74" width="640" height="26" fill="#2d2117"/><rect y="74" width="640" height="2" fill="#5c4632"/>${inner}</svg></div>`;
+  if (kind === 'dev') {
+    // Dev sitting at a glowing 90s beige CRT monitor debugging code + coffee mug!
+    return wrap(`
+      <!-- Cubicle wall & sticky note -->
+      <rect x="44" y="14" width="110" height="44" fill="#0d131d" stroke="#3a4659" stroke-width="2"/>
+      <text x="99" y="30" fill="#4ae04a" font-family="VT323,monospace" font-size="13" text-anchor="middle">CSS / TOKENS</text>
+      <rect x="56" y="36" width="86" height="4" fill="#3d6bff"/><rect x="56" y="44" width="64" height="4" fill="#ff9e2c"/>
+      <!-- Dev at desk (left of monitor) -->
+      <rect x="208" y="24" width="26" height="22" fill="#d9a074"/>
+      <rect x="208" y="20" width="26" height="6" fill="#2c221b"/>
+      <rect x="224" y="32" width="4" height="4" fill="#000"/>
+      <rect x="200" y="46" width="40" height="28" fill="#4fb3ff"/>
+      <rect x="240" y="58" width="24" height="8" fill="#4fb3ff"/>
+      <!-- Chunky beige CRT monitor showing code -->
+      <rect x="284" y="10" width="144" height="58" fill="#c9c2b0"/>
+      <rect x="292" y="16" width="128" height="42" fill="#071018"/>
+      <rect x="298" y="22" width="70" height="4" fill="#4ae04a"/>
+      <rect x="298" y="30" width="96" height="4" fill="#4fb3ff"/>
+      <rect x="298" y="38" width="54" height="4" fill="#ff9e2c"/>
+      <rect x="298" y="46" width="84" height="4" fill="#19c2b0"/>
+      <rect x="412" y="61" width="6" height="4" fill="#4ae04a"/>
+      <rect x="330" y="68" width="52" height="6" fill="#9a9280"/>
+      <!-- Keyboard + steaming coffee mug -->
+      <rect x="278" y="80" width="120" height="10" fill="#c9c2b0"/><rect x="284" y="83" width="108" height="4" fill="#7c7668"/>
+      <rect x="466" y="56" width="20" height="22" fill="#f3f0e6"/><rect x="486" y="60" width="6" height="10" fill="none" stroke="#f3f0e6" stroke-width="2"/>
+      <rect x="472" y="47" width="2" height="6" fill="#9aa3b2"/><rect x="479" y="44" width="2" height="8" fill="#9aa3b2"/>
+      <text x="556" y="48" fill="#4fb3ff" font-family="Press Start 2P,monospace" font-size="7" text-anchor="middle">ENG DESK</text>
+      <text x="556" y="63" fill="#9aa3b2" font-family="VT323,monospace" font-size="14" text-anchor="middle">${label}</text>
+    `);
+  }
+  if (kind === 'product') {
+    // Product & Design at whiteboard + CRT desk
+    return wrap(`
+      <rect x="52" y="10" width="190" height="54" fill="#e8e4d8" stroke="#5c4632" stroke-width="2"/>
+      <text x="147" y="25" fill="#0d131d" font-family="Press Start 2P,monospace" font-size="7" text-anchor="middle">PRODUCT BOARD</text>
+      <rect x="66" y="32" width="38" height="22" fill="#4fb3ff"/><rect x="112" y="32" width="38" height="22" fill="#ffd84d"/><rect x="158" y="32" width="38" height="22" fill="#4ae04a"/>
+      <rect x="274" y="24" width="26" height="22" fill="#f0c8a0"/><rect x="282" y="32" width="4" height="4" fill="#000"/><rect x="292" y="32" width="4" height="4" fill="#000"/>
+      <rect x="268" y="46" width="38" height="28" fill="#c77dff"/>
+      <rect x="336" y="14" width="132" height="54" fill="#c9c2b0"/><rect x="344" y="20" width="116" height="38" fill="#071018"/>
+      <rect x="352" y="26" width="100" height="8" fill="#4fb3ff"/><rect x="352" y="38" width="76" height="8" fill="#ffd84d"/>
+      <rect x="454" y="60" width="6" height="4" fill="#4ae04a"/><rect x="378" y="68" width="48" height="6" fill="#9a9280"/>
+      <text x="552" y="46" fill="#c77dff" font-family="Press Start 2P,monospace" font-size="7" text-anchor="middle">PRODUCT</text>
+      <text x="552" y="61" fill="#9aa3b2" font-family="VT323,monospace" font-size="14" text-anchor="middle">${label}</text>
+    `);
+  }
+  if (kind === 'marketing') {
+    // Marketer at CRT with Spark Teal campaign poster + Friday deadline
+    return wrap(`
+      <rect x="46" y="10" width="150" height="54" fill="#0c2122" stroke="#19c2b0" stroke-width="2"/>
+      <text x="121" y="28" fill="#19c2b0" font-family="Press Start 2P,monospace" font-size="7.5" text-anchor="middle">⚡ SPARK AD</text>
+      <rect x="74" y="36" width="94" height="16" fill="#ff9e2c"/><text x="121" y="47" fill="#000" font-family="VT323,monospace" font-size="13" text-anchor="middle">LAUNCH FRIDAY!</text>
+      <rect x="234" y="24" width="26" height="22" fill="#f0c8a0"/><rect x="250" y="32" width="4" height="4" fill="#000"/>
+      <rect x="228" y="46" width="38" height="28" fill="#19c2b0"/>
+      <rect x="296" y="12" width="144" height="56" fill="#c9c2b0"/><rect x="304" y="18" width="128" height="40" fill="#071a1c"/>
+      <rect x="314" y="26" width="108" height="10" fill="#19c2b0"/><rect x="334" y="40" width="68" height="12" fill="#ff9e2c"/>
+      <rect x="424" y="60" width="6" height="4" fill="#4ae04a"/><rect x="342" y="68" width="52" height="6" fill="#9a9280"/>
+      <text x="536" y="46" fill="#19c2b0" font-family="Press Start 2P,monospace" font-size="7" text-anchor="middle">MARKETING</text>
+      <text x="536" y="61" fill="#9aa3b2" font-family="VT323,monospace" font-size="14" text-anchor="middle">${label}</text>
+    `);
+  }
+  if (kind === 'qa') {
+    // QA / Accessibility specialist inspecting CRT with contrast check
+    return wrap(`
+      <rect x="46" y="12" width="154" height="52" fill="#140b18" stroke="#ff4fa3" stroke-width="2"/>
+      <text x="123" y="28" fill="#ff4fa3" font-family="Press Start 2P,monospace" font-size="7" text-anchor="middle">QA / A11Y CHECK</text>
+      <text x="123" y="48" fill="#ffd84d" font-family="VT323,monospace" font-size="18" text-anchor="middle">3.1:1 vs 4.5:1</text>
+      <rect x="242" y="24" width="26" height="22" fill="#d9a074"/><rect x="256" y="31" width="6" height="5" fill="#4fb3ff"/>
+      <rect x="236" y="46" width="38" height="28" fill="#ff9e2c"/>
+      <rect x="304" y="12" width="144" height="56" fill="#c9c2b0"/><rect x="312" y="18" width="128" height="40" fill="#071018"/>
+      <rect x="322" y="24" width="108" height="28" fill="none" stroke="#ff4fa3" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="376" y="42" fill="#ff4fa3" font-family="VT323,monospace" font-size="15" text-anchor="middle">AUDIT FLAG !</text>
+      <rect x="432" y="60" width="6" height="4" fill="#ff9e2c"/><rect x="350" y="68" width="52" height="6" fill="#9a9280"/>
+      <text x="540" y="46" fill="#ff4fa3" font-family="Press Start 2P,monospace" font-size="7" text-anchor="middle">QA / A11Y</text>
+      <text x="540" y="61" fill="#9aa3b2" font-family="VT323,monospace" font-size="14" text-anchor="middle">${label}</text>
+    `);
+  }
+  if (kind === 'cutover') {
+    // Launch night war room — big CRT ready to flip Widget Works -> Spark!
+    return wrap(`
+      <rect x="150" y="8" width="340" height="62" fill="#c9c2b0"/><rect x="160" y="14" width="320" height="44" fill="#071a1c"/>
+      <text x="320" y="33" fill="#4fb3ff" font-family="Press Start 2P,monospace" font-size="8.5" text-anchor="middle">⚙ WIDGET WORKS  →  ⚡ SPARK</text>
+      <text x="320" y="50" fill="#19c2b0" font-family="VT323,monospace" font-size="17" text-anchor="middle">CUTOVER NIGHT · READY TO FLIP THE SWITCH?</text>
+      <rect x="468" y="62" width="6" height="4" fill="#4ae04a"/><rect x="280" y="70" width="80" height="6" fill="#9a9280"/>
+    `);
+  }
+  if (kind === 'sideQuest') {
+    // Exec popping over cubicle wall with gold VIP Demo sign!
+    return wrap(`
+      <rect x="0" y="38" width="640" height="36" fill="#1b2433"/><rect x="0" y="38" width="640" height="3" fill="#46556e"/>
+      <rect x="268" y="8" width="32" height="26" fill="#f0c8a0"/><rect x="274" y="16" width="5" height="4" fill="#000"/><rect x="289" y="16" width="5" height="4" fill="#000"/>
+      <rect x="256" y="34" width="56" height="26" fill="#233047"/><rect x="281" y="34" width="6" height="22" fill="#ff4fa3"/>
+      <rect x="330" y="12" width="214" height="34" fill="#2e2206" stroke="#ffd84d" stroke-width="2"/>
+      <text x="437" y="28" fill="#ffd84d" font-family="Press Start 2P,monospace" font-size="8.5" text-anchor="middle">VIP DEMO TOMORROW!</text>
+      <text x="437" y="40" fill="#f3f0e6" font-family="VT323,monospace" font-size="14" text-anchor="middle">“Can we just slap a gold banner on Home?”</text>
+      <rect x="92" y="54" width="22" height="22" fill="#f3f0e6"/><rect x="114" y="58" width="6" height="10" fill="none" stroke="#f3f0e6" stroke-width="2"/>
+      <rect x="98" y="45" width="3" height="6" fill="#ff9e2c"/><rect x="106" y="42" width="3" height="8" fill="#ff9e2c"/>
+    `);
+  }
+  if (kind === 'quarterHappy' || kind === 'quarterStressed') {
+    const happy = kind === 'quarterHappy';
+    const cls = happy ? 'office-scene hero' : 'office-scene hero stressed';
+    return `<div class="${cls}" aria-hidden="true"><svg viewBox="0 0 760 180" role="presentation">
+      <!-- Bright/moody office wall & window -->
+      <rect width="760" height="132" fill="${happy ? '#121e2b' : '#1b151a'}"/>
+      <!-- Office window on left -->
+      <rect x="28" y="18" width="134" height="72" fill="${happy ? '#1c3e5e' : '#261b2e'}" stroke="#4b5b73" stroke-width="3"/>
+      <rect x="93" y="18" width="4" height="72" fill="#4b5b73"/><rect x="28" y="52" width="134" height="4" fill="#4b5b73"/>
+      ${happy ? '<rect x="122" y="26" width="20" height="20" fill="#ffd84d"/><rect x="40" y="34" width="28" height="10" fill="#e8f4ff" opacity=".7"/>' : '<rect x="44" y="28" width="38" height="10" fill="#6b5c7a"/><rect x="98" y="36" width="42" height="10" fill="#6b5c7a"/>'}
+      <!-- Potted office plant -->
+      <rect x="184" y="100" width="24" height="32" fill="#a0642a"/><rect x="180" y="96" width="32" height="6" fill="#c07a36"/>
+      <rect x="186" y="74" width="8" height="22" fill="#2fbf5a"/><rect x="198" y="68" width="8" height="28" fill="#4ae04a"/><rect x="176" y="82" width="10" height="14" fill="#4ae04a"/>
+
+      <!-- Desk surface -->
+      <rect y="132" width="760" height="48" fill="#2e2218"/><rect y="132" width="760" height="3" fill="#5c4632"/>
+
+      <!-- Center Big CRT Monitor -->
+      <rect x="272" y="24" width="216" height="92" fill="#c9c2b0"/>
+      <rect x="278" y="30" width="204" height="80" fill="#aba390"/>
+      <rect x="288" y="36" width="184" height="62" fill="${happy ? '#071b18' : '#1f0d14'}"/>
+      <text x="380" y="57" fill="${happy ? '#4ae04a' : '#ff9e2c'}" font-family="Press Start 2P,monospace" font-size="9.5" text-anchor="middle">${happy ? 'ALL SYSTEMS GO ✓' : 'DRIFT WARNING !'}</text>
+      <text x="380" y="75" fill="#f3f0e6" font-family="VT323,monospace" font-size="18" text-anchor="middle">${happy ? 'OFFICE HAPPY · ZERO TECH DRAG' : 'STICKY NOTES PILING UP ON BEZEL'}</text>
+      <text x="380" y="91" fill="${happy ? '#19c2b0' : '#ff4fa3'}" font-family="Press Start 2P,monospace" font-size="7.5" text-anchor="middle">NEXT: ${label}</text>
+      <rect x="462" y="102" width="8" height="5" fill="${happy ? '#4ae04a' : '#ff4fa3'}"/>
+      <rect x="344" y="116" width="72" height="10" fill="#9a9280"/><rect x="320" y="124" width="120" height="8" fill="#c9c2b0"/>
+      ${happy ? '' : '<rect x="262" y="34" width="20" height="18" fill="#ff9e2c"/><rect x="478" y="42" width="20" height="18" fill="#ff4fa3"/><rect x="264" y="72" width="20" height="18" fill="#ffd84d"/>'}
+
+      <!-- Happy / Stressed Coworkers beside the desk! -->
+      <!-- Left teammate (Marketing / Design) -->
+      <rect x="218" y="76" width="28" height="24" fill="#f0c8a0"/>
+      <rect x="224" y="84" width="4" height="4" fill="#000"/><rect x="236" y="84" width="4" height="4" fill="#000"/>
+      ${happy ? '<rect x="226" y="93" width="12" height="3" fill="#000"/>' : '<rect x="226" y="94" width="12" height="2" fill="#000"/>'}
+      <rect x="212" y="100" width="40" height="32" fill="#19c2b0"/>
+      ${happy ? '<rect x="252" y="92" width="10" height="12" fill="#f3f0e6"/>' : '<rect x="248" y="76" width="4" height="8" fill="#4fb3ff"/>'}
+
+      <!-- Right teammate (Eng / Product) -->
+      <rect x="514" y="76" width="28" height="24" fill="#d9a074"/>
+      <rect x="520" y="84" width="4" height="4" fill="#000"/><rect x="532" y="84" width="4" height="4" fill="#000"/>
+      ${happy ? '<rect x="522" y="93" width="12" height="3" fill="#000"/>' : '<rect x="522" y="94" width="12" height="2" fill="#000"/>'}
+      <rect x="508" y="100" width="40" height="32" fill="#4fb3ff"/>
+      ${happy ? '<rect x="498" y="92" width="10" height="12" fill="#f3f0e6"/>' : '<rect x="544" y="76" width="4" height="8" fill="#4fb3ff"/>'}
+
+      <!-- Right Wall Calendar -->
+      <rect x="580" y="20" width="152" height="72" fill="#0c121c" stroke="${happy ? '#4ae04a' : '#ff9e2c'}" stroke-width="2"/>
+      <rect x="580" y="20" width="152" height="18" fill="${happy ? '#19c2b0' : '#ff9e2c'}"/>
+      <text x="656" y="32" fill="#000" font-family="Press Start 2P,monospace" font-size="7.5" text-anchor="middle">OFFICE CALENDAR</text>
+      <text x="656" y="64" fill="#f3f0e6" font-family="Press Start 2P,monospace" font-size="10.5" text-anchor="middle">${label}</text>
+      <text x="656" y="82" fill="${happy ? '#4ae04a' : '#ff9e2c'}" font-family="VT323,monospace" font-size="15" text-anchor="middle">${happy ? 'ON SCHEDULE ✓' : 'CHECK DEBT !'}</text>
+
+      <!-- Keyboard + Steaming Coffee Mug on desk -->
+      <rect x="306" y="146" width="148" height="16" fill="#c9c2b0"/><rect x="312" y="150" width="136" height="8" fill="#7c7668"/>
+      <rect x="484" y="138" width="22" height="24" fill="#f3f0e6"/><rect x="506" y="144" width="6" height="12" fill="none" stroke="#f3f0e6" stroke-width="2"/>
+      ${happy ? '<rect x="242" y="24" width="6" height="6" fill="#4ae04a"/><rect x="526" y="26" width="6" height="6" fill="#ffd84d"/><rect x="556" y="42" width="6" height="6" fill="#19c2b0"/>' : ''}
+    </svg></div>`;
+  }
+  if (kind === 'quarter') {
+    // Office wall calendar + CRT monitor + coffee pot
+    return wrap(`
+      <rect x="52" y="10" width="160" height="54" fill="#0c121c" stroke="#4fb3ff" stroke-width="2"/>
+      <rect x="52" y="10" width="160" height="16" fill="#19c2b0"/>
+      <text x="132" y="21" fill="#000" font-family="Press Start 2P,monospace" font-size="7.5" text-anchor="middle">OFFICE CALENDAR</text>
+      <text x="132" y="49" fill="#f3f0e6" font-family="Press Start 2P,monospace" font-size="11" text-anchor="middle">${label}</text>
+      <rect x="268" y="14" width="112" height="54" fill="#c9c2b0"/><rect x="276" y="20" width="96" height="36" fill="#071018"/>
+      <rect x="284" y="26" width="80" height="6" fill="#4ae04a"/><rect x="284" y="36" width="54" height="5" fill="#4fb3ff"/><rect x="284" y="45" width="66" height="5" fill="#19c2b0"/>
+      <rect x="364" y="60" width="6" height="4" fill="#4ae04a"/><rect x="296" y="68" width="56" height="6" fill="#9a9280"/>
+      <rect x="448" y="46" width="22" height="28" fill="#f3f0e6"/><rect x="470" y="52" width="6" height="12" fill="none" stroke="#f3f0e6" stroke-width="2"/>
+      <rect x="454" y="36" width="2" height="7" fill="#9aa3b2"/><rect x="462" y="32" width="2" height="9" fill="#9aa3b2"/>
+      <text x="546" y="58" fill="#9aa3b2" font-family="VT323,monospace" font-size="16" text-anchor="middle">NEW SPRINT BUDGET</text>
+    `);
+  }
+  if (kind === 'fort') {
+    // Cleanup Sprint / War Room whiteboard
+    return wrap(`
+      <rect x="140" y="10" width="360" height="56" fill="#e8e4d8" stroke="#5c4632" stroke-width="3"/>
+      <text x="320" y="27" fill="#0d131d" font-family="Press Start 2P,monospace" font-size="8.5" text-anchor="middle">CLEANUP SPRINT · WAR ROOM</text>
+      <rect x="164" y="36" width="60" height="20" fill="#ff4fa3"/><text x="194" y="49" fill="#000" font-family="VT323,monospace" font-size="14" text-anchor="middle">ONE-OFFS</text>
+      <text x="258" y="50" fill="#0d131d" font-family="Press Start 2P,monospace" font-size="12" text-anchor="middle">→</text>
+      <rect x="292" y="36" width="84" height="20" fill="#4ae04a"/><text x="334" y="49" fill="#000" font-family="VT323,monospace" font-size="14" text-anchor="middle">SYSTEM TOKENS</text>
+      <rect x="404" y="36" width="76" height="20" fill="#4fb3ff"/><text x="442" y="49" fill="#000" font-family="VT323,monospace" font-size="14" text-anchor="middle">CLEAN UI ✓</text>
+    `);
+  }
+  if (kind === 'drift') {
+    // CRT Monitor showing Drift Overflow Crash + sticky notes stuck all over bezel!
+    return wrap(`
+      <rect x="210" y="8" width="220" height="62" fill="#c9c2b0"/><rect x="220" y="14" width="200" height="44" fill="#240814"/>
+      <text x="320" y="32" fill="#ff4fa3" font-family="Press Start 2P,monospace" font-size="8.5" text-anchor="middle">SYSTEM ERROR</text>
+      <text x="320" y="48" fill="#ffd84d" font-family="VT323,monospace" font-size="16" text-anchor="middle">DIED OF DRIFT · REBRAND FAILED</text>
+      <rect x="198" y="14" width="20" height="16" fill="#ff9e2c"/><rect x="422" y="20" width="20" height="16" fill="#ff4fa3"/><rect x="204" y="44" width="20" height="16" fill="#ffd84d"/>
+      <rect x="412" y="62" width="6" height="4" fill="#ff4fa3"/><rect x="280" y="70" width="80" height="6" fill="#9a9280"/>
+    `);
+  }
+  if (kind === 'burnout') {
+    // Empty desk, powered-off CRT, sticky note "PAUSED"
+    return wrap(`
+      <rect x="220" y="10" width="200" height="60" fill="#9a9280"/><rect x="230" y="16" width="180" height="42" fill="#0a0c10"/>
+      <rect x="275" y="24" width="90" height="26" fill="#ffd84d"/>
+      <text x="320" y="35" fill="#000" font-family="Press Start 2P,monospace" font-size="7" text-anchor="middle">SYSTEM</text>
+      <text x="320" y="46" fill="#000" font-family="Press Start 2P,monospace" font-size="7" text-anchor="middle">PAUSED</text>
+      <rect x="462" y="54" width="20" height="20" fill="#7c899e"/>
+      <text x="320" y="92" fill="#ff4fa3" font-family="VT323,monospace" font-size="16" text-anchor="middle">LAUNCH TRUST HIT 0/5 · TOO MUCH CRUNCH</text>
+    `);
+  }
+  // Victory: Glowing Spark Teal Rebrand CRT + office confetti!
+  return wrap(`
+    <rect x="210" y="8" width="220" height="62" fill="#c9c2b0"/><rect x="220" y="14" width="200" height="44" fill="#071a1c"/>
+    <text x="320" y="33" fill="#19c2b0" font-family="Press Start 2P,monospace" font-size="9" text-anchor="middle">⚡ SPARK IS LIVE!</text>
+    <text x="320" y="49" fill="#4ae04a" font-family="VT323,monospace" font-size="16" text-anchor="middle">WIDGET WORKS → SPARK · IN SYNC ✓</text>
+    <rect x="412" y="62" width="6" height="4" fill="#4ae04a"/><rect x="280" y="70" width="80" height="6" fill="#9a9280"/>
+    <rect x="88" y="20" width="6" height="6" fill="#4ae04a"/><rect x="130" y="38" width="6" height="6" fill="#19c2b0"/><rect x="156" y="16" width="6" height="6" fill="#ffd84d"/>
+    <rect x="486" y="18" width="6" height="6" fill="#ff9e2c"/><rect x="524" y="34" width="6" height="6" fill="#4fb3ff"/><rect x="556" y="22" width="6" height="6" fill="#4ae04a"/>
+  `);
 }
 
 function renderNodeInfo(D) {
@@ -1855,53 +2493,105 @@ function renderNodeInfo(D) {
 }
 
 function renderLog() {
-  return `<details class="fold log-fold"><summary>↺ Trail log (${S.hist.length} stop${S.hist.length > 1 ? 's' : ''} — rewind)</summary><div class="log-list">${
-    S.hist.map((e, i) => `<button class="log-btn" data-rew="${i}"><i>${SC[e.s].lm}:</i> ${SC[e.s].c[e.k].t}</button>`).join('')
+  return `<details class="fold log-fold"><summary>↺ Trail log (${S.hist.length} step${S.hist.length > 1 ? 's' : ''} — rewind)</summary><div class="log-list">${
+    S.hist.map((e, i) => e.s === 'qFix'
+      ? `<button class="log-btn" data-rew="${i}"><i>Q${e.q} Start:</i> Fixed drift (-${e.cost}d)</button>`
+      : `<button class="log-btn" data-rew="${i}"><i>${SC[e.s].lm}:</i> ${SC[e.s].c[e.k].t}</button>`
+    ).join('')
   }</div></details>`;
 }
 
 function renderEnding(D) {
-  const hl = health(D);
+  const burnedOut = D.trust <= 0;
+  const smooth = !burnedOut && D.trust >= 4 && D.drift.length <= 2;
+  const hotfix = !burnedOut && (D.trust <= 1 || D.drift.length >= 6);
+  const hl = burnedOut ? 'burned out' : smooth ? 'smooth spark' : hotfix ? 'hotfix weekend' : 'two-tone launch';
   const titles = {
-    sound: ['TRAIL COMPLETE · SOUND SYSTEM', 'cert'],
-    fair: ['ARRIVED · FAIR CONDITION', 'cert'],
-    shaky: ['LIMPED INTO TOWN · SHAKY SYSTEM', 'tombstone'],
-    condemned: ['WAGON BROKE DOWN · CONDEMNED BY DRIFT', 'tombstone']
+    'smooth spark': ['SMOOTH ⚡ SPARK · CLEAN CUTOVER', 'cert'],
+    'two-tone launch': ['TWO-TONE LAUNCH · MIXED REBRAND', 'cert'],
+    'hotfix weekend': ['HOTFIX WEEKEND · DIED OF DRIFT', 'tombstone'],
+    'burned out': ['BURNED OUT · LAUNCH TRUST HIT ZERO', 'tombstone']
   };
   const [heading, boxCls] = titles[hl];
   const byS = {};
   D.drift.forEach(d => (byS[d.at] = byS[d.at] || []).push(d));
 
-  const banner = hl === 'condemned'
-    ? `<div class="tombstone"><pre>       _______
-     /         \\
-    |   R.I.P.  |
-    |  SYSTEM   |
-    | DIED OF   |
-    |   DRIFT   |
-   _|___________|_</pre></div>`
-    : `<div class="${boxCls}"><strong>${heading}</strong><div style="color:var(--dim);font-size:20px;margin-top:3px">Days spent: ${D.now}d · Crunch overtime: ${D.overtime}d · Cleanup owed: ${D.later}d</div></div>`;
+  const banner = burnedOut
+    ? officeScene('burnout').replace('class="office-scene"', 'class="office-scene hero bad"')
+    : hl === 'hotfix weekend'
+    ? officeScene('drift').replace('class="office-scene"', 'class="office-scene hero bad"')
+    : hl === 'smooth spark'
+    ? officeScene('victory').replace('class="office-scene"', 'class="office-scene hero"') + `<div class="${boxCls}"><strong>${heading}</strong><div style="color:var(--dim);font-size:20px;margin-top:3px">Launch Trust: ${D.trust}/5 · Days spent: ${D.now}d · Crunch: ${D.overtime}d · Cleanup owed: ${D.later}d</div></div>`
+    : officeScene('quarterStressed', 'TWO-TONE').replace('class="office-scene hero stressed"', 'class="office-scene hero stressed"') + `<div class="${boxCls}"><strong>${heading}</strong><div style="color:var(--dim);font-size:20px;margin-top:3px">Launch Trust: ${D.trust}/5 · Days spent: ${D.now}d · Crunch: ${D.overtime}d · Cleanup owed: ${D.later}d</div></div>`;
+
+  // End-of-Year Bonus & Side Quest Offset Calculation
+  const sqIds = [
+    ['sqBooth', 'Booth Demo'],
+    ['sqAiRebrand', 'AI Rebrand PR'],
+    ['sqCustomer', 'Biggest Customer'],
+    ['sqEmail', 'Unowned Email']
+  ];
+  const sqPlayed = sqIds.map(([id, name]) => ({ id, name, k: pick(S.hist, id) })).filter(x => x.k >= 0);
+  const sqClean = sqPlayed.filter(x => x.k === 0).length;
+  const sqHacks = sqPlayed.filter(x => x.k === 2).length;
+  const cleanBonus = !burnedOut && D.techDebt <= 1 && D.overtime === 0;
+  const execBonus = !burnedOut && D.trust >= 4 && sqClean >= 2;
+  const bonusTitle = cleanBonus && execBonus
+    ? '★ DOUBLE BONUS (+30%) · REBRAND LEGEND'
+    : cleanBonus
+    ? '★ CLEAN LAUNCH BONUS (+15%)'
+    : execBonus
+    ? '★ STAKEHOLDER BONUS (+15%)'
+    : 'NO YEAR-END BONUS (0%)';
+  const bonusDesc = cleanBonus && execBonus
+    ? 'Shipped ⚡ Spark on time with low Tech Debt AND thrilled stakeholders by handling Side Quests cleanly through the system!'
+    : cleanBonus
+    ? 'Protected the system and hit the deadline with minimal Tech Debt — though declining/scoping down Side Quests left the Stakeholder Bonus on the table.'
+    : execBonus
+    ? 'Leadership & Marketing love what you delivered on Side Quests (+Trust) — but the extra Tech Debt or crunch offset your Clean Launch Bonus.'
+    : 'Tech Debt, crunch sprints, or low Launch Trust offset your year-end bonus. Try balancing Side Quests against your quarterly Sprint Days!';
+  const sqLines = sqPlayed.map(x => {
+    const note = x.k === 0
+      ? 'Built cleanly through the system (+Trust, spent Sprint Days)'
+      : x.k === 1
+      ? 'Smart scope compromise (protected Sprint Days for core rebrand)'
+      : 'Short-term hack (added Tech Debt / offset Clean Launch Bonus)';
+    return `<li><span style="color:#ffd84d">${x.name}:</span> ${note}</li>`;
+  }).join('');
 
   return `
-    <div class="kicker"><span>Q4 LANDMARK · FINAL INSPECTION</span><span class="who">VERDICT: ${hl.toUpperCase()}</span></div>
-    <h2 class="${hl === 'condemned' || hl === 'shaky' ? 'bad' : ''}">${heading}</h2>
+    <div class="kicker"><span>${burnedOut ? 'EARLY GAME OVER' : 'Q4 LAUNCH · FINAL INSPECTION'}</span><span class="who">VERDICT: ${hl.toUpperCase()}</span></div>
+    <h2 class="${burnedOut || hl === 'hotfix weekend' ? 'bad' : ''}">${heading}</h2>
     ${banner}
+    <div class="callout ${cleanBonus && execBonus ? 'good' : (cleanBonus || execBonus) ? '' : 'bad'}" style="margin-top:8px">
+      <b>YEAR-END BONUS REVIEW: ${bonusTitle}</b>
+      <div style="margin-bottom:6px">${bonusDesc}</div>
+      <div style="font-size:15px;color:var(--dim)">
+        Clean Launch (+15%): ${cleanBonus ? '<span style="color:var(--grn)">UNLOCKED ✓</span> (Tech Debt ≤ 1 &amp; 0d crunch)' : `<span style="color:var(--mag)">MISSED</span> (Tech Debt: ${D.techDebt}, Crunch: ${D.overtime}d)`} ·
+        Stakeholder (+15%): ${execBonus ? '<span style="color:var(--grn)">UNLOCKED ✓</span> (Trust ≥ 4/5 &amp; 2+ Side Quests clean)' : `<span style="color:var(--mag)">MISSED</span> (Trust: ${D.trust}/5, Side Quests clean: ${sqClean}/${sqPlayed.length})`}
+      </div>
+      ${sqLines ? `<ul class="dl" style="margin-top:6px">${sqLines}</ul>` : ''}
+    </div>
     <div class="ledger" aria-label="Final Debt Ledger">
       <div class="ledger-col dd">
         <h4>DESIGN DEBT</h4>
         <div class="big">${D.designDebt} pts</div>
-        <p>${D.designDebt === 0 ? 'Zero UX, brand, or accessibility gaps.' : 'User & brand inconsistencies (mismatched colors, OOUX labels, stuck seasons, a11y gaps).'}</p>
+        <p>${D.designDebt === 0 ? 'Zero UX, brand, or accessibility gaps.' : 'User & brand inconsistencies (ghost blue, contrast gaps, badge rainbows, mismatched forms).'}</p>
       </div>
       <div class="ledger-col td">
         <h4>TECH DEBT</h4>
         <div class="big">${D.techDebt} pts</div>
-        <p>${D.techDebt === 0 ? 'Clean codebase—no forks or hard-coded overrides.' : `Hard-coded overrides & forks. Cost ${D.totalDrag}d in Sprint Day drag across quarters.`}</p>
+        <p>${D.techDebt === 0 ? 'Clean codebase — no forks or hard-coded overrides.' : `Hard-coded overrides & forks. Cost ${D.totalDrag}d in Sprint Day drag across quarters.`}</p>
       </div>
     </div>
     <p class="lead">${
-      D.drift.length === 0
-        ? 'Not one bolted-on shortcut survived to the end. Every season switch and the rebrand flowed cleanly across every screen.'
-        : `You arrived with ${D.drift.length} one-off${D.drift.length > 1 ? 's' : ''}${D.stale.length ? ` and ${D.stale.length} missed by the rebrand` : ''}. Try toggling the Season bar above to see what sticks out.`
+      burnedOut
+        ? 'Too many crunch sprints and missed deadlines drained stakeholder trust to 0. Rewind in the Trail log to try a smarter balance!'
+        : hl === 'smooth spark'
+        ? 'A smooth cutover is decided in Q1 — Widget Works flipped cleanly to ⚡ Spark with high stakeholder trust and almost zero drift!'
+        : hl === 'two-tone launch'
+        ? `Spark launched, with ${D.drift.length} leftover one-off${D.drift.length > 1 ? 's' : ''} showing Widget Blue and Spark Teal side by side. Solid progress, with a post-launch cleanup list.`
+        : `Hotfix weekend! ${D.drift.length} unresolved shortcuts piled up across Q1–Q3 and collided on Cutover Night.`
     }</p>
     <p style="color:var(--dim);font-size:20px">Every request on this trail—campaigns, seasonal launches, new features, accessibility—was a real business need. Saying yes through the system is what lets Marketing, Brand, and Product move fast together.</p>
     ${Object.keys(byS).length ? `<div class="callout bad" style="margin-top:8px"><b>WHERE THE DRIFT LIVES</b><ul>${Object.entries(byS).map(([at, a]) => `<li>${NB[at].l}: ${a.map(d => d.l).join('; ')}</li>`).join('')}</ul></div>` : ''}
@@ -1917,13 +2607,13 @@ function renderEnding(D) {
 
 /* ---------- Part 2: OOUX Campaign Planner ---------- */
 const P2_THEMES = {
-  teal: { label: 'Teal Brand', p: '#19c2b0', promo: '#ff8a1f', bg: '#0b151a' },
+  teal: { label: '⚡ Spark Teal', p: '#19c2b0', promo: '#ff8a1f', bg: '#0b151a' },
   spring: { label: 'Spring Mint', p: '#4ae04a', promo: '#ff9e2c', bg: '#0c1812' },
   flash: { label: 'Flash Sale', p: '#ff8a1f', promo: '#ff4fa3', bg: '#1a100c' }
 };
 
 const P2_IDEAS = {
-  spring: { label: 'Spring 20% Off', hl: '20% OFF SPRING', code: 'TEAL20', badge: '20% OFF', cta: 'CLAIM OFFER', theme: 'teal' },
+  spring: { label: 'Spring 20% Off', hl: '20% OFF SPRING', code: 'SPARK20', badge: '20% OFF', cta: 'CLAIM OFFER', theme: 'teal' },
   refer: { label: 'Refer a Friend ($50)', hl: 'GIVE $50, GET $50', code: 'SHARE50', badge: '$50 CREDIT', cta: 'INVITE NOW', theme: 'spring' },
   flash: { label: '48-Hr Flash Sale', hl: '48-HR FLASH SALE', code: 'FLASH30', badge: '30% OFF', cta: 'APPLY FLASH30', theme: 'flash' }
 };
@@ -1987,6 +2677,12 @@ function renderP2Screens() {
 
   const tape = (x, y, txt = '!') =>
     `<rect x="${x}" y="${y}" width="11" height="10" fill="#ff4fa3"/><text x="${x + 5.5}" y="${y + 8}" fill="#000" font-family="Press Start 2P,monospace" font-size="7" text-anchor="middle">${txt}</text>`;
+
+  // Pixel brand logo in nav bar: Widget Works (gear) -> Spark (lightning bolt) on Rebrand!
+  const brandLogo = (x, y, isSpark) => isSpark
+    ? `<rect x="${x}" y="${y}" width="44" height="9" fill="${P}"/><polygon points="${x + 6},${y + 1} ${x + 3},${y + 5} ${x + 6},${y + 5} ${x + 4},${y + 8} ${x + 9},${y + 4} ${x + 6},${y + 4}" fill="#000"/><text x="${x + 26}" y="${y + 7.5}" fill="#000" font-family="Press Start 2P,monospace" font-size="5.5" text-anchor="middle">SPARK</text>`
+    : `<rect x="${x}" y="${y}" width="44" height="9" fill="${P}"/><rect x="${x + 3}" y="${y + 2}" width="5" height="5" fill="#000"/><rect x="${x + 4.5}" y="${y + 3.5}" width="2" height="2" fill="${P}"/><text x="${x + 27}" y="${y + 7.5}" fill="#000" font-family="Press Start 2P,monospace" font-size="5" text-anchor="middle">WIDGET</text>`;
+  const isSparkSys = true;
 
   // Reusable mini-renderers for the 3 OOUX objects — proving ONE definition drives ALL screens!
   const drawOffer = (x, y, w, h, compact = false) => {
@@ -2379,6 +3075,19 @@ function choose(k) {
   S.hist.push({ s, k });
   S.phase = 'result';
   S.pv = k;
+  S.zoomScr = null;
+  render();
+}
+
+function advanceFromResult() {
+  const prev = S.hist[S.hist.length - 1];
+  const nx = next(S.hist);
+  const RD = derive(S.hist);
+  if (prev && nx && SC[nx].q > SC[prev.s].q && RD.trust > 0) {
+    S.phase = 'quarter';
+  } else {
+    S.phase = 'choose';
+  }
   render();
 }
 
@@ -2415,9 +3124,16 @@ document.addEventListener('click', e => {
     render();
   }
   else if (t.dataset.pick != null) choose(+t.dataset.pick);
-  else if (t.dataset.pv != null) { S.pv = +t.dataset.pv; render(); }
+  else if (t.dataset.pv != null) { S.pv = +t.dataset.pv; S.zoomScr = null; render(); }
+  else if (t.dataset.zoom) { S.zoomScr = t.dataset.zoom; render(); }
   else if (t.dataset.th) { S.theme = t.dataset.th; render(); }
-  else if (t.id === 'cont') { S.phase = 'choose'; render(); }
+  else if (t.id === 'cont' || t.dataset.cont) { advanceFromResult(); }
+  else if (t.id === 'contQ') { S.phase = 'choose'; render(); }
+  else if (t.id === 'fixQDrift') {
+    S.hist.push({ s: 'qFix', q: +t.dataset.q, cost: +t.dataset.cost });
+    S.phase = 'choose';
+    render();
+  }
   else if (t.dataset.rew != null) {
     S.hist = S.hist.slice(0, +t.dataset.rew);
     if (pick(S.hist, 'season') < 0) S.theme = 'default';
@@ -2446,7 +3162,8 @@ document.addEventListener('keydown', e => {
     const cur = next(S.hist);
     if (cur && +e.key - 1 < SC[cur].c.length) choose(+e.key - 1);
   }
-  else if (S.phase === 'result' && e.key === ' ') { e.preventDefault(); S.phase = 'choose'; render(); }
+  else if (S.phase === 'quarter' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); S.phase = 'choose'; render(); }
+  else if (S.phase === 'result' && e.key === ' ') { e.preventDefault(); advanceFromResult(); }
   else if (S.phase === 'result' && /^[1-4]$/.test(e.key)) {
     const cur = S.hist[S.hist.length - 1]?.s;
     if (cur && +e.key - 1 < SC[cur].c.length) { S.pv = +e.key - 1; render(); }
