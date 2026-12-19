@@ -1043,6 +1043,7 @@ details.fold a { color: var(--blu); }
       </div>
       <div class="stats" aria-live="polite">
         <span class="stat" id="stDays" title="Dedicated Rebrand & Design System Sprint Days left this quarter (15d/quarter). Overspending drains Trust.">Days left: <b id="vDays">15d</b><span class="drag-tag" id="vDrag"></span></span>
+        <span class="stat good" id="stTeam" title="Small team headcount. Repeated salaried overtime (4d+ total) burns out an engineer (-3d/quarter permanently).">Team: <b id="vTeam">4/4</b></span>
         <span class="stat good" id="stTrust" title="Stakeholder & team trust. Crunch, risky shortcuts, or ending a quarter with 3+ unresolved drift items drains Trust — hit 0 and the system gets paused!">Trust: <b id="vTrust">4/5</b></span>
         <span class="stat" id="stDD" title="Design Debt: UX, brand, and accessibility gaps users see">Design debt: <b id="vDD">0</b></span>
         <span class="stat" id="stTD" title="Tech Debt: Hard-coded overrides & forks. Every 2 pts costs -1d next quarter.">Tech debt: <b id="vTD">0</b></span>
@@ -1635,22 +1636,26 @@ function derive(h, withNext = true) {
   let drift = [], now = 0, stale = [], overtime = 0, totalDrag = 0, lastDrag = 0, lastDriftErosion = 0;
   let ddAdj = 0, tdAdj = 0;
   let trust = 4;
+  let otUsed = false, engLost = false;
   let curQ = 1, qDays = QUARTERS[0].budget;
+
+  const stepQuarter = () => {
+    curQ++;
+    const carry = qDays < 0 ? 0 : Math.min(qDays, 2);
+    const tdNow = Math.max(0, drift.reduce((a, d) => a + tdOf(d), 0) + tdAdj);
+    lastDrag = techDrag(tdNow);
+    totalDrag = +(totalDrag + lastDrag).toFixed(2);
+    if (overtime >= 4) engLost = true;
+    const teamLoss = engLost ? 3 : 0;
+    qDays = +(QUARTERS[curQ - 1].budget + carry - lastDrag - teamLoss).toFixed(2);
+    lastDriftErosion = drift.length >= 3 ? 1 : 0;
+    if (lastDriftErosion) trust = Math.max(0, trust - lastDriftErosion);
+  };
 
   for (let i = 0; i < h.length; i++) {
     const { s, k } = h[i];
     if (s === 'qFix') {
-      const targetQ = h[i].q;
-      while (targetQ > curQ) {
-        curQ++;
-        const carry = qDays < 0 ? 0 : Math.min(qDays, 2);
-        const tdNow = Math.max(0, drift.reduce((a, d) => a + tdOf(d), 0) + tdAdj);
-        lastDrag = techDrag(tdNow);
-        totalDrag = +(totalDrag + lastDrag).toFixed(2);
-        qDays = +(QUARTERS[curQ - 1].budget + carry - lastDrag).toFixed(2);
-        lastDriftErosion = drift.length >= 3 ? 1 : 0;
-        if (lastDriftErosion) trust = Math.max(0, trust - lastDriftErosion);
-      }
+      while (h[i].q > curQ) stepQuarter();
       const cost = h[i].cost || 0;
       const prevQDays = qDays;
       now = +(now + cost).toFixed(2);
@@ -1665,18 +1670,17 @@ function derive(h, withNext = true) {
       tdAdj = 0;
       continue;
     }
+    if (s === 'qOT') {
+      while (h[i].q > curQ) stepQuarter();
+      otUsed = true;
+      const bonusDays = h[i].days || 4;
+      qDays = +(qDays + bonusDays).toFixed(2);
+      overtime = +(overtime + bonusDays).toFixed(2);
+      continue;
+    }
     const sc = SC[s];
     const hPrefix = h.slice(0, i);
-    while (sc.q > curQ) {
-      curQ++;
-      const carry = qDays < 0 ? 0 : Math.min(qDays, 2);
-      const tdNow = Math.max(0, drift.reduce((a, d) => a + tdOf(d), 0) + tdAdj);
-      lastDrag = techDrag(tdNow);
-      totalDrag = +(totalDrag + lastDrag).toFixed(2);
-      qDays = +(QUARTERS[curQ - 1].budget + carry - lastDrag).toFixed(2);
-      lastDriftErosion = drift.length >= 3 ? 1 : 0;
-      if (lastDriftErosion) trust = Math.max(0, trust - lastDriftErosion);
-    }
+    while (sc.q > curQ) stepQuarter();
     const c = sc.c[k];
     const tmpD = { uses, shown, drift, now, stale, later: 0 };
     const cost = costOf(c, tmpD, hPrefix);
@@ -1708,6 +1712,7 @@ function derive(h, withNext = true) {
   let dispDrag = lastDrag;
   let dispTrust = trust;
   let dispDriftErosion = lastDriftErosion;
+  let dispEngLost = engLost;
   if (nx && SC[nx].q > curQ) {
     let tq = curQ, td = qDays;
     const tdNow = Math.max(0, drift.reduce((a, d) => a + tdOf(d), 0) + tdAdj);
@@ -1715,7 +1720,9 @@ function derive(h, withNext = true) {
       tq++;
       const carry = td < 0 ? 0 : Math.min(td, 2);
       dispDrag = techDrag(tdNow);
-      td = +(QUARTERS[tq - 1].budget + carry - dispDrag).toFixed(2);
+      if (overtime >= 4) dispEngLost = true;
+      const teamLoss = dispEngLost ? 3 : 0;
+      td = +(QUARTERS[tq - 1].budget + carry - dispDrag - teamLoss).toFixed(2);
       dispDriftErosion = drift.length >= 3 ? 1 : 0;
       if (dispDriftErosion) dispTrust = Math.max(0, dispTrust - dispDriftErosion);
     }
@@ -1725,7 +1732,7 @@ function derive(h, withNext = true) {
   const designDebt = Math.max(0, drift.reduce((a, d) => a + ddOf(d), 0) + stale.length + ddAdj);
   const techDebt = Math.max(0, drift.reduce((a, d) => a + tdOf(d), 0) + tdAdj);
   const later = drift.reduce((a, d) => a + d.lt, 0) + stale.length;
-  return { uses, shown, drift, now, stale, later, designDebt, techDebt, trust: dispTrust, driftErosion: dispDriftErosion, drag: dispDrag, totalDrag, curQ: nx ? SC[nx].q : curQ, qDays: dispQDays, overtime };
+  return { uses, shown, drift, now, stale, later, designDebt, techDebt, trust: dispTrust, driftErosion: dispDriftErosion, drag: dispDrag, totalDrag, curQ: nx ? SC[nx].q : curQ, qDays: dispQDays, overtime, otUsed, engLost: dispEngLost, burnoutWarn: overtime > 0 && !dispEngLost };
 }
 
 function next(h) {
@@ -2023,6 +2030,8 @@ function render() {
   $('#vDays').textContent = (cur && !burnedOut) ? `${RD.qDays}d` : 'DONE';
   $('#vDrag').textContent = (cur && !burnedOut && RD.drag > 0) ? ` (-${RD.drag}d drag)` : '';
   $('#stDays').className = 'stat ' + (RD.qDays < 0 ? 'bad' : RD.qDays <= 3 ? 'warn' : 'good');
+  $('#vTeam').textContent = RD.engLost ? '3/4 (-3d/Q)' : RD.burnoutWarn ? '4/4 (tired)' : '4/4';
+  $('#stTeam').className = 'stat ' + (RD.engLost ? 'bad' : RD.burnoutWarn ? 'warn' : 'good');
   $('#vTrust').textContent = `${RD.trust}/5`;
   $('#stTrust').className = 'stat ' + (RD.trust >= 4 ? 'good' : RD.trust >= 2 ? 'warn' : 'bad');
   $('#vDD').textContent = RD.designDebt;
@@ -2103,7 +2112,7 @@ function render() {
   }
 
   const sc = SC[cur];
-  const stopNum = h.filter(e => e.s !== 'qFix').length + 1;
+  const stopNum = h.filter(e => e.s !== 'qFix' && e.s !== 'qOT').length + 1;
   if (S.phase === 'quarter') {
     const qObj = QUARTERS[sc.q - 1];
     const prevQName = QUARTERS[sc.q - 2]?.name || 'Q1 SPRING';
@@ -2139,6 +2148,7 @@ function render() {
             <div class="acts" style="margin:0;flex-wrap:wrap">
               <button class="bp" id="contQ">Start ${qObj.name} (${RD.qDays}d) ▸</button>
               ${RD.drift.length > 0 ? `<button class="bs" id="fixQDrift" data-q="${qObj.id}" data-cost="${fixCost}">Fix ${RD.drift.length} drift now (-${fixCost}d → ${afterFixDays}d left) ▸</button>` : ''}
+              ${!RD.otUsed ? `<button class="bs" id="useQOT" data-q="${qObj.id}" title="One-time salaried overtime push with a one-time bonus (+4d now, adds +4d burnout risk)">Salaried overtime (+4d · 1× bonus)</button>` : ''}
               <span class="ask" style="margin:0">Space or Enter</span>
             </div>
           </div>
@@ -2155,6 +2165,11 @@ function render() {
               : happy
               ? `<div class="callout good"><b>EVERYTHING UNDER CONTROL (${hlQ.toUpperCase()})</b>${RD.qDays}d sprint budget ready — zero Tech Debt drag!</div>`
               : `<div class="callout"><b>HEADING INTO ${qObj.name} (${hlQ.toUpperCase()})</b>${RD.qDays}d ready — watch your ${RD.drift.length} active drift item${RD.drift.length === 1 ? '' : 's'}.</div>`}
+            ${RD.engLost
+              ? `<div class="callout bad" style="margin-top:6px"><b>ENGINEER BURNED OUT (TEAM 3/4 · -3d/Q)</b>Repeated salaried overtime (${RD.overtime}d total) burned out an engineer on your small team, eroding trust in the process and whether scope boundaries would hold. Remaining quarters start with -3d less capacity.</div>`
+              : RD.burnoutWarn
+              ? `<div class="callout" style="margin-top:6px;border-color:#ffd84d"><b>BURNOUT WARNING (${RD.overtime}d SALARIED OVERTIME)</b>Your salaried team pushed through extra hours, and morale is strained. Reaching 4d+ total overtime risks losing an engineer (-3d/Q) and eroding trust in the process!</div>`
+              : ''}
             ${RD.driftErosion > 0
               ? `<div class="callout bad" style="margin-top:6px"><b>DRIFT EROSION: -1 TRUST</b>Ending ${prevQName} with ${RD.drift.length} unresolved drift items (${hlQ}) eroded stakeholder confidence in the rebrand.</div>`
               : ''}
@@ -2617,6 +2632,8 @@ function renderLog() {
   return `<details class="fold log-fold"><summary>↺ Trail log (${S.hist.length} step${S.hist.length > 1 ? 's' : ''} — rewind)</summary><div class="log-list">${
     S.hist.map((e, i) => e.s === 'qFix'
       ? `<button class="log-btn" data-rew="${i}"><i>Q${e.q} Start:</i> Fixed drift (-${e.cost}d)</button>`
+      : e.s === 'qOT'
+      ? `<button class="log-btn" data-rew="${i}"><i>Q${e.q} Start:</i> Salaried overtime (+${e.days}d · 1× bonus)</button>`
       : `<button class="log-btn" data-rew="${i}"><i>${SC[e.s].lm}:</i> ${SC[e.s].c[e.k].t}</button>`
     ).join('')
   }</div></details>`;
@@ -2624,11 +2641,12 @@ function renderLog() {
 
 function renderEnding(D) {
   const burnedOut = D.trust <= 0;
-  const smooth = !burnedOut && D.trust >= 4 && D.drift.length <= 2;
   const hotfix = !burnedOut && (D.trust <= 1 || D.drift.length >= 6);
-  const hl = burnedOut ? 'burned out' : smooth ? 'smooth spark' : hotfix ? 'hotfix weekend' : 'two-tone launch';
+  const smooth = !burnedOut && !hotfix && !D.engLost && D.trust >= 4 && D.drift.length <= 2;
+  const hl = burnedOut ? 'burned out' : hotfix ? 'hotfix weekend' : D.engLost ? 'bittersweet launch' : smooth ? 'smooth spark' : 'two-tone launch';
   const titles = {
     'smooth spark': ['SMOOTH ⚡ SPARK · CLEAN CUTOVER', 'cert'],
+    'bittersweet launch': ['⚡ SPARK LAUNCHED · AT A COST', 'cert'],
     'two-tone launch': ['TWO-TONE LAUNCH · MIXED REBRAND', 'cert'],
     'hotfix weekend': ['YOU HAVE DIED OF DESIGN DRIFT', 'tombstone'],
     'burned out': ['YOU HAVE DIED OF CRUNCH & DRIFT', 'tombstone']
@@ -2646,7 +2664,7 @@ function renderEnding(D) {
   ];
   const sqPlayed = sqIds.map(([id, name]) => ({ id, name, k: pick(S.hist, id) })).filter(x => x.k >= 0);
   const sqClean = sqPlayed.filter(x => x.id === 'sqCustomer' ? (x.k === 1) : (x.k === 0)).length;
-  const cleanBonus = !burnedOut && D.techDebt <= 1 && D.overtime === 0;
+  const cleanBonus = !burnedOut && D.techDebt <= 1 && D.overtime === 0 && !D.engLost;
   const execBonus = !burnedOut && D.trust >= 4 && sqClean >= 2;
   const isLegend = cleanBonus && execBonus;
   const isFailed = burnedOut || hl === 'hotfix weekend';
@@ -2654,15 +2672,21 @@ function renderEnding(D) {
     ? '★ DOUBLE BONUS (+30%) · REBRAND LEGEND'
     : cleanBonus
     ? '★ CLEAN LAUNCH BONUS (+15%)'
+    : execBonus && D.engLost
+    ? '★ STAKEHOLDER BONUS (+15%) · BITTERSWEET'
     : execBonus
     ? '★ STAKEHOLDER BONUS (+15%)'
     : 'NO YEAR-END BONUS (0%)';
   const bonusDesc = isLegend
-    ? 'Shipped ⚡ Spark on time with low Tech Debt AND thrilled stakeholders by handling Side Quests cleanly through the system!'
+    ? 'Shipped ⚡ Spark on time with low Tech Debt, ZERO burnout (full 4/4 team intact!), AND thrilled stakeholders!'
     : cleanBonus
-    ? 'Protected the system and hit the deadline with minimal Tech Debt — though declining/scoping down Side Quests left the Stakeholder Bonus on the table.'
+    ? 'Protected the system and kept your full 4/4 team intact with minimal Tech Debt — though scoping down Side Quests left the Stakeholder Bonus on the table.'
+    : execBonus && D.engLost
+    ? 'The one-time bonus came through and stakeholders loved the Side Quests — but salaried overtime burned out an engineer on your small team (3/4), eroding trust in the process and whether boundaries would hold.'
     : execBonus
-    ? 'Leadership & Marketing love what you delivered on Side Quests (+Trust) — but the extra Tech Debt or crunch offset your Clean Launch Bonus.'
+    ? 'Leadership & Marketing love what you delivered on Side Quests (+Trust) — but the extra Tech Debt or overtime offset your Clean Launch Bonus.'
+    : D.engLost
+    ? 'Salaried overtime burned out an engineer on your small team (3/4), and Tech Debt or low Launch Trust offset the year-end bonus.'
     : 'Tech Debt, crunch sprints, or low Launch Trust offset your year-end bonus. Try balancing Side Quests against your quarterly Sprint Days!';
   const sqLines = sqPlayed.map(x => {
     const note = x.id === 'sqCustomer'
@@ -2704,8 +2728,9 @@ function renderEnding(D) {
       <rect x="4" y="26" width="24" height="4" fill="#2d3b52"/>
     </svg>`;
 
-  const endImg = isFailed ? 'assets/scene-died-drift.jpg' : 'assets/scene-victory-party.jpg';
-  const endBadge = isLegend ? '★ REBRAND LEGEND · LAUNCH PARTY!' : isFailed ? '☠ OREGON TRAIL ENDING' : '⚡ SPARK LAUNCHED';
+  const endImg = isFailed ? 'assets/scene-died-drift.jpg' : D.engLost ? 'assets/scene-bittersweet.jpg' : 'assets/scene-victory-party.jpg';
+  const endBadge = isLegend ? '★ REBRAND LEGEND · LAUNCH PARTY!' : isFailed ? '☠ OREGON TRAIL ENDING' : D.engLost ? '⚡ SPARK LAUNCHED · BITTERSWEET' : '⚡ SPARK LAUNCHED';
+  const endBorder = isFailed ? 'var(--mag)' : isLegend ? '#ffd84d' : D.engLost ? 'var(--amb)' : 'var(--grn)';
 
   return `
     <div class="carmen" style="margin-bottom:10px">
@@ -2714,8 +2739,8 @@ function renderEnding(D) {
           <b>${endBadge}</b>
           <span>${burnedOut ? 'EARLY GAME OVER' : 'Q4 LAUNCH · FINAL INSPECTION'}</span>
         </div>
-        <div class="carmen-art" style="border-color:${isFailed ? 'var(--mag)' : isLegend ? '#ffd84d' : 'var(--grn)'}">
-          <img src="${endImg}" alt="${isFailed ? 'You have died of Design Drift' : 'Spark launch celebration'}">
+        <div class="carmen-art" style="border-color:${endBorder}">
+          <img src="${endImg}" alt="${isFailed ? 'You have died of Design Drift' : D.engLost ? 'Bittersweet launch after engineer burnout' : 'Spark launch celebration'}">
         </div>
       </div>
       <div class="carmen-right">
@@ -2724,7 +2749,7 @@ function renderEnding(D) {
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
             ${isLegend ? trophySVG : isFailed ? tombstoneSVG : ''}
             <div>
-              <h2 class="${isFailed ? 'bad' : ''}" style="margin:0;color:${isLegend ? '#ffd84d' : ''}">${heading}</h2>
+              <h2 class="${isFailed ? 'bad' : ''}" style="margin:0;color:${isLegend ? '#ffd84d' : D.engLost && !isFailed ? 'var(--amb)' : ''}">${heading}</h2>
               <div style="color:var(--dim);font-size:18px;margin-top:3px">Launch Trust: ${D.trust}/5 · Days spent: ${D.now}d · Crunch: ${D.overtime}d · Cleanup owed: ${D.later}d</div>
             </div>
           </div>
@@ -3300,6 +3325,10 @@ document.addEventListener('click', e => {
   else if (t.id === 'fixQDrift') {
     S.hist.push({ s: 'qFix', q: +t.dataset.q, cost: +t.dataset.cost });
     S.phase = 'choose';
+    render();
+  }
+  else if (t.id === 'useQOT') {
+    S.hist.push({ s: 'qOT', q: +t.dataset.q, days: 4 });
     render();
   }
   else if (t.dataset.rew != null) {
