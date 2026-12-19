@@ -112,7 +112,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
   gap: 16px;
-  align-items: stretch;
+  align-items: start;
 }
 @media (max-width: 820px) { .carmen { grid-template-columns: minmax(0, 1fr); } }
 .carmen-left {
@@ -143,15 +143,18 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   border: 3px solid var(--line-hi);
   background: #05080d;
   overflow: hidden;
-  flex: 1;
+  width: 100%;
+  height: 460px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+@media (max-width: 820px) { .carmen-art { height: 320px; } }
 .carmen-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
   image-rendering: pixelated;
 }
@@ -555,14 +558,14 @@ details.fold a { color: var(--blu); }
 }
 .bp:hover, .bp:focus-visible { background: #7af27a; outline: 0; }
 .res-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
   margin-bottom: 6px;
 }
-.res-top-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.res-top-acts { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex-shrink: 0; }
+@media (max-width: 720px) { .res-top { grid-template-columns: minmax(0, 1fr); } }
 .bs { border: 2px solid var(--line-hi); padding: 3px 12px; min-height: 38px; font-size: 20px; }
 .bs:hover, .bs:focus-visible { background: var(--ink); color: #000; outline: 0; }
 
@@ -1040,7 +1043,7 @@ details.fold a { color: var(--blu); }
       </div>
       <div class="stats" aria-live="polite">
         <span class="stat" id="stDays" title="Dedicated Rebrand & Design System Sprint Days left this quarter (15d/quarter). Overspending drains Trust.">Days left: <b id="vDays">15d</b><span class="drag-tag" id="vDrag"></span></span>
-        <span class="stat good" id="stTrust" title="Stakeholder & team trust. Going into Crunch drains Trust — hit 0 and the system gets paused!">Trust: <b id="vTrust">4/5</b></span>
+        <span class="stat good" id="stTrust" title="Stakeholder & team trust. Crunch, risky shortcuts, or ending a quarter with 3+ unresolved drift items drains Trust — hit 0 and the system gets paused!">Trust: <b id="vTrust">4/5</b></span>
         <span class="stat" id="stDD" title="Design Debt: UX, brand, and accessibility gaps users see">Design debt: <b id="vDD">0</b></span>
         <span class="stat" id="stTD" title="Tech Debt: Hard-coded overrides & forks. Every 2 pts costs -1d next quarter.">Tech debt: <b id="vTD">0</b></span>
         <span class="stat" id="stHealth">System: <b id="vHealth">sound</b></span>
@@ -1233,12 +1236,12 @@ const SC = {
       {
         t: 'Pick the best, deprecate the rest', d: 'Use the newest field for new work; clean up old ones later.',
         land: ['forms'], drift: [{ id: 'tfDep', at: 'forms', l: '2 deprecated text fields waiting for cleanup', k: 'space', lt: 1, dd: 0, td: 1 }], now: 2,
-        why: 'The new form looks right, while older forms still mismatch. Adds cleanup work to Q4’s Cleanup Sprint.'
+        why: 'The new form looks right, while older forms still mismatch. Adds +2d of drift cleanup you can fix next quarter (or defer to Q4).'
       },
       {
         t: 'Build a fourth', d: '“Make one that fits this form.”',
         land: ['forms'], drift: [{ id: 'tf4', at: 'forms', l: '4th one-off text field style', k: 'space', lt: 2, dd: 1, td: 1 }], now: 2,
-        why: 'A 4th label style appears on Forms, and Q4’s Cleanup Sprint just got +2d heavier.'
+        why: 'A 4th label style appears on Forms — adds +2d of drift cleanup for next quarter (or Q4 if you defer it).'
       }
     ]
   },
@@ -1281,28 +1284,28 @@ const SC = {
       {
         t: 'Email the logo file to teams', d: 'Send out the PNG/SVG pack and let each team drop it in and tweak styles themselves.',
         land: ['campaign', 'forms'], drift: [{ id: 'logoPng', at: 'forms', l: 'Stretched / mismatched DIY logo files across teams', k: 'color', lt: 2, dd: 1, td: 1 }], now: 1, trustDelta: -1,
-        why: 'Almost free today (1d), but squished logos and inconsistent headers pop up across screens (-1 Trust) and add +2d to Q4’s Cleanup Sprint.'
+        why: 'Almost free today (1d), but squished logos and inconsistent headers pop up across screens (-1 Trust) — adds +2d of drift cleanup for next quarter (or Q4).'
       }
     ]
   },
   liveFriday: {
-    q: 2, who: 'Marketing', lm: 'Live by Friday', h: 'Live by Friday',
-    p: () => 'A major campaign launches Friday and Marketing wants the campaign signup page in Spark Teal now — four months before the product rebrands.',
+    q: 2, who: 'Marketing', lm: 'Live by Friday', h: 'Live by Friday', scene: 'friday',
+    p: () => 'A major campaign launches Friday in Marketing’s CMS (which can’t natively import product code tokens). Marketing needs the signup page in Spark Teal now — four months before the product rebrands.',
     c: [
       {
-        t: 'Publish shared brand tokens', d: 'Marketing uses real Spark Teal tokens while product stays Blue.',
+        t: 'Export a synced Spark Brand Kit & CSS spec', d: 'Publish exact approved Spark Teal values & CSS snippets from your tokens so Marketing’s CMS matches the system.',
         land: ['brandMkt', 'hero'], show: ['brandMkt'], add: { hero: ['brandMkt'] }, nowFn: (D, h) => pick(h, 'brandIdentity') === 0 ? 2 : 3, ddDelta: -1, trustDelta: 1,
-        why: 'Marketing ships Friday in real Spark Teal (+1 Trust)! And your Teal tokens get battle-tested four months before cutover.'
+        why: 'Marketing ships Friday in exact, on-brand Spark Teal (+1 Trust)! Even when a marketing CMS can’t import code tokens directly, exporting a synced brand kit keeps both platforms aligned.'
       },
       {
-        t: 'Marketing styles it themselves', d: 'Agency builds the campaign page independently.',
-        land: ['campaign'], drift: [{ id: 'mktTwoTeal', at: 'campaign', l: 'Slightly different agency Teal', k: 'color', lt: 1, dd: 1, td: 0 }], now: 0,
-        why: 'Zero engineering days today — but the campaign page uses a slightly different Teal, so two Teals will clash at cutover.'
+        t: 'Have Marketing / agency build it on their own', d: 'Save engineering days and leave Marketing to set up the Spark colors and page in their CMS.',
+        land: ['campaign'], drift: [{ id: 'mktTwoTeal', at: 'campaign', l: 'Slightly different agency Teal in campaign CMS', k: 'color', lt: 1, dd: 1, td: 0 }], now: 0, trustDelta: -1,
+        why: 'Zero dev days today, but Marketing feels left on their own (-1 Trust) — and the agency eyeballs a slightly different Teal that clashes at Cutover.'
       },
       {
-        t: 'Copy product buttons & recolor', d: 'Grab app buttons and hard-code Teal in campaign code.',
+        t: 'Copy product buttons & hard-code Teal', d: 'Grab app buttons and hard-code Teal in campaign code.',
         land: ['campaign'], drift: [{ id: 'btnClone', at: 'campaign', l: 'Forked Teal button copy in campaign', k: 'color', lt: 2, dd: 1, td: 1 }], now: 2,
-        why: 'Live by Friday, but forked button code rarely stays put — watch for Campaign Clones to spread in Q3.'
+        why: 'Live by Friday, but forked button code rarely stays put — watch for Campaign Clones to spread back into product screens in Q3.'
       }
     ]
   },
@@ -1328,7 +1331,7 @@ const SC = {
     ]
   },
   ghostBlue: {
-    q: 2, who: 'Engineering', lm: 'The Ghost Blue', h: 'Branch: The Ghost Blue',
+    q: 2, who: 'Engineering', lm: 'The Ghost Blue', h: 'Branch: The Ghost Blue', scene: 'ghost',
     if: h => pick(h, 'hexHunt') === 1 || pick(h, 'hexHunt') === 2,
     p: () => 'The Spark Teal preview build is 80% teal — but old Widget Blue keeps haunting error states, chart legends, email footers, and one very loud settings page.',
     c: [
@@ -1343,14 +1346,14 @@ const SC = {
         why: 'Find-and-replace swaps colors, not meanings: hover states fail contrast and chart legends lose meaning (-1 Trust).'
       },
       {
-        t: 'Start a ghost list', d: 'Log every stray blue for Q4’s Cleanup Sprint.',
+        t: 'Start a ghost list', d: 'Log every stray blue to clean up next quarter or in Q4.',
         land: ['email'], drift: [{ id: 'ghostList', at: 'email', l: 'Logged Ghost Blue backlog (+2d cleanup)', k: 'color', lt: 2, dd: 0, td: 1 }], now: 1,
-        why: 'Visible and tracked, but old Widget Blue stays in preview builds and adds +2d to Q4’s Cleanup Sprint.'
+        why: 'Visible and tracked, but old Widget Blue stays in preview builds — adds +2d of drift cleanup for next quarter (or Q4).'
       }
     ]
   },
   contrast: {
-    q: 2, who: 'QA / Accessibility', lm: 'Contrast Check', h: 'The contrast check',
+    q: 2, who: 'QA / Accessibility', lm: 'Contrast Check', h: 'The contrast check', scene: 'contrast',
     p: () => 'An accessibility audit finds Spark Teal text on white is 3.1:1 — below the 4.5:1 WCAG requirement for body text. Brand loves this Teal.',
     c: [
       {
@@ -1371,7 +1374,7 @@ const SC = {
     ]
   },
   activeObj: {
-    q: 3, who: 'Product', lm: 'What Is "Active"?', h: 'What does “Active” mean?',
+    q: 3, who: 'Product', lm: 'What Is "Active"?', h: 'What does “Active” mean?', scene: 'ooux',
     p: () => 'Three teams use the same green “Active” badge: in Billing it means Paid, in Projects it means In progress, and in Users it means Online. Spark promises clearer statuses.',
     c: [
       {
@@ -1387,12 +1390,12 @@ const SC = {
       {
         t: 'Each team picks a color', d: 'Let every team invent their own badge colors.',
         land: ['tables'], drift: [{ id: 'badgeRain', at: 'tables', l: '11 undocumented badge colors (rainbow)', k: 'color', lt: 2, dd: 1, td: 1 }], now: 2,
-        why: 'Instant badge rainbow: 11 undocumented colors appear, adding +2d to Q4’s Cleanup Sprint.'
+        why: 'Instant badge rainbow: 11 undocumented colors appear — adds +2d of drift cleanup for next quarter (or Q4).'
       }
     ]
   },
   tables: {
-    q: 3, who: 'Engineering', lm: 'Table Stakes', h: 'Table stakes',
+    q: 3, who: 'Engineering', lm: 'Table Stakes', h: 'Table stakes', scene: 'tables',
     p: () => 'The app has five separate data table builds. Spark’s table needs sorting, row selection, and empty states — and every team wants theirs migrated first.',
     c: [
       {
@@ -1408,13 +1411,13 @@ const SC = {
       {
         t: 'New table for new screens only', d: 'Leave the old five tables alone.',
         land: ['tables'], drift: [{ id: 'tbl6', at: 'tables', l: '6th separate data table in code', k: 'space', lt: 2, dd: 1, td: 1 }], now: 2,
-        why: 'Now there are six tables! Adds +2d to Q4’s Cleanup Sprint.'
+        why: 'Now there are six tables! Adds +2d of drift cleanup for next quarter (or Q4).'
       }
     ]
   },
   sqAiRebrand: {
     q: 3, who: '★ SIDE QUEST', lm: 'AI Rebrand PR', h: '★ SIDE QUEST: “JUST HAVE AI DO THE REBRAND!”',
-    isFort: true, scene: 'sideQuest',
+    isFort: true, scene: 'ai',
     p: () => 'Management saw an AI coding demo and asks why we don’t let AI rebrand the rest of the app overnight. A prototype PR just landed — it guessed 5 different teals, forgot required component states (hover, focus, disabled, error), turned &lt;button&gt;s into clickable &lt;div&gt;s, and dropped form labels.',
     c: [
       {
@@ -1425,7 +1428,7 @@ const SC = {
       {
         t: 'Merge the AI PR and hand-patch the bugs', d: 'Fix the wrong teal hexes by hand so leadership sees fast progress — and patch missing states as QA finds them.',
         land: ['home', 'forms'], drift: [{ id: 'aiPatch', at: 'forms', l: 'AI components missing focus/disabled/error states & a11y labels', k: 'a11y', lt: 1, dd: 1, td: 1 }], now: 3,
-        why: 'Looks fine in screenshots, but you have to go back and retrofit missing hover/focus/disabled/error states and accessibility labels — adding +2d to Q4’s Cleanup Sprint.'
+        why: 'Looks fine in screenshots, but you have to go back and retrofit missing hover/focus/disabled/error states and accessibility labels — adds +2d of drift cleanup for next quarter (or Q4).'
       },
       {
         t: 'Ship the AI PR as-is (“close enough!”)', d: 'Merge the overnight AI rebrand straight to production to save Sprint Days.',
@@ -1435,7 +1438,7 @@ const SC = {
     ]
   },
   clones: {
-    q: 3, who: 'Engineering', lm: 'Campaign Clones', h: 'Branch: The Campaign Clones',
+    q: 3, who: 'Engineering', lm: 'Campaign Clones', h: 'Branch: The Campaign Clones', scene: 'clones',
     if: h => pick(h, 'liveFriday') === 2,
     p: () => 'The spring campaign’s copied buttons have spread! Three product screens now import the campaign clone, which never got focus states or token updates.',
     c: [
@@ -1458,29 +1461,29 @@ const SC = {
   },
   sqCustomer: {
     q: 3, who: '★ SIDE QUEST', lm: 'Biggest Customer', h: '★ SIDE QUEST: THE BIGGEST CUSTOMER’S LOGO',
-    isFort: true, scene: 'sideQuest',
-    p: () => 'Widget Works’ largest customer will renew if they can see their own logo and accent color in the app by quarter end. The revenue is real.',
+    isFort: true, scene: 'customer',
+    p: () => 'Widget Works’ largest customer wants their own logo and accent color inside the app by quarter end. Sales asks the Design System team to build it into the shared system.',
     c: [
       {
-        t: 'Theme slot on the token layer', d: 'Build a reusable white-label slot using the same token architecture.',
-        land: ['themeSlot'], show: ['themeSlot'], add: { nav: ['themeSlot'] }, now: 6, tdDelta: -1, trustDelta: 1,
-        why: 'Their logo and accent shine safely (+1 Trust) — and you just proved your token theme switch works before Q4 Cutover!'
+        t: 'Push back — keep it out of the Design System', d: 'One customer’s branding isn’t corporate brand. Hold the boundary and hand it to Product (Sales won’t love hearing no).',
+        land: ['nav'], now: 1, tdDelta: -1, trustDelta: -1,
+        why: 'Healthy governance, real political cost (-1 Trust with Sales): holding the boundary keeps non-corporate branding out of the design system and saves Sprint Days, while Product evaluates if it’s worth owning.'
       },
       {
-        t: 'Logo only', d: 'Swap their logo in the header, keep standard colors.',
-        land: ['nav'], now: 2,
-        why: 'Clean compromise: their logo sits in the header with zero color overrides to maintain.'
+        t: 'Expose a Product-owned white-label slot', d: 'Keep customer colors out of corporate tokens, but spend Sprint Days giving Product one narrow, isolated slot.',
+        land: ['themeSlot'], show: ['themeSlot'], add: { nav: ['themeSlot'] }, now: 4, trustDelta: 1,
+        why: 'A political bridge (+1 Trust with Sales & Leadership): costs 4d of your Q3 budget, but keeps corporate tokens clean while Product owns the isolated white-label slot.'
       },
       {
-        t: 'Custom one-off styles', d: 'Write a custom CSS override layer just for this customer.',
-        land: ['home'], drift: [{ id: 'vipCust', at: 'home', l: 'Custom white-label override layer', k: 'color', lt: 2, dd: 1, td: 1 }], now: 3,
-        why: 'Deal signed today, but at Q4 Cutover their app goes half-Widget Blue, half-custom!'
+        t: 'Bake custom customer overrides into the system', d: 'Say yes fast and add a custom CSS override layer for this customer directly inside the design system.',
+        land: ['home'], drift: [{ id: 'vipCust', at: 'home', l: 'Non-corporate customer override baked into design system', k: 'color', lt: 2, dd: 1, td: 1 }], now: 3,
+        why: 'Sales gets a quick yes today, but it pollutes the corporate design system with one-off client branding — and at Q4 Cutover their app goes half-Widget Blue, half-custom!'
       }
     ]
   },
   cleanup: {
     q: 4, who: 'Engineering', lm: 'Cleanup Sprint', h: 'The Cleanup Sprint',
-    isFort: true, scene: 'fort',
+    isFort: true, scene: 'cleanup',
     p: h => {
       const n = derive(h, false).drift.length;
       return n
@@ -1489,18 +1492,8 @@ const SC = {
     },
     c: [
       {
-        t: 'Delete what’s been replaced', d: 'Remove deprecated components and fold all drift into the system.',
-        land: ['actPrimary'], fixAll: true, nowFn: (D, h) => {
-          let base = 6;
-          if (pick(h, 'textFields') === 2) base += 2;
-          if (pick(h, 'brandIdentity') === 2) base += 2;
-          if (pick(h, 'ghostBlue') === 2) base += 2;
-          if (pick(h, 'activeObj') === 2) base += 2;
-          if (pick(h, 'tables') === 2) base += 2;
-          if (pick(h, 'sqAiRebrand') === 1) base += 2;
-          if (pick(h, 'sqAiRebrand') === 2) base += 3;
-          return Math.min(11, base);
-        }, ddDelta: -1, tdDelta: -1, trustDelta: 1,
+        t: 'Delete what’s been replaced', d: 'Remove deprecated components and fold all remaining drift into the system.',
+        land: ['actPrimary'], fixAll: true, nowFn: (D) => D.drift.length === 0 ? 2 : Math.min(11, 2 + D.drift.length * 2), ddDelta: -1, tdDelta: -1, trustDelta: 1,
         why: 'Nothing visibly flashy, yet fewer wrong choices for devs (+1 Trust) and a dramatically smoother Cutover Night.'
       },
       {
@@ -1516,7 +1509,7 @@ const SC = {
     ]
   },
   launchContrast: {
-    q: 4, who: 'QA / Accessibility', lm: 'Launch Contrast Bug', h: 'Branch: Launch-Week Contrast Bug',
+    q: 4, who: 'QA / Accessibility', lm: 'Launch Contrast Bug', h: 'Branch: Launch-Week Contrast Bug', scene: 'launchbug',
     if: h => derive(h, false).drift.some(d => d.id === 'a11yWaiver' || d.id === 'cloneLeft' || d.id === 'aiSlop'),
     p: () => 'Final regression finds light-teal links failing contrast on 40 screens — and a major customer’s accessibility review is next week.',
     c: [
@@ -1567,7 +1560,7 @@ const SC = {
   },
   sqEmail: {
     q: 4, who: '★ SIDE QUEST', lm: 'The Unowned Email', h: '★ SIDE QUEST: THE EMAIL NOBODY OWNED',
-    isFort: true, scene: 'sideQuest',
+    isFort: true, scene: 'email',
     p: () => 'Two days after launch, customers receive a password-reset email in old Widget Works Blue with the old gear logo. It was built years ago and nobody owns it.',
     c: [
       {
@@ -1594,11 +1587,11 @@ const NOTES = {
   textFields: ['Duplicate components are rarely laziness — each one was a reasonable fix under a deadline when nobody had time to consolidate.', 'https://atomicdesign.bradfrost.com/', 'Atomic Design'],
   sqBooth: ['Executive demos are real growth opportunities. The trick is keeping the demo from accidentally becoming production.', 'https://bradfrost.com/blog/post/the-many-faces-of-themeable-design-systems/', 'Themeable Design Systems'],
   brandIdentity: ['Rolling out a new logo and look-and-feel takes real Sprint Days away from feature work. Making the logo a shared system atom beats emailing PNGs around.', 'https://atomicdesign.bradfrost.com/', 'Atomic Design'],
-  liveFriday: ['Marketing moves at campaign speed and product UI moves at release speed. Shared brand tokens (like Adobe Consonant / GitHub Primer Brand) bridge both.', 'https://www.devx.com/web-ui/product-design-system/', 'Product & Marketing Design Systems'],
+  liveFriday: ['Marketing platforms (like HubSpot or landing-page CMSs) often can’t consume product code tokens directly. Exporting a synced brand spec / CSS kit from one source of truth bridges both teams without making Marketing guess.', 'https://www.devx.com/web-ui/product-design-system/', 'Product & Marketing Design Systems'],
   modalGap: ['Design-to-code drift often starts with a magic number nobody meant as a rule.', 'https://atomicdesign.bradfrost.com/', 'Atomic Design'],
   contrast: ['Brand palettes are often chosen on posters and slides. Product UI has to meet WCAG 4.5:1 for every reader at small sizes.', 'https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html', 'WCAG Contrast Minimum'],
   activeObj: ['When one word (“Active”) means three different things, you have an OOUX object-model problem disguised as a styling problem.', 'https://www.ooux.com/', 'OOUX & ORCA (Sophia Prater)'],
-  sqCustomer: ['White-label requests arrive as one-off deals. Your token architecture decides whether the work is a one-off hack or a reusable theme slot.', 'https://bradfrost.com/blog/post/the-many-faces-of-themeable-design-systems/', 'Themeable Design Systems'],
+  sqCustomer: ['A single customer’s branding is not part of your corporate design system. Healthy governance means pushing back so the Product team evaluates and owns client-specific requests outside the core system.', 'https://bradfrost.com/blog/post/the-many-faces-of-themeable-design-systems/', 'Design System Governance & Theming'],
   sqAiRebrand: ['AI coding tools without design-system context routinely guess raw hex colors, forget required component states (hover, focus, disabled, error), and ship clickable &lt;div&gt;s with broken accessibility. Semantic tokens + state specs + CI a11y guardrails make AI a reliable co-pilot.', 'https://www.w3.org/WAI/WCAG22/Understanding/', 'WCAG 2.2 Accessibility Guidelines'],
   cutover: ['A smooth cutover is mostly decided in Q1. Launch night just reveals the work you already did.', 'https://dev.wix.com/docs/wix-design-system/foundations/tokens-and-theming-basics', 'Tokens & Theming Basics']
 };
@@ -1611,7 +1604,21 @@ const ORDER = [
 ];
 
 /* ---------- State & Graph Derivation ---------- */
-let S = { started: false, view: 'splash', showMap: false, zoomScr: null, hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default' };
+function makeChoiceOrder() {
+  const map = {};
+  ORDER.forEach(id => {
+    const arr = SC[id].c.map((_, i) => i);
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    map[id] = arr;
+  });
+  return map;
+}
+const ordOf = id => (S.ord && S.ord[id]) ? S.ord[id] : SC[id].c.map((_, i) => i);
+
+let S = { started: false, view: 'splash', showMap: false, zoomScr: null, hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default', ord: makeChoiceOrder() };
 
 const pick = (h, s) => { const x = h.find(e => e.s === s); return x ? x.k : -1; };
 
@@ -1625,7 +1632,7 @@ const crunchPenalty = deficit => deficit > 0 ? Math.ceil(deficit / 2) : 0;
 function derive(h, withNext = true) {
   const uses = {}, shown = new Set();
   N.forEach(n => { uses[n.id] = [...n.u]; if (!n.h) shown.add(n.id); });
-  let drift = [], now = 0, stale = [], overtime = 0, totalDrag = 0, lastDrag = 0;
+  let drift = [], now = 0, stale = [], overtime = 0, totalDrag = 0, lastDrag = 0, lastDriftErosion = 0;
   let ddAdj = 0, tdAdj = 0;
   let trust = 4;
   let curQ = 1, qDays = QUARTERS[0].budget;
@@ -1641,6 +1648,8 @@ function derive(h, withNext = true) {
         lastDrag = techDrag(tdNow);
         totalDrag = +(totalDrag + lastDrag).toFixed(2);
         qDays = +(QUARTERS[curQ - 1].budget + carry - lastDrag).toFixed(2);
+        lastDriftErosion = drift.length >= 3 ? 1 : 0;
+        if (lastDriftErosion) trust = Math.max(0, trust - lastDriftErosion);
       }
       const cost = h[i].cost || 0;
       const prevQDays = qDays;
@@ -1665,6 +1674,8 @@ function derive(h, withNext = true) {
       lastDrag = techDrag(tdNow);
       totalDrag = +(totalDrag + lastDrag).toFixed(2);
       qDays = +(QUARTERS[curQ - 1].budget + carry - lastDrag).toFixed(2);
+      lastDriftErosion = drift.length >= 3 ? 1 : 0;
+      if (lastDriftErosion) trust = Math.max(0, trust - lastDriftErosion);
     }
     const c = sc.c[k];
     const tmpD = { uses, shown, drift, now, stale, later: 0 };
@@ -1695,6 +1706,8 @@ function derive(h, withNext = true) {
   const nx = withNext ? next(h) : null;
   let dispQDays = qDays;
   let dispDrag = lastDrag;
+  let dispTrust = trust;
+  let dispDriftErosion = lastDriftErosion;
   if (nx && SC[nx].q > curQ) {
     let tq = curQ, td = qDays;
     const tdNow = Math.max(0, drift.reduce((a, d) => a + tdOf(d), 0) + tdAdj);
@@ -1703,6 +1716,8 @@ function derive(h, withNext = true) {
       const carry = td < 0 ? 0 : Math.min(td, 2);
       dispDrag = techDrag(tdNow);
       td = +(QUARTERS[tq - 1].budget + carry - dispDrag).toFixed(2);
+      dispDriftErosion = drift.length >= 3 ? 1 : 0;
+      if (dispDriftErosion) dispTrust = Math.max(0, dispTrust - dispDriftErosion);
     }
     dispQDays = td;
   }
@@ -1710,7 +1725,7 @@ function derive(h, withNext = true) {
   const designDebt = Math.max(0, drift.reduce((a, d) => a + ddOf(d), 0) + stale.length + ddAdj);
   const techDebt = Math.max(0, drift.reduce((a, d) => a + tdOf(d), 0) + tdAdj);
   const later = drift.reduce((a, d) => a + d.lt, 0) + stale.length;
-  return { uses, shown, drift, now, stale, later, designDebt, techDebt, trust, drag: dispDrag, totalDrag, curQ: nx ? SC[nx].q : curQ, qDays: dispQDays, overtime };
+  return { uses, shown, drift, now, stale, later, designDebt, techDebt, trust: dispTrust, driftErosion: dispDriftErosion, drag: dispDrag, totalDrag, curQ: nx ? SC[nx].q : curQ, qDays: dispQDays, overtime };
 }
 
 function next(h) {
@@ -1800,7 +1815,8 @@ function renderScreens(bh, BD, land, R, selDown) {
     {
       id: 'home', name: 'HOME',
       svg: () => {
-        const custSlot = pk('sqCustomer') === 0;
+        const custSlot = pk('sqCustomer') === 1;
+        const custGov = pk('sqCustomer') === 0;
         const custDrift = hasDrift('vipCust');
         const boothToggle = hasDrift('boothProd');
         const modalFixed = pk('modalGap') === 0;
@@ -1833,7 +1849,7 @@ function renderScreens(bh, BD, land, R, selDown) {
           s += tape(160, 90, isStale('aiSlop') ? 'X' : '!');
         } else {
           const aiOk = pk('sqAiRebrand') === 0;
-          s += `<text x="90" y="103" fill="${aiOk ? '#4ae04a' : '#7c899e'}" font-family="VT323,monospace" font-size="11" text-anchor="middle">${custSlot ? 'WHITE-LABEL TOKEN SLOT ✓' : aiOk ? 'AI + TOKEN GUARDRAILS ✓' : isSparkSys ? '⚡ SPARK HOME LIVE' : '⚙ WIDGET WORKS HOME'}</text>`;
+          s += `<text x="90" y="103" fill="${aiOk || custGov ? '#4ae04a' : '#7c899e'}" font-family="VT323,monospace" font-size="11" text-anchor="middle">${custSlot ? 'PRODUCT-OWNED SLOT ✓' : custGov ? 'CORP BRAND PROTECTED ✓' : aiOk ? 'AI + TOKEN GUARDRAILS ✓' : isSparkSys ? '⚡ SPARK HOME LIVE' : '⚙ WIDGET WORKS HOME'}</text>`;
         }
         return s;
       }
@@ -1909,21 +1925,28 @@ function renderScreens(bh, BD, land, R, selDown) {
         s += brandLogo(7, 15.5, isSparkSys || logoSys, logoSys && !isSparkSys ? TEAL : P);
         if (logoSplit) s += tape(53, 14, '!');
         s += `<text x="148" y="23" fill="${LINK}" font-family="VT323,monospace" font-size="11" text-anchor="middle">SORT ▾</text>`;
-        // Table rows with status badges (OOUX!)
-        s += `<rect x="8" y="33" width="164" height="75" fill="#141d2e" stroke="${tblDrift || rainbow ? '#ff4fa3' : tblClean ? '#4ae04a' : '#2d3b52'}" stroke-width="1.5"/>`;
+        // Table rows with status badges (clean Data Table layout)
+        s += `<rect x="8" y="32" width="164" height="76" fill="#141d2e" stroke="${tblDrift || rainbow ? '#ff4fa3' : tblClean ? '#4ae04a' : '#2d3b52'}" stroke-width="1.5"/>`;
+        // Table column header
+        s += `<rect x="9" y="33" width="162" height="11" fill="#0d1524"/>`;
+        s += `<text x="14" y="41" fill="#7c899e" font-family="VT323,monospace" font-size="9">OBJECT</text>`;
+        s += `<text x="64" y="41" fill="#7c899e" font-family="VT323,monospace" font-size="9">ITEM</text>`;
+        s += `<text x="114" y="41" fill="#7c899e" font-family="VT323,monospace" font-size="9">STATUS</text>`;
         const rows = ooux
-          ? [['BILLING', 'PAID', '#4ae04a'], ['PROJECT', 'IN PROG', '#4fb3ff'], ['USER', 'ONLINE', '#19c2b0']]
+          ? [['BILLING', '#1042', 'PAID', '#0d2b18', '#4ae04a'], ['PROJECT', 'Spark', 'IN PROG', '#0d2038', '#4fb3ff'], ['USER', 'Sam K.', 'ONLINE', '#0b2a28', '#19c2b0']]
           : rainbow
-          ? [['BILLING', 'ACTV', '#ff4fa3'], ['PROJECT', 'ACTV', '#ffd84d'], ['USER', 'ACTV', '#c77dff']]
-          : [['BILLING', 'ACTIVE', '#4ae04a'], ['PROJECT', 'ACTIVE', '#4ae04a'], ['USER', 'ACTIVE', '#4ae04a']];
-        rows.forEach(([lbl, st, col], i) => {
-          const ry = 40 + i * 19;
-          s += `<text x="14" y="${ry + 9}" fill="#f3f0e6" font-family="VT323,monospace" font-size="11">${lbl}</text>`;
-          s += `<rect x="88" y="${ry}" width="76" height="13" fill="${col}"/>`;
-          s += `<text x="126" y="${ry + 9.5}" fill="#000" font-family="VT323,monospace" font-size="10" text-anchor="middle">${st}</text>`;
+          ? [['BILLING', '#1042', 'ACTV', '#2b0d1f', '#ff4fa3'], ['PROJECT', 'Spark', 'ACTV', '#2b240d', '#ffd84d'], ['USER', 'Sam K.', 'ACTV', '#211033', '#c77dff']]
+          : [['BILLING', '#1042', 'ACTIVE', '#0d2b18', '#4ae04a'], ['PROJECT', 'Spark', 'ACTIVE', '#0d2b18', '#4ae04a'], ['USER', 'Sam K.', 'ACTIVE', '#0d2b18', '#4ae04a']];
+        rows.forEach(([lbl, item, st, bgc, fg], i) => {
+          const ry = 46 + i * 16;
+          s += `<line x1="10" y1="${ry + 14}" x2="170" y2="${ry + 14}" stroke="#1f2c42" stroke-width="1"/>`;
+          s += `<text x="14" y="${ry + 9}" fill="#f3f0e6" font-family="VT323,monospace" font-size="10">${lbl}</text>`;
+          s += `<text x="64" y="${ry + 9}" fill="#9aa3b2" font-family="VT323,monospace" font-size="9.5">${item}</text>`;
+          s += `<rect x="112" y="${ry + 1}" width="54" height="11" rx="2" fill="${bgc}" stroke="${fg}" stroke-width="1"/>`;
+          s += `<text x="139" y="${ry + 9}" fill="${fg}" font-family="VT323,monospace" font-size="9" text-anchor="middle">${st}</text>`;
         });
-        s += `<text x="90" y="103" fill="${tblClean ? '#4ae04a' : '#9aa3b2'}" font-family="VT323,monospace" font-size="10.5" text-anchor="middle">${tblClean ? '1 UNIFIED DATA TABLE ✓' : hasDrift('tbl6') ? '6 SEPARATE TABLES!' : '5 LEGACY TABLES'}</text>`;
-        if (rainbow || tblDrift) s += tape(159, 33, '!');
+        s += `<text x="90" y="104" fill="${tblClean ? '#4ae04a' : '#9aa3b2'}" font-family="VT323,monospace" font-size="10" text-anchor="middle">${tblClean ? '1 UNIFIED DATA TABLE ✓' : hasDrift('tbl6') ? '6 SEPARATE TABLES!' : '5 LEGACY TABLES'}</text>`;
+        if (rainbow || tblDrift) s += tape(159, 32, '!');
         return s;
       }
     },
@@ -2132,6 +2155,9 @@ function render() {
               : happy
               ? `<div class="callout good"><b>EVERYTHING UNDER CONTROL (${hlQ.toUpperCase()})</b>${RD.qDays}d sprint budget ready — zero Tech Debt drag!</div>`
               : `<div class="callout"><b>HEADING INTO ${qObj.name} (${hlQ.toUpperCase()})</b>${RD.qDays}d ready — watch your ${RD.drift.length} active drift item${RD.drift.length === 1 ? '' : 's'}.</div>`}
+            ${RD.driftErosion > 0
+              ? `<div class="callout bad" style="margin-top:6px"><b>DRIFT EROSION: -1 TRUST</b>Ending ${prevQName} with ${RD.drift.length} unresolved drift items (${hlQ}) eroded stakeholder confidence in the rebrand.</div>`
+              : ''}
             ${RD.drift.length > 0 ? `
               <div class="callout bad" style="margin-top:6px">
                 <b>FIX DRIFT BEFORE ${qObj.name}? (${fixCost}d · 2d per item)</b>
@@ -2145,8 +2171,59 @@ function render() {
     `;
     return;
   }
+  const oouxSideQuest = open => `
+      <details class="fold note-fold" style="border-color:#4fb3ff;background:#091220;margin-top:8px" ${open ? 'open' : ''}>
+        <summary style="color:#4fb3ff">★ OOUX / ORCA SIDE QUEST: WHY “ACTIVE” IS AN OBJECT PROBLEM ${open ? '' : '(CLICK TO EXPLORE)'}</summary>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+          <div><b>OOUX (Object-Oriented UX)</b> &amp; Sophia Prater’s <b>ORCA Process</b> map <b>O</b>bjects, <b>R</b>elationships (nested objects), <b>C</b>TAs, and <b>A</b>ttributes (Core Content + Metadata) <i>before</i> UI styling — so each object gets its own Metadata status instead of overloading one green “Active” badge.</div>
+          <div style="font-size:14px;color:var(--dim);display:flex;flex-wrap:wrap;gap:8px">
+            <span><span style="color:#4fb3ff">■ Blue:</span> Objects &amp; Nested Objects</span>
+            <span><span style="color:#ffd84d">■ Yellow:</span> Core Content</span>
+            <span><span style="color:#ff77b7">■ Pink:</span> Metadata (Status)</span>
+            <span><span style="color:#4ae04a">■ Green:</span> CTAs</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:14px">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="border:2px solid #4fb3ff;background:#0c1b2e;color:#bfe0ff;padding:4px 6px;font-weight:bold">O: BILLING</div>
+              <div style="border:1px solid #ffd84d;background:#262009;color:#fff0b3;padding:3px 6px">Core: Invoice # &amp; Total</div>
+              <div style="border:1px solid #ff77b7;background:#260f1c;color:#ffc7e2;padding:3px 6px">Meta: Status = <b>Paid</b></div>
+              <div style="border:1px dashed #4fb3ff;background:#0c1b2e;color:#bfe0ff;padding:3px 6px">Nested: → Project</div>
+              <div style="border:1px solid #4ae04a;background:#0d2213;color:#c7ffc7;padding:3px 6px">CTA: Pay / Download</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="border:2px solid #4fb3ff;background:#0c1b2e;color:#bfe0ff;padding:4px 6px;font-weight:bold">O: PROJECT</div>
+              <div style="border:1px solid #ffd84d;background:#262009;color:#fff0b3;padding:3px 6px">Core: Project Title</div>
+              <div style="border:1px solid #ff77b7;background:#260f1c;color:#ffc7e2;padding:3px 6px">Meta: Status = <b>In progress</b></div>
+              <div style="border:1px dashed #4fb3ff;background:#0c1b2e;color:#bfe0ff;padding:3px 6px">Nested: → Owner (User)</div>
+              <div style="border:1px solid #4ae04a;background:#0d2213;color:#c7ffc7;padding:3px 6px">CTA: Open / Archive</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="border:2px solid #4fb3ff;background:#0c1b2e;color:#bfe0ff;padding:4px 6px;font-weight:bold">O: USER</div>
+              <div style="border:1px solid #ffd84d;background:#262009;color:#fff0b3;padding:3px 6px">Core: Name &amp; Role</div>
+              <div style="border:1px solid #ff77b7;background:#260f1c;color:#ffc7e2;padding:3px 6px">Meta: Status = <b>Online</b></div>
+              <div style="border:1px dashed #4fb3ff;background:#0c1b2e;color:#bfe0ff;padding:3px 6px">Nested: → 0–many Projects</div>
+              <div style="border:1px solid #4ae04a;background:#0d2213;color:#c7ffc7;padding:3px 6px">CTA: Message / Edit</div>
+            </div>
+          </div>
+          <div class="acts" style="margin:2px 0 0;flex-wrap:wrap">
+            <button class="bs" data-go-p2="1">Try the interactive ORCA Workshop (Part 2) ▸</button>
+            <a class="bs" href="https://www.ooux.com/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Official OOUX &amp; ORCA Guide (ooux.com) ↗</a>
+          </div>
+        </div>
+      </details>`;
   if (S.phase === 'choose') {
-    const imgFile = sc.scene === 'sideQuest' ? 'assets/scene-exec.jpg'
+    const imgFile = sc.scene === 'ai' ? 'assets/scene-ai.jpg'
+      : sc.scene === 'customer' ? 'assets/scene-customer.jpg'
+      : sc.scene === 'email' ? 'assets/scene-email.jpg'
+      : sc.scene === 'ghost' ? 'assets/scene-ghost.jpg'
+      : sc.scene === 'contrast' ? 'assets/scene-contrast.jpg'
+      : sc.scene === 'launchbug' ? 'assets/scene-launchbug.jpg'
+      : sc.scene === 'clones' ? 'assets/scene-clones.jpg'
+      : sc.scene === 'friday' ? 'assets/scene-friday.jpg'
+      : sc.scene === 'ooux' ? 'assets/scene-ooux.jpg'
+      : sc.scene === 'tables' ? 'assets/scene-tables.jpg'
+      : sc.scene === 'cleanup' ? 'assets/scene-cleanup.jpg'
+      : sc.scene === 'sideQuest' ? 'assets/scene-exec.jpg'
       : /Marketing/i.test(sc.who) ? 'assets/scene-marketing.jpg'
       : /QA|Accessibility/i.test(sc.who) ? 'assets/scene-qa.jpg'
       : /Product/i.test(sc.who) ? 'assets/scene-product.jpg'
@@ -2170,19 +2247,21 @@ function render() {
           </div>
           <div class="carmen-menu">
             <div class="kicker" style="margin-bottom:6px"><span><span class="cue">▸ YOUR MOVE</span>Choose an action:</span></div>
-            <div class="opts">${sc.c.map((c, i) => {
+            <div class="opts">${ordOf(cur).map((k, dispIdx) => {
+              const c = sc.c[k];
               const cost = costOf(c, RD, h);
               const deficit = +(cost - Math.max(0, RD.qDays)).toFixed(2);
               const pen = cost > RD.qDays ? crunchPenalty(RD.qDays > 0 ? deficit : cost) : 0;
-              return `<button class="opt" data-pick="${i}">
-                <span class="num">${i + 1}.</span>
+              return `<button class="opt" data-pick="${k}">
+                <span class="num">${dispIdx + 1}.</span>
                 <span><span class="title">${c.t}</span><span class="ds">${c.d}</span></span>
-                <span class="cost ${pen ? 'over' : ''}">${cost}d${pen ? ` · -${pen} TRUST` : ''}</span>
+                <span class="cost ${pen ? 'over' : ''}"${pen ? ` title="Over your remaining quarterly Sprint Days — crunch/overtime costs -${pen} Trust"` : ''}>${cost}d${pen ? ` · CRUNCH (-${pen} TRUST)` : ''}</span>
               </button>`;
             }).join('')}</div>
           </div>
         </div>
       </div>
+      ${cur === 'activeObj' ? oouxSideQuest(false) : ''}
       ${NOTES[cur] ? `<details class="fold note-fold"><summary>▸ Field note (${NOTES[cur][2]})</summary>${NOTES[cur][0]} <a href="${NOTES[cur][1]}" target="_blank" rel="noopener">Read more ↗</a></details>` : ''}
       ${h.length ? renderLog() : ''}
     `;
@@ -2200,17 +2279,58 @@ function render() {
       : c.fixColor ? before.drift.filter(d => d.k === 'color').length
       : (c.fix || []).filter(f => before.drift.some(d => d.id === f)).length;
 
-    // Pick zoomed-in spotlight screen (clicked screen, or first landed screen, or first cascaded screen, or Home)
-    const scrIds = renderedScrs.map(x => x.id);
-    const autoScr = land.find(id => scrIds.includes(id))
+    // Official ORCA Object Map SVG for activeObj OOUX choice (Blue=Object/Nested, Yellow=Core, Pink=Metadata, Green=CTA)
+    const orcaMapSVG = () => {
+      const cols = [
+        { x: 6,  o: 'BILLING', cc: 'Invoice #', md: 'PAID',    r: '→ Project', c: 'Pay / PDF' },
+        { x: 63, o: 'PROJECT', cc: 'Title',     md: 'IN PROG', r: '→ User',    c: 'Open' },
+        { x: 120,o: 'USER',    cc: 'Name/Role', md: 'ONLINE',  r: '→ Projs',   c: 'Message' }
+      ];
+      let s = `<rect width="180" height="114" fill="#080e18"/>`;
+      s += `<text x="90" y="11" fill="#4fb3ff" font-family="Press Start 2P,monospace" font-size="5.5" text-anchor="middle">ORCA OBJECT MAP (OOUX)</text>`;
+      cols.forEach(col => {
+        // Blue: Object
+        s += `<rect x="${col.x}" y="17" width="54" height="14" fill="#0c2340" stroke="#4fb3ff" stroke-width="1.5"/>`;
+        s += `<text x="${col.x + 27}" y="27" fill="#bfe0ff" font-family="VT323,monospace" font-size="10.5" text-anchor="middle">${col.o}</text>`;
+        // Yellow: Core Content
+        s += `<rect x="${col.x}" y="34" width="54" height="13" fill="#262009" stroke="#ffd84d" stroke-width="1"/>`;
+        s += `<text x="${col.x + 27}" y="43" fill="#fff0b3" font-family="VT323,monospace" font-size="9.5" text-anchor="middle">${col.cc}</text>`;
+        // Pink: Metadata (Status)
+        s += `<rect x="${col.x}" y="50" width="54" height="14" fill="#260f1c" stroke="#ff77b7" stroke-width="1.5"/>`;
+        s += `<text x="${col.x + 27}" y="60" fill="#ffc7e2" font-family="VT323,monospace" font-size="10" text-anchor="middle">${col.md}</text>`;
+        // Blue Dashed: Nested Object (Relationship)
+        s += `<rect x="${col.x}" y="67" width="54" height="13" fill="#0c1b2e" stroke="#4fb3ff" stroke-width="1" stroke-dasharray="3,2"/>`;
+        s += `<text x="${col.x + 27}" y="76" fill="#bfe0ff" font-family="VT323,monospace" font-size="9.5" text-anchor="middle">${col.r}</text>`;
+        // Green: CTA
+        s += `<rect x="${col.x}" y="83" width="54" height="13" fill="#0d2213" stroke="#4ae04a" stroke-width="1"/>`;
+        s += `<text x="${col.x + 27}" y="92" fill="#c7ffc7" font-family="VT323,monospace" font-size="9.5" text-anchor="middle">${col.c}</text>`;
+      });
+      // Legend strip
+      s += `<rect x="6" y="101" width="6" height="6" fill="#4fb3ff"/><text x="14" y="107" fill="#9aa3b2" font-family="VT323,monospace" font-size="8.5">OBJ</text>`;
+      s += `<rect x="40" y="101" width="6" height="6" fill="#ffd84d"/><text x="48" y="107" fill="#9aa3b2" font-family="VT323,monospace" font-size="8.5">CORE</text>`;
+      s += `<rect x="82" y="101" width="6" height="6" fill="#ff77b7"/><text x="90" y="107" fill="#9aa3b2" font-family="VT323,monospace" font-size="8.5">META</text>`;
+      s += `<rect x="124" y="101" width="6" height="6" fill="#4ae04a"/><text x="132" y="107" fill="#9aa3b2" font-family="VT323,monospace" font-size="8.5">CTA</text>`;
+      return s;
+    };
+
+    const showOrcaTab = cur === 'activeObj' && S.pv === 0;
+    const spotScrs = showOrcaTab
+      ? [{ id: 'orca', name: 'ORCA MAP', svgHTML: orcaMapSVG() }, ...renderedScrs]
+      : renderedScrs;
+
+    // Pick zoomed-in spotlight screen (clicked screen, or ORCA MAP on activeObj OOUX, or first landed screen)
+    const scrIds = spotScrs.map(x => x.id);
+    const autoScr = showOrcaTab ? 'orca'
+      : (land.find(id => scrIds.includes(id))
       || [...R].find(id => scrIds.includes(id))
-      || (addD[0] && scrIds.includes(addD[0].at) ? addD[0].at : 'home');
+      || (addD[0] && scrIds.includes(addD[0].at) ? addD[0].at : 'home'));
     const spotId = (S.zoomScr && scrIds.includes(S.zoomScr)) ? S.zoomScr : autoScr;
-    const spotObj = renderedScrs.find(x => x.id === spotId) || renderedScrs[0];
-    const directParts = (D.uses[spotId] || []).filter(id => D.shown.has(id));
-    const deepUp = [...reachUp([spotId], D.uses)].filter(id => D.shown.has(id) && !directParts.includes(id));
+    const spotObj = spotScrs.find(x => x.id === spotId) || spotScrs[0];
+    const metaScrId = spotId === 'orca' ? 'tables' : spotId;
+    const directParts = (D.uses[metaScrId] || []).filter(id => D.shown.has(id));
+    const deepUp = [...reachUp([metaScrId], D.uses)].filter(id => D.shown.has(id) && !directParts.includes(id));
     const keyTokens = deepUp.filter(id => NB[id].ly === 'sem' || NB[id].ly === 'atom').slice(0, 6);
-    const spotDrifts = D.drift.filter(d => d.at === spotId);
+    const spotDrifts = D.drift.filter(d => d.at === metaScrId);
 
     const tagCls = id => land.includes(id) ? 'stag hit' : R.has(id) ? 'stag casc' : 'stag';
 
@@ -2234,11 +2354,11 @@ function render() {
         <div>
           <svg class="spot-svg" viewBox="0 0 180 114" role="img" aria-label="Zoomed view of ${spotObj.name}">${spotObj.svgHTML}</svg>
           <div class="spot-tabs" role="group" aria-label="Inspect another screen">
-            ${renderedScrs.map(x => `<button class="spot-tab" data-zoom="${x.id}" aria-pressed="${x.id === spotId}">${x.name}</button>`).join('')}
+            ${spotScrs.map(x => `<button class="spot-tab" data-zoom="${x.id}" aria-pressed="${x.id === spotId}">${x.name}</button>`).join('')}
           </div>
         </div>
         <div class="spot-meta">
-          <h4>ZOOM: ${NB[spotId].l.toUpperCase()}</h4>
+          <h4>${spotId === 'orca' ? 'ORCA OBJECT MAP (SOPHIA PRATER)' : `ZOOM: ${NB[metaScrId].l.toUpperCase()}`}</h4>
           <div class="spot-lbl">Parts on this screen</div>
           <div class="spot-tags">${directParts.map(id => `<span class="${tagCls(id)}">${NB[id].l}</span>`).join('')}</div>
           <div class="spot-lbl">Powered by (atoms &amp; tokens)</div>
@@ -2256,10 +2376,11 @@ function render() {
         ${fixedCount ? `<div class="callout good"><b>DEBT PAID OFF: ${fixedCount} ONE-OFF${fixedCount > 1 ? 'S' : ''}</b>Re-attached to the system so future changes reach it and tech drag drops.</div>` : ''}
         ${stale.length ? `<div class="callout bad"><b>MISSED BY THE REBRAND (${stale.length})</b><ul>${stale.map(d => `<li>${NB[d.at].l}: ${d.l} (${SC[d.s].lm})</li>`).join('')}</ul></div>` : ''}
       </div>
+      ${cur === 'activeObj' ? oouxSideQuest(true) : ''}
       <div class="compare">
         <div class="compare-lbl">Compare paths (watch the zoomed screen &amp; map update) · Space for next stop:</div>
         <div class="pills" role="group" aria-label="Compare paths">
-          ${sc.c.map((o, i) => `<button class="pill" data-pv="${i}" aria-pressed="${i === S.pv}">${i + 1}. ${i === mine ? 'Your path' : o.t}</button>`).join('')}
+          ${ordOf(cur).map((k, dispIdx) => `<button class="pill" data-pv="${k}" aria-pressed="${k === S.pv}">${dispIdx + 1}. ${k === mine ? 'Your path' : sc.c[k].t}</button>`).join('')}
         </div>
       </div>
     `;
@@ -2509,20 +2630,12 @@ function renderEnding(D) {
   const titles = {
     'smooth spark': ['SMOOTH ⚡ SPARK · CLEAN CUTOVER', 'cert'],
     'two-tone launch': ['TWO-TONE LAUNCH · MIXED REBRAND', 'cert'],
-    'hotfix weekend': ['HOTFIX WEEKEND · DIED OF DRIFT', 'tombstone'],
-    'burned out': ['BURNED OUT · LAUNCH TRUST HIT ZERO', 'tombstone']
+    'hotfix weekend': ['YOU HAVE DIED OF DESIGN DRIFT', 'tombstone'],
+    'burned out': ['YOU HAVE DIED OF CRUNCH & DRIFT', 'tombstone']
   };
   const [heading, boxCls] = titles[hl];
   const byS = {};
   D.drift.forEach(d => (byS[d.at] = byS[d.at] || []).push(d));
-
-  const banner = burnedOut
-    ? officeScene('burnout').replace('class="office-scene"', 'class="office-scene hero bad"')
-    : hl === 'hotfix weekend'
-    ? officeScene('drift').replace('class="office-scene"', 'class="office-scene hero bad"')
-    : hl === 'smooth spark'
-    ? officeScene('victory').replace('class="office-scene"', 'class="office-scene hero"') + `<div class="${boxCls}"><strong>${heading}</strong><div style="color:var(--dim);font-size:20px;margin-top:3px">Launch Trust: ${D.trust}/5 · Days spent: ${D.now}d · Crunch: ${D.overtime}d · Cleanup owed: ${D.later}d</div></div>`
-    : officeScene('quarterStressed', 'TWO-TONE').replace('class="office-scene hero stressed"', 'class="office-scene hero stressed"') + `<div class="${boxCls}"><strong>${heading}</strong><div style="color:var(--dim);font-size:20px;margin-top:3px">Launch Trust: ${D.trust}/5 · Days spent: ${D.now}d · Crunch: ${D.overtime}d · Cleanup owed: ${D.later}d</div></div>`;
 
   // End-of-Year Bonus & Side Quest Offset Calculation
   const sqIds = [
@@ -2532,18 +2645,19 @@ function renderEnding(D) {
     ['sqEmail', 'Unowned Email']
   ];
   const sqPlayed = sqIds.map(([id, name]) => ({ id, name, k: pick(S.hist, id) })).filter(x => x.k >= 0);
-  const sqClean = sqPlayed.filter(x => x.k === 0).length;
-  const sqHacks = sqPlayed.filter(x => x.k === 2).length;
+  const sqClean = sqPlayed.filter(x => x.id === 'sqCustomer' ? (x.k === 1) : (x.k === 0)).length;
   const cleanBonus = !burnedOut && D.techDebt <= 1 && D.overtime === 0;
   const execBonus = !burnedOut && D.trust >= 4 && sqClean >= 2;
-  const bonusTitle = cleanBonus && execBonus
+  const isLegend = cleanBonus && execBonus;
+  const isFailed = burnedOut || hl === 'hotfix weekend';
+  const bonusTitle = isLegend
     ? '★ DOUBLE BONUS (+30%) · REBRAND LEGEND'
     : cleanBonus
     ? '★ CLEAN LAUNCH BONUS (+15%)'
     : execBonus
     ? '★ STAKEHOLDER BONUS (+15%)'
     : 'NO YEAR-END BONUS (0%)';
-  const bonusDesc = cleanBonus && execBonus
+  const bonusDesc = isLegend
     ? 'Shipped ⚡ Spark on time with low Tech Debt AND thrilled stakeholders by handling Side Quests cleanly through the system!'
     : cleanBonus
     ? 'Protected the system and hit the deadline with minimal Tech Debt — though declining/scoping down Side Quests left the Stakeholder Bonus on the table.'
@@ -2551,26 +2665,80 @@ function renderEnding(D) {
     ? 'Leadership & Marketing love what you delivered on Side Quests (+Trust) — but the extra Tech Debt or crunch offset your Clean Launch Bonus.'
     : 'Tech Debt, crunch sprints, or low Launch Trust offset your year-end bonus. Try balancing Side Quests against your quarterly Sprint Days!';
   const sqLines = sqPlayed.map(x => {
-    const note = x.k === 0
-      ? 'Built cleanly through the system (+Trust, spent Sprint Days)'
-      : x.k === 1
-      ? 'Smart scope compromise (protected Sprint Days for core rebrand)'
-      : 'Short-term hack (added Tech Debt / offset Clean Launch Bonus)';
+    const note = x.id === 'sqCustomer'
+      ? (x.k === 0
+        ? 'Held the governance boundary (protected corporate system & Sprint Days, -1 Trust with Sales)'
+        : x.k === 1
+        ? 'Product-owned isolated slot (kept Sales happy + kept corporate tokens clean)'
+        : 'Baked client overrides into system (added Tech Debt / offset Clean Launch Bonus)')
+      : (x.k === 0
+        ? 'Handled cleanly through governance/system (+Trust)'
+        : x.k === 1
+        ? 'Smart scope compromise (protected Sprint Days for core rebrand)'
+        : 'Short-term hack (added Tech Debt / offset Clean Launch Bonus)');
     return `<li><span style="color:#ffd84d">${x.name}:</span> ${note}</li>`;
   }).join('');
 
+  const trophySVG = `
+    <svg width="64" height="64" viewBox="0 0 32 32" style="flex-shrink:0;image-rendering:pixelated" role="img" aria-label="Gold Rebrand Legend Trophy">
+      <rect x="8" y="4" width="16" height="12" fill="#ffd84d"/>
+      <rect x="10" y="6" width="12" height="8" fill="#ffb81c"/>
+      <rect x="11" y="7" width="3" height="5" fill="#fff3b0"/>
+      <rect x="4" y="6" width="4" height="6" fill="none" stroke="#ffd84d" stroke-width="2"/>
+      <rect x="24" y="6" width="4" height="6" fill="none" stroke="#ffd84d" stroke-width="2"/>
+      <rect x="12" y="16" width="8" height="3" fill="#ffd84d"/>
+      <rect x="14" y="19" width="4" height="5" fill="#ffb81c"/>
+      <rect x="9" y="24" width="14" height="3" fill="#ffd84d"/>
+      <rect x="7" y="27" width="18" height="3" fill="#7c5318"/>
+      <rect x="2" y="2" width="2" height="2" fill="#19c2b0"/>
+      <rect x="28" y="3" width="2" height="2" fill="#4ae04a"/>
+      <rect x="26" y="16" width="2" height="2" fill="#ffd84d"/>
+    </svg>`;
+  const tombstoneSVG = `
+    <svg width="64" height="64" viewBox="0 0 32 32" style="flex-shrink:0;image-rendering:pixelated" role="img" aria-label="Design Drift Tombstone">
+      <rect x="8" y="8" width="16" height="18" fill="#8b96a8"/>
+      <rect x="10" y="5" width="12" height="4" fill="#8b96a8"/>
+      <rect x="10" y="9" width="12" height="15" fill="#5b6678"/>
+      <text x="16" y="16" fill="#ff4fa3" font-family="Press Start 2P,monospace" font-size="4.5" text-anchor="middle">R.I.P.</text>
+      <text x="16" y="21.5" fill="#ffd84d" font-family="VT323,monospace" font-size="5.5" text-anchor="middle">DRIFT</text>
+      <rect x="4" y="26" width="24" height="4" fill="#2d3b52"/>
+    </svg>`;
+
+  const endImg = isFailed ? 'assets/scene-died-drift.jpg' : 'assets/scene-victory-party.jpg';
+  const endBadge = isLegend ? '★ REBRAND LEGEND · LAUNCH PARTY!' : isFailed ? '☠ OREGON TRAIL ENDING' : '⚡ SPARK LAUNCHED';
+
   return `
-    <div class="kicker"><span>${burnedOut ? 'EARLY GAME OVER' : 'Q4 LAUNCH · FINAL INSPECTION'}</span><span class="who">VERDICT: ${hl.toUpperCase()}</span></div>
-    <h2 class="${burnedOut || hl === 'hotfix weekend' ? 'bad' : ''}">${heading}</h2>
-    ${banner}
-    <div class="callout ${cleanBonus && execBonus ? 'good' : (cleanBonus || execBonus) ? '' : 'bad'}" style="margin-top:8px">
-      <b>YEAR-END BONUS REVIEW: ${bonusTitle}</b>
-      <div style="margin-bottom:6px">${bonusDesc}</div>
-      <div style="font-size:15px;color:var(--dim)">
-        Clean Launch (+15%): ${cleanBonus ? '<span style="color:var(--grn)">UNLOCKED ✓</span> (Tech Debt ≤ 1 &amp; 0d crunch)' : `<span style="color:var(--mag)">MISSED</span> (Tech Debt: ${D.techDebt}, Crunch: ${D.overtime}d)`} ·
-        Stakeholder (+15%): ${execBonus ? '<span style="color:var(--grn)">UNLOCKED ✓</span> (Trust ≥ 4/5 &amp; 2+ Side Quests clean)' : `<span style="color:var(--mag)">MISSED</span> (Trust: ${D.trust}/5, Side Quests clean: ${sqClean}/${sqPlayed.length})`}
+    <div class="carmen" style="margin-bottom:10px">
+      <div class="carmen-left">
+        <div class="carmen-loc">
+          <b>${endBadge}</b>
+          <span>${burnedOut ? 'EARLY GAME OVER' : 'Q4 LAUNCH · FINAL INSPECTION'}</span>
+        </div>
+        <div class="carmen-art" style="border-color:${isFailed ? 'var(--mag)' : isLegend ? '#ffd84d' : 'var(--grn)'}">
+          <img src="${endImg}" alt="${isFailed ? 'You have died of Design Drift' : 'Spark launch celebration'}">
+        </div>
       </div>
-      ${sqLines ? `<ul class="dl" style="margin-top:6px">${sqLines}</ul>` : ''}
+      <div class="carmen-right">
+        <div class="carmen-talk">
+          <div class="kicker" style="margin-bottom:4px"><span>${burnedOut ? 'EARLY GAME OVER' : 'Q4 LAUNCH · FINAL VERDICT'}</span><span class="who">${hl.toUpperCase()}</span></div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+            ${isLegend ? trophySVG : isFailed ? tombstoneSVG : ''}
+            <div>
+              <h2 class="${isFailed ? 'bad' : ''}" style="margin:0;color:${isLegend ? '#ffd84d' : ''}">${heading}</h2>
+              <div style="color:var(--dim);font-size:18px;margin-top:3px">Launch Trust: ${D.trust}/5 · Days spent: ${D.now}d · Crunch: ${D.overtime}d · Cleanup owed: ${D.later}d</div>
+            </div>
+          </div>
+          <div class="callout ${isLegend ? 'good' : (cleanBonus || execBonus) ? '' : 'bad'}" style="margin-top:6px;border-color:${isLegend ? '#ffd84d' : ''}">
+            <b style="color:${isLegend ? '#ffd84d' : ''}">YEAR-END BONUS REVIEW: ${bonusTitle}</b>
+            <div style="margin-bottom:6px">${bonusDesc}</div>
+            <div style="font-size:15px;color:var(--dim)">
+              Clean Launch (+15%): ${cleanBonus ? '<span style="color:var(--grn)">UNLOCKED ✓</span> (Tech Debt ≤ 1 &amp; 0d crunch)' : `<span style="color:var(--mag)">MISSED</span> (Tech Debt: ${D.techDebt}, Crunch: ${D.overtime}d)`}<br>
+              Stakeholder (+15%): ${execBonus ? '<span style="color:var(--grn)">UNLOCKED ✓</span> (Trust ≥ 4/5 &amp; 2+ Side Quests clean)' : `<span style="color:var(--mag)">MISSED</span> (Trust: ${D.trust}/5, Side Quests clean: ${sqClean}/${sqPlayed.length})`}
+            </div>
+            ${sqLines ? `<ul class="dl" style="margin-top:6px">${sqLines}</ul>` : ''}
+          </div>
+        </div>
+      </div>
     </div>
     <div class="ledger" aria-label="Final Debt Ledger">
       <div class="ledger-col dd">
@@ -3097,7 +3265,7 @@ document.addEventListener('click', e => {
   if (t.id === 'startTrail') { S.started = true; S.view = 'part1'; render(); }
   else if (t.id === 'toggleMap') { S.showMap = !S.showMap; render(); }
   else if (t.id === 'howTo' || t.id === 'goSplashP2' || t.id === 'goSplashEnd' || t.id === 'goSplashP2End') { S.view = 'splash'; render(); }
-  else if (t.id === 'goPart2Splash' || t.id === 'goPart2Hud' || t.id === 'goPart2End') { S.view = 'part2'; render(); }
+  else if (t.id === 'goPart2Splash' || t.id === 'goPart2Hud' || t.id === 'goPart2End' || t.dataset.goP2) { S.view = 'part2'; render(); }
   else if (t.id === 'goPart1' || t.id === 'goPart1End') { S.started = true; S.view = 'part1'; render(); }
   else if (t.id === 'p2Reset') { P2 = defaultP2(); render(); }
   else if (t.id === 'p2Skip') { P2.skipMode = !P2.skipMode; render(); }
@@ -3120,7 +3288,7 @@ document.addEventListener('click', e => {
   else if (t.id === 'p2TestEnds') { P2.attrs.offer.ends = !P2.attrs.offer.ends; P2.edits++; P2.screensUpdated += 4; P2.tested.ends = true; render(); }
   else if (t.id === 'p2TestTheme') { P2.theme = P2.theme === 'flash' ? 'teal' : 'flash'; P2.edits++; P2.screensUpdated += 4; P2.tested.theme = true; render(); }
   else if (t.id === 'splashReset') {
-    S = { started: true, view: 'part1', showMap: false, hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default' };
+    S = { started: true, view: 'part1', showMap: false, zoomScr: null, hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default', ord: makeChoiceOrder() };
     render();
   }
   else if (t.dataset.pick != null) choose(+t.dataset.pick);
@@ -3141,7 +3309,7 @@ document.addEventListener('click', e => {
     render();
   }
   else if (t.id === 'again' || t.id === 'reset') {
-    S = { started: true, view: 'part1', showMap: false, hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default' };
+    S = { started: true, view: 'part1', showMap: false, zoomScr: null, hist: [], phase: 'choose', pv: 0, sel: null, theme: 'default', ord: makeChoiceOrder() };
     render();
   }
   else if (t.dataset.n) {
@@ -3160,13 +3328,15 @@ document.addEventListener('keydown', e => {
   }
   if (S.phase === 'choose' && /^[1-4]$/.test(e.key)) {
     const cur = next(S.hist);
-    if (cur && +e.key - 1 < SC[cur].c.length) choose(+e.key - 1);
+    const ord = cur ? ordOf(cur) : [];
+    if (cur && +e.key - 1 < ord.length) choose(ord[+e.key - 1]);
   }
   else if (S.phase === 'quarter' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); S.phase = 'choose'; render(); }
   else if (S.phase === 'result' && e.key === ' ') { e.preventDefault(); advanceFromResult(); }
   else if (S.phase === 'result' && /^[1-4]$/.test(e.key)) {
     const cur = S.hist[S.hist.length - 1]?.s;
-    if (cur && +e.key - 1 < SC[cur].c.length) { S.pv = +e.key - 1; render(); }
+    const ord = cur && SC[cur] ? ordOf(cur) : [];
+    if (cur && +e.key - 1 < ord.length) { S.pv = ord[+e.key - 1]; render(); }
   }
 });
 
